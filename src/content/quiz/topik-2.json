@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "versi": 2,
+    "status": "draft",
+    "topikId": "topik-2"
+  },
+  "soal": [
+    {
+      "id": "t2-q1",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Dalam matematika, apa arti tanda sama dengan (=) pada $8 = 8$?",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "Nilai kedua ruas sama"
+        },
+        {
+          "id": "b",
+          "teks": "Nilai ruas kiri lebih besar"
+        },
+        {
+          "id": "c",
+          "teks": "Kedua ruas tidak berhubungan"
+        }
+      ],
+      "jawaban": "a",
+      "pembahasan": "Tanda sama dengan menunjukkan bahwa nilai di sebelah kiri dan kanan sama. Di sini ruas kiri 8 dan ruas kanan 8."
+    },
+    {
+      "id": "t2-q2",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Manakah yang merupakan persamaan matematika?",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$5x + 4$"
+        },
+        {
+          "id": "b",
+          "teks": "$3y - 2$"
+        },
+        {
+          "id": "c",
+          "teks": "$2a + 5 = 15$"
+        }
+      ],
+      "jawaban": "c",
+      "pembahasan": "Persamaan harus memiliki tanda sama dengan. $2a + 5 = 15$ memilikinya, sedangkan $5x + 4$ dan $3y - 2$ belum."
+    },
+    {
+      "id": "t2-q3",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Pada persamaan $7x + 3 = 24$, bagian manakah yang disebut ruas kiri?",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$7x$"
+        },
+        {
+          "id": "b",
+          "teks": "$7x + 3$"
+        },
+        {
+          "id": "c",
+          "teks": "$7x + 3 = 24$"
+        }
+      ],
+      "jawaban": "b",
+      "pembahasan": "Ruas kiri adalah bagian sebelum tanda sama dengan, yaitu $7x + 3$. $7x$ hanya sebagian dari ruas kiri, dan $7x + 3 = 24$ adalah seluruh persamaan."
+    },
+    {
+      "id": "t2-q4",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Diketahui persamaan $5y - 4 = 16$. Manakah yang merupakan ruas kanan?",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$-4$"
+        },
+        {
+          "id": "b",
+          "teks": "$5y - 4$"
+        },
+        {
+          "id": "c",
+          "teks": "$16$"
+        }
+      ],
+      "jawaban": "c",
+      "pembahasan": "Ruas kanan adalah bagian setelah tanda sama dengan, yaitu $16$. $5y - 4$ adalah ruas kiri, dan $-4$ hanya bagian dari ruas kiri."
+    },
+    {
+      "id": "t2-q5",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Manakah persamaan yang menunjukkan kedua ruas memiliki nilai sama?",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$6 + 2 = 9$"
+        },
+        {
+          "id": "b",
+          "teks": "$7 + 3 = 10$"
+        },
+        {
+          "id": "c",
+          "teks": "$8 + 1 = 12$"
+        }
+      ],
+      "jawaban": "b",
+      "pembahasan": "$7 + 3 = 10$ benar, karena 7 + 3 memang hasilnya 10. $6 + 2$ hasilnya 8, bukan 9, dan $8 + 1$ hasilnya 9, bukan 12."
+    }
+  ]
+}

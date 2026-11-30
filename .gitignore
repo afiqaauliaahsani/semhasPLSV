@@ -1,0 +1,29 @@
+# Dependensi
+node_modules/
+
+# Hasil build dan cache
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Berkas lokal alat pengembang
+.vscode/
+.idea/
+*.local
+*.log
+npm-debug.log*
+
+# Python (skrip produksi media)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Folder media tetap dilacak:
+# public/media/topik-1..4/ berisi aset final yang diperlukan saat deploy.

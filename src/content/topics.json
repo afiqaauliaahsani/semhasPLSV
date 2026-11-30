@@ -1,0 +1,801 @@
+{
+  "meta": {
+    "versi": 2,
+    "status": "final"
+  },
+  "topik": [
+    {
+      "id": "topik-1",
+      "nomor": 1,
+      "judul": "Mengenal Unsur-Unsur Bentuk Aljabar",
+      "deskripsi": "Kenali huruf, bilangan tetap, dan angka pengali dalam bentuk aljabar.",
+      "tujuan": [
+        "Memahami pengertian variabel, konstanta, koefisien, dan suku.",
+        "Mengidentifikasi variabel, konstanta, koefisien, dan suku dalam suatu bentuk aljabar."
+      ],
+      "materi": {
+        "bagian": [
+          {
+            "judul": "Mengenal Variabel",
+            "subjudul": "Memahami huruf sebagai pengganti bilangan",
+            "paragraf": [
+              "Pernahkah kamu melihat sebuah kantong yang isinya belum diketahui?",
+              "Misalnya, ada tiga kantong permen. Setiap kantong berisi jumlah permen yang sama, tetapi kita belum mengetahui berapa banyak permen di dalam satu kantong.",
+              "Dalam matematika, kita dapat menggunakan sebuah huruf untuk mewakili jumlah yang belum diketahui tersebut.",
+              "Misalnya, kita menggunakan huruf x.",
+              "Jadi, x menunjukkan banyak permen di dalam satu kantong.",
+              "Perhatikan ilustrasi berikut!",
+              "[gambar:variabel]",
+              "Huruf x mewakili jumlah permen dalam setiap kantong.",
+              "Jadi, variabel adalah huruf atau simbol yang digunakan untuk mewakili bilangan yang belum diketahui atau dapat berubah nilainya.",
+              "Contoh variabel lainnya adalah a, b, y, dan p."
+            ],
+            "tantangan": {
+              "pertanyaan": "Jika huruf x digunakan untuk menyatakan jumlah permen dalam satu kantong, manakah yang merupakan variabel?",
+              "opsi": [
+                "3",
+                "x",
+                "5"
+              ],
+              "jawaban": 1,
+              "pembahasan": "x adalah huruf yang mewakili jumlah permen yang belum diketahui, jadi x adalah variabel. Angka 3 dan 5 nilainya tetap."
+            }
+          },
+          {
+            "judul": "Mengenal Konstanta",
+            "subjudul": "Memahami bilangan tetap",
+            "gambar": "konstanta",
+            "paragraf": [
+              "Sekarang, perhatikan kembali ilustrasi tiga kantong permen tadi.",
+              "Selain permen yang ada di dalam kantong, terdapat lima permen tambahan di luar kantong.",
+              "Jumlah lima permen tersebut sudah diketahui dan tidak bergantung pada jumlah permen di dalam kantong.",
+              "Dalam matematika, bilangan yang nilainya tetap dan tidak memuat variabel disebut konstanta.",
+              "Perhatikan bentuk berikut:",
+              "[kartu:konstanta]",
+              "Angka 5 merupakan konstanta karena nilainya tetap dalam contoh ini.",
+              "Jadi, konstanta adalah bilangan yang tidak mengandung variabel dan memiliki nilai tetap.",
+              "Contoh konstanta lainnya adalah 7 pada bentuk x + 7 dan 10 pada bentuk 2a + 10."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan bentuk aljabar 4x + 8. Manakah yang merupakan konstanta?",
+              "opsi": [
+                "4",
+                "x",
+                "8"
+              ],
+              "jawaban": 2,
+              "pembahasan": "4x memuat variabel x, sehingga bukan konstanta. Angka 8 tidak memuat huruf dan nilainya tetap, jadi 8 adalah konstanta."
+            }
+          },
+          {
+            "judul": "Mengenal Koefisien",
+            "subjudul": "Memahami bilangan pengali variabel",
+            "gambar": "koefisien",
+            "paragraf": [
+              "Masih ingat dengan tiga kantong permen sebelumnya?",
+              "Setiap kantong memiliki jumlah permen yang sama, yaitu x. Karena terdapat tiga kantong, kita dapat menuliskannya menjadi:",
+              "[rumus:x+x+x=3x]",
+              "Perhatikan angka 3 pada bentuk 3x.",
+              "Angka 3 menunjukkan berapa kali variabel x digunakan atau dikalikan. Bilangan yang mengalikan variabel disebut koefisien.",
+              "Jadi, pada bentuk 3x, angka 3 merupakan koefisien, sedangkan x merupakan variabel.",
+              "[kartu:koefisien]",
+              "Contoh lainnya:",
+              "• 5x → koefisiennya 5.",
+              "• 7a → koefisiennya 7.",
+              "• -2y → koefisiennya -2.",
+              "Perlu diingat, jika variabel tidak memiliki angka yang tertulis di depannya, koefisiennya adalah 1. Contohnya, x berarti 1x."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan bentuk aljabar 6y + 4. Berapakah koefisien dari y?",
+              "opsi": [
+                "6",
+                "4",
+                "y"
+              ],
+              "jawaban": 0,
+              "pembahasan": "Koefisien adalah bilangan yang mengalikan variabel. Pada 6y, angka 6 mengalikan y, sehingga koefisien y adalah 6."
+            }
+          },
+          {
+            "judul": "Mengenal Suku",
+            "subjudul": "Memahami bagian yang dipisahkan tanda + atau −",
+            "paragraf": [
+              "Dalam matematika, bentuk aljabar dapat terdiri dari satu atau beberapa bagian yang disebut suku.",
+              "Suku adalah bagian dari bentuk aljabar yang dipisahkan oleh tanda penjumlahan (+) atau pengurangan (−).",
+              "Perhatikan contoh berikut:",
+              "[rumus:3x+5]",
+              "Bentuk tersebut memiliki dua suku, yaitu 3x dan 5.",
+              "[kartu:suku]",
+              "Contoh lainnya:",
+              "• 2x + 7 memiliki dua suku, yaitu 2x dan 7.",
+              "• 3a + 2b memiliki dua suku, yaitu 3a dan 2b.",
+              "• 4x + 3y − 5 memiliki tiga suku, yaitu 4x, 3y, dan −5.",
+              "Perhatikan bahwa tanda negatif tetap melekat pada suku yang mengikutinya."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan bentuk aljabar 5x + 3 − 2y. Berapa banyak suku yang terdapat pada bentuk aljabar tersebut?",
+              "opsi": [
+                "2 suku",
+                "3 suku",
+                "4 suku"
+              ],
+              "jawaban": 1,
+              "pembahasan": "Suku-sukunya adalah 5x, 3, dan −2y. Jadi ada 3 suku."
+            }
+          }
+        ],
+        "transkripAudio": "Hai teman-teman! Coba perhatikan gambar ini. Ada tiga kantong permen dan lima permen di luar kantong. Jika kita belum tahu berapa jumlah permen di setiap kantong, bagaimana cara menghitung seluruh permennya? Kita bisa menggunakan huruf x untuk menyatakan jumlah permen di dalam satu kantong. Huruf yang digunakan untuk mewakili suatu bilangan seperti ini disebut variabel. Karena ada tiga kantong dan setiap kantong berisi x permen, kita dapat menuliskannya sebagai 3x. Angka 3 yang mengalikan variabel x disebut koefisien. Selain itu, ada lima permen di luar kantong. Angka 5 ini merupakan bilangan tetap yang disebut konstanta. Sekarang kita gabungkan semuanya menjadi 3x ditambah 5. Dalam 3x ditambah 5, angka 3 adalah koefisien, huruf x adalah variabel, dan angka 5 adalah konstanta. Dalam bentuk aljabar ini, terdapat dua suku, yaitu 3x dan 5. Bagian-bagian yang dipisahkan oleh tanda penjumlahan atau pengurangan disebut suku. Nah, sekarang kamu sudah mengenal empat bagian penting dalam aljabar, yaitu variabel, koefisien, konstanta, dan suku. Tapi, apakah kamu sudah benar-benar memahaminya? Yuk, kita pelajari satu per satu!",
+        "audio": {
+          "src": "media/topik-1/audio.mp3",
+          "ukuranByte": 655488,
+          "durasiDetik": 110.17
+        },
+        "video": {
+          "src": "media/topik-1/video.mp4",
+          "poster": "media/topik-1/poster.png",
+          "ukuranByte": 9236959,
+          "durasiDetik": 110.17
+        }
+      },
+      "eksplorasi": {
+        "tipe": "labelBagian",
+        "judul": "Labeli Bagian Bentuk Aljabar",
+        "instruksi": "Seret label ke bagian bentuk aljabar yang tepat. Label yang sama boleh dipakai lebih dari sekali.",
+        "persamaan": "3x + 4",
+        "potongan": [
+          {
+            "teks": "3",
+            "segmenId": "s-3"
+          },
+          {
+            "teks": "x",
+            "segmenId": "s-x"
+          },
+          {
+            "teks": " + "
+          },
+          {
+            "teks": "4",
+            "segmenId": "s-4"
+          }
+        ],
+        "segmen": [
+          {
+            "id": "s-3",
+            "teks": "3",
+            "peran": "koefisien"
+          },
+          {
+            "id": "s-x",
+            "teks": "x",
+            "peran": "variabel"
+          },
+          {
+            "id": "s-4",
+            "teks": "4",
+            "peran": "konstanta"
+          }
+        ],
+        "label": [
+          {
+            "id": "koefisien",
+            "teks": "koefisien",
+            "peran": "koefisien"
+          },
+          {
+            "id": "variabel",
+            "teks": "variabel",
+            "peran": "variabel"
+          },
+          {
+            "id": "konstanta",
+            "teks": "konstanta",
+            "peran": "konstanta"
+          }
+        ],
+        "pembahasan": "3 adalah koefisien karena berada di depan x dan ikut mengalikannya. x adalah variabel karena nilainya belum diketahui. 4 adalah konstanta karena nilainya tetap."
+      },
+      "kuis": "topik-1"
+    },
+    {
+      "id": "topik-2",
+      "nomor": 2,
+      "judul": "Memahami Konsep Persamaan dan Kesetaraan",
+      "deskripsi": "Tulis bentuk aljabar dengan benar dan sederhanakan suku sejenis.",
+      "tujuan": [
+        "Memahami arti tanda sama dengan dan konsep kesetaraan.",
+        "Mengidentifikasi persamaan, ruas kiri, dan ruas kanan dalam kalimat matematika."
+      ],
+      "materi": {
+        "bagian": [
+          {
+            "judul": "Mengenal Tanda Sama Dengan",
+            "subjudul": "Memahami arti dua nilai yang sama.",
+            "paragraf": [
+              "Pernahkah kamu melihat tanda sama dengan (=) dalam matematika?",
+              "Tanda sama dengan digunakan untuk menunjukkan bahwa nilai di sebelah kiri dan sebelah kanan memiliki nilai yang sama.",
+              "Perhatikan contoh berikut:",
+              "[rumus:3+2=5]",
+              "Tiga ditambah dua menghasilkan lima. Nilai di sebelah kiri sama dengan nilai di sebelah kanan.",
+              "Jadi, tanda sama dengan bukan hanya menunjukkan hasil perhitungan, tetapi juga menunjukkan bahwa kedua sisi memiliki nilai yang sama."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan pernyataan berikut: $4+3=7$. Apa arti tanda sama dengan pada pernyataan tersebut?",
+              "opsi": [
+                "Kedua sisi memiliki nilai yang sama.",
+                "Sisi kiri memiliki nilai lebih besar.",
+                "Sisi kanan memiliki nilai lebih kecil."
+              ],
+              "jawaban": 0,
+              "pembahasan": "Jawaban: A. Tanda sama dengan menunjukkan bahwa 4 + 3 hasilnya 7, jadi kedua sisi memiliki nilai yang sama."
+            }
+          },
+          {
+            "judul": "Mengenal Persamaan",
+            "subjudul": "Memahami bentuk matematika yang menunjukkan kesamaan dua nilai.",
+            "paragraf": [
+              "Pada Topik 1, kamu sudah belajar mengenal bentuk aljabar, seperti $3x+5$.",
+              "Sekarang, perhatikan bentuk berikut:",
+              "[rumus:3x+5=20]",
+              "Apa perbedaannya?",
+              "Bentuk $3x+5$ merupakan bentuk aljabar yang belum memiliki tanda sama dengan.",
+              "Sedangkan $3x+5=20$ merupakan persamaan karena memiliki tanda sama dengan yang menghubungkan dua bagian matematika.",
+              "Jadi, persamaan adalah kalimat matematika yang menyatakan bahwa dua bentuk memiliki nilai yang sama."
+            ],
+            "tantangan": {
+              "pertanyaan": "Manakah yang merupakan persamaan?",
+              "opsi": [
+                "$5x+3$",
+                "$2y-4$",
+                "$4x+2=10$"
+              ],
+              "jawaban": 2,
+              "pembahasan": "Jawaban: C. $4x+2=10$ memiliki tanda sama dengan yang menghubungkan dua bagian. $5x+3$ dan $2y-4$ belum memiliki tanda sama dengan, sehingga bukan persamaan."
+            }
+          },
+          {
+            "judul": "Mengenal Ruas Kiri dan Ruas Kanan",
+            "subjudul": "Memahami dua bagian yang terdapat dalam persamaan.",
+            "paragraf": [
+              "Setiap persamaan memiliki dua bagian yang dipisahkan oleh tanda sama dengan (=).",
+              "Perhatikan persamaan berikut:",
+              "[rumus:3x+5=20]",
+              "Dalam persamaan tersebut:",
+              "[kartu:ruas:3x+5|20]",
+              "**Ruas kiri adalah bagian yang terletak sebelum tanda sama dengan.**",
+              "**Ruas kanan adalah bagian yang terletak setelah tanda sama dengan.**",
+              "Kedua ruas tersebut dihubungkan oleh tanda sama dengan."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan persamaan berikut: $4x+7=19$. Manakah yang merupakan ruas kanan?",
+              "opsi": [
+                "$4x+7$",
+                "$19$",
+                "$4x$"
+              ],
+              "jawaban": 1,
+              "pembahasan": "Jawaban: B. Ruas kanan adalah bagian setelah tanda sama dengan, yaitu $19$. $4x+7$ adalah ruas kiri, sedangkan $4x$ bukan ruas kanan."
+            }
+          },
+          {
+            "judul": "Memahami Kesetaraan",
+            "subjudul": "Mengenal hubungan persamaan melalui timbangan seimbang.",
+            "paragraf": [
+              "Pernahkah kamu melihat timbangan seperti gambar di atas?",
+              "Timbangan akan berada dalam keadaan seimbang jika berat benda di sisi kiri sama dengan berat benda di sisi kanan.",
+              "Dalam matematika, konsep ini disebut kesetaraan.",
+              "Perhatikan contoh berikut:",
+              "[rumus:5+3=8]",
+              "**Ruas kiri memiliki nilai 8.**",
+              "**Ruas kanan memiliki nilai 8.**",
+              "Karena kedua ruas memiliki nilai yang sama, persamaan tersebut benar.",
+              "Namun, bagaimana jika bentuknya seperti ini?",
+              "[rumus:5+3=10]",
+              "Ruas kiri bernilai 8, sedangkan ruas kanan bernilai 10. Kedua ruas memiliki nilai berbeda sehingga persamaan tersebut tidak benar.",
+              "Jadi, kesetaraan berarti kedua ruas memiliki nilai yang sama, seperti dua sisi timbangan yang seimbang."
+            ],
+            "tantangan": {
+              "pertanyaan": "Manakah persamaan yang menunjukkan kedua ruas memiliki nilai yang sama?",
+              "opsi": [
+                "$4+3=7$",
+                "$5+2=9$",
+                "$6+1=8$"
+              ],
+              "jawaban": 0,
+              "pembahasan": "Jawaban: A. $4+3=7$ benar, karena 4 + 3 memang hasilnya 7, sehingga kedua ruas bernilai sama. $5+2=9$ salah karena hasilnya 7, dan $6+1=8$ salah karena hasilnya 7."
+            },
+            "gambar": "timbangan"
+          }
+        ],
+        "transkripAudio": "Hai, teman-teman! Coba perhatikan Alya dan Budi. Alya memiliki lima permen, dan Budi juga memiliki lima permen. Menurut kalian, apakah jumlah permen mereka sama? Nah, benar! Jumlah permen Alya dan Budi sama banyak, yaitu lima permen. Dalam matematika, keadaan seperti ini dapat kita tuliskan dengan angka lima sama dengan lima. Tanda sama dengan menunjukkan bahwa nilai di sebelah kiri dan sebelah kanan memiliki jumlah atau nilai yang sama. Kita juga bisa melihat contoh lainnya, seperti tiga ditambah dua sama dengan lima. Mengapa? Karena tiga ditambah dua hasilnya lima, sehingga kedua sisinya bernilai sama. Tetapi, bagaimana jika kita belum mengetahui jumlah permen yang dimiliki Budi? Apakah kita masih bisa menuliskannya dalam matematika? Tentu bisa! Masih ingat dengan variabel yang sudah kita pelajari sebelumnya? Kita dapat menggunakan huruf x untuk mewakili jumlah permen Budi yang belum diketahui. Jika ternyata jumlah permen Budi sama dengan jumlah permen Alya, kita dapat menuliskannya sebagai x sama dengan lima. Bentuk matematika yang memiliki tanda sama dengan dan menyatakan bahwa dua bagian memiliki nilai yang sama disebut persamaan. Nah, dalam persamaan x sama dengan lima, bagian yang berada sebelum tanda sama dengan disebut ruas kiri, yaitu x. Sedangkan bagian setelah tanda sama dengan disebut ruas kanan, yaitu lima. Jadi, setiap persamaan memiliki dua bagian yang dihubungkan oleh tanda sama dengan. Supaya lebih mudah memahami persamaan, coba perhatikan timbangan ini. Ketika jumlah berat di kedua sisinya sama, timbangan akan berada dalam keadaan seimbang. Namun, jika berat kedua sisinya berbeda, timbangan akan menjadi miring. Dalam matematika, hubungan ketika kedua ruas memiliki nilai yang sama disebut kesetaraan. Jadi, sebuah persamaan dikatakan benar apabila nilai ruas kiri dan ruas kanannya sama. Nah, sekarang kamu sudah mengenal arti tanda sama dengan, persamaan, ruas kiri, ruas kanan, dan kesetaraan. Ingat, tanda sama dengan bukan sekadar tanda untuk menuliskan jawaban, tetapi menunjukkan bahwa kedua sisi memiliki nilai yang sama. Yuk, lanjutkan pembelajaranmu! Pelajari setiap bagian materi berikutnya agar kamu semakin memahami konsep persamaan dan kesetaraan.",
+        "audio": {
+          "src": "media/topik-2/audio.mp3",
+          "ukuranByte": 1097136,
+          "durasiDetik": 183.8
+        },
+        "video": {
+          "src": "media/topik-2/video.mp4",
+          "poster": "media/topik-2/poster.png",
+          "ukuranByte": 13576971,
+          "durasiDetik": 183.8
+        }
+      },
+      "eksplorasi": {
+        "tipe": "periksaKeseimbangan",
+        "judul": "Yuk, Periksa Keseimbangan!",
+        "instruksi": "Perhatikan kedua ruas, lalu pilih keadaan timbangan yang tepat.",
+        "percobaan": [
+          {
+            "id": "p1",
+            "kiri": "4 + 2",
+            "kanan": "6",
+            "seimbang": true
+          },
+          {
+            "id": "p2",
+            "kiri": "5 + 3",
+            "kanan": "9",
+            "seimbang": false
+          },
+          {
+            "id": "p3",
+            "kiri": "7 + 2",
+            "kanan": "3 + 6",
+            "seimbang": true
+          }
+        ],
+        "pembahasan": "Dengan menjumlahkan setiap ruas, kamu bisa tahu apakah dua ruas memiliki nilai yang sama atau berbeda."
+      },
+      "kuis": "topik-2"
+    },
+    {
+      "id": "topik-3",
+      "nomor": 3,
+      "judul": "Mengenal Persamaan Linear Satu Variabel",
+      "deskripsi": "Kenali persamaan dan susun persamaan dari cerita.",
+      "tujuan": [
+        "Memahami arti tanda sama dengan serta sisi kiri dan sisi kanan persamaan.",
+        "Menuliskan model persamaan linear satu variabel dari masalah nyata."
+      ],
+      "materi": {
+        "bagian": [
+          {
+            "judul": "Apa Itu Persamaan Linear Satu Variabel?",
+            "paragraf": [
+              "Persamaan Linear Satu Variabel (PLSV) adalah kalimat matematika yang memiliki tanda sama dengan (=), memuat satu variabel berpangkat satu, dan memiliki nilai penyelesaian yang membuat persamaan tersebut benar.",
+              "**Bentuk Umum PLSV**",
+              "[rumus:ax+b=0]",
+              "Keterangan:",
+              "• $x$ adalah variabel.",
+              "• $a$ adalah koefisien dengan $a\\neq0$.",
+              "• $b$ adalah konstanta.",
+              "**Contoh PLSV**",
+              "[rumus:x+5=12]",
+              "[rumus:3x+6=0]",
+              "Kedua persamaan tersebut termasuk PLSV karena masing-masing memiliki satu variabel, yaitu $x$, dan variabelnya berpangkat satu.",
+              "**Ingat!** Persamaan disebut PLSV jika memiliki satu variabel dan pangkat tertinggi variabelnya adalah satu."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan persamaan $x+7=15$. Huruf yang digunakan untuk mewakili bilangan yang belum diketahui adalah ...",
+              "opsi": [
+                "7",
+                "x",
+                "15"
+              ],
+              "jawaban": 1,
+              "pembahasan": "Huruf $x$ mewakili bilangan yang belum diketahui pada persamaan $x+7=15$. Angka 7 dan 15 adalah bilangan tetap."
+            }
+          },
+          {
+            "judul": "Ciri-Ciri PLSV",
+            "paragraf": [
+              "Bagaimana cara mengetahui bahwa suatu persamaan termasuk PLSV? Ada tiga ciri utama yang perlu kamu perhatikan.",
+              "**1. Memiliki tanda sama dengan (=)**",
+              "PLSV merupakan sebuah persamaan, sehingga harus memiliki tanda sama dengan yang menghubungkan dua ruas. Contoh: $x+3=8$.",
+              "**2. Hanya memiliki satu variabel**",
+              "Variabel adalah huruf yang mewakili bilangan yang belum diketahui. Dalam PLSV, hanya terdapat satu jenis variabel. Contoh: $2x+4=10$.",
+              "**3. Pangkat tertinggi variabel adalah satu**",
+              "Variabel dalam PLSV memiliki pangkat tertinggi satu. Jika ditulis, $x$ sama dengan $x^1$. Contoh: $3x+2=11$.",
+              "Dengan memperhatikan ketiga ciri tersebut, kamu dapat mengenali bentuk PLSV dengan lebih mudah."
+            ],
+            "tantangan": {
+              "pertanyaan": "Manakah persamaan berikut yang memiliki variabel berpangkat satu?",
+              "opsi": [
+                "$x^2+3=7$",
+                "$2x+5=9$",
+                "$x^3-2=6$"
+              ],
+              "jawaban": 1,
+              "pembahasan": "$2x+5=9$ memiliki variabel $x$ berpangkat satu. $x^2+3=7$ berpangkat dua, dan $x^3-2=6$ berpangkat tiga."
+            }
+          },
+          {
+            "judul": "Mengenali PLSV dan Bukan PLSV",
+            "paragraf": [
+              "Sekarang, mari kita lihat beberapa contoh agar kamu semakin mudah membedakan PLSV dan bentuk matematika lainnya.",
+              "[kartu:contoh-plsv]",
+              "Jadi, tidak semua bentuk yang memiliki huruf termasuk PLSV. Kita perlu memeriksa tanda sama dengan, jumlah variabel, dan pangkat variabelnya."
+            ],
+            "tantangan": {
+              "pertanyaan": "Manakah bentuk matematika berikut yang termasuk PLSV?",
+              "opsi": [
+                "$2x+5$",
+                "$x+y=8$",
+                "$5x-3=12$"
+              ],
+              "jawaban": 2,
+              "pembahasan": "$5x-3=12$ memiliki tanda sama dengan, satu variabel, dan pangkat variabel satu. $2x+5$ belum memiliki tanda sama dengan, sedangkan $x+y=8$ memiliki dua variabel."
+            }
+          }
+        ],
+        "transkripAudio": "Hai, teman-teman! Pada pembelajaran sebelumnya, kita sudah belajar bahwa persamaan merupakan bentuk matematika yang memiliki tanda sama dengan. Kita juga sudah mengenal ruas kiri dan ruas kanan serta memahami bahwa keduanya harus memiliki nilai yang sama. Nah, sekarang coba perhatikan cerita Alya berikut! Alya membeli tiga buah pensil dengan harga yang sama. Ia juga membeli sebuah penghapus seharga dua ribu rupiah. Jika total belanja Alya adalah sebelas ribu rupiah, bagaimana cara mengetahui harga satu pensil? Hmm, apakah kalian bisa membantu Alya? Ingat, kita belum mengetahui harga satu pensil. Oleh karena itu, kita dapat menggunakan huruf x untuk mewakili harga satu pensil. Karena Alya membeli tiga pensil, jumlah harganya dapat dituliskan menjadi tiga x. Kemudian, ditambah harga penghapus sebesar dua ribu rupiah. Jadi, kita memperoleh bentuk matematika tiga x ditambah dua ribu sama dengan sebelas ribu. Nah, bentuk tersebut merupakan salah satu contoh Persamaan Linear Satu Variabel atau biasa disingkat PLSV. Lalu, mengapa disebut Persamaan Linear Satu Variabel? Disebut persamaan karena memiliki tanda sama dengan yang menghubungkan dua ruas. Disebut satu variabel karena hanya memiliki satu jenis variabel, yaitu x. Sementara itu, disebut linear karena variabelnya memiliki pangkat tertinggi satu. Coba perhatikan persamaan tiga x ditambah dua sama dengan sebelas. Variabelnya adalah x, dan pangkat x adalah satu. Oleh karena itu, persamaan tersebut termasuk persamaan linear satu variabel. Sekarang, perhatikan beberapa contoh lainnya. x ditambah lima sama dengan sepuluh. Dua x dikurangi tiga sama dengan tujuh. Dan empat x sama dengan dua belas. Ketiga bentuk tersebut termasuk PLSV karena memiliki tanda sama dengan, hanya menggunakan satu variabel, dan variabelnya berpangkat satu. Namun, tidak semua persamaan termasuk PLSV, ya! Contohnya, x kuadrat ditambah tiga sama dengan tujuh. Bentuk ini bukan PLSV karena variabel x memiliki pangkat dua. Kemudian, x ditambah y sama dengan sepuluh juga bukan PLSV karena memiliki dua variabel, yaitu x dan y. Jadi, untuk mengenali PLSV, kita perlu memperhatikan beberapa hal: memiliki tanda sama dengan, hanya mempunyai satu variabel, dan pangkat tertinggi variabelnya adalah satu. Nah, sekarang kalian sudah mengenal Persamaan Linear Satu Variabel beserta ciri-cirinya. Selanjutnya, kita akan mempelajari lebih dalam bagaimana mengenali bentuk umum PLSV dan membedakannya dari bentuk persamaan lainnya. Yuk, lanjutkan perjalanan belajarmu!",
+        "audio": {
+          "src": "media/topik-3/audio.mp3",
+          "ukuranByte": 1293840,
+          "durasiDetik": 216.6
+        },
+        "video": {
+          "src": "media/topik-3/video.mp4",
+          "poster": "media/topik-3/poster.png",
+          "ukuranByte": 14846104,
+          "durasiDetik": 216.6
+        }
+      },
+      "eksplorasi": {
+        "tipe": "kartuPersamaan",
+        "judul": "Detektif Matematika",
+        "instruksi": "Setelah membaca empat bagian tadi, sekarang saatnya kamu menjadi detektif matematika! Perhatikan setiap kartu persamaan berikut. Tentukan apakah bentuk tersebut termasuk PLSV atau bukan berdasarkan ciri-ciri yang sudah kamu pelajari.",
+        "kartu": [
+          {
+            "id": "k1",
+            "persamaan": "x + 6 = 14",
+            "plsv": true,
+            "penjelasan": "Ada tanda sama dengan, hanya satu variabel $x$, dan pangkat $x$ adalah satu."
+          },
+          {
+            "id": "k2",
+            "persamaan": "2x^2 + 3 = 9",
+            "plsv": false,
+            "penjelasan": "Variabel $x$ berpangkat dua, sehingga pangkat tertingginya bukan satu."
+          },
+          {
+            "id": "k3",
+            "persamaan": "4x - 5 = 11",
+            "plsv": true,
+            "penjelasan": "Ada tanda sama dengan, hanya satu variabel $x$, dan pangkat $x$ adalah satu."
+          },
+          {
+            "id": "k4",
+            "persamaan": "x + y = 12",
+            "plsv": false,
+            "penjelasan": "Ada dua variabel, yaitu $x$ dan $y$. PLSV hanya boleh memiliki satu variabel."
+          },
+          {
+            "id": "k5",
+            "persamaan": "7x + 2",
+            "plsv": false,
+            "penjelasan": "Belum ada tanda sama dengan, sehingga masih berupa bentuk aljabar, bukan persamaan."
+          },
+          {
+            "id": "k6",
+            "persamaan": "3 - x = 8",
+            "plsv": true,
+            "penjelasan": "Ada tanda sama dengan, hanya satu variabel $x$, dan pangkat $x$ adalah satu."
+          }
+        ]
+      },
+      "kuis": "topik-3"
+    },
+    {
+      "id": "topik-4",
+      "nomor": 4,
+      "judul": "Menyelesaikan Persamaan Linear Satu Variabel",
+      "deskripsi": "Cari nilai x dengan sifat persamaan dan operasi invers.",
+      "tujuan": [
+        "Menggunakan sifat-sifat persamaan untuk menyelesaikan PLSV.",
+        "Menyelesaikan PLSV dengan operasi invers secara sistematis dan memeriksa hasilnya."
+      ],
+      "materi": {
+        "bagian": [
+          {
+            "judul": "Memahami Penyelesaian PLSV",
+            "subjudul": "Pengertian penyelesaian persamaan",
+            "paragraf": [
+              "Setiap persamaan linear satu variabel memiliki nilai tertentu yang dapat membuat persamaan tersebut menjadi benar. Nilai variabel yang memenuhi persamaan disebut **penyelesaian** atau akar persamaan.",
+              "Misalnya, perhatikan persamaan berikut:",
+              "[rumus:x+5=12]",
+              "Coba ganti $x$ dengan nilai yang berbeda. Nilai mana yang membuat kedua ruas sama?",
+              "[coba:uji-x]",
+              "Karena kedua ruas memiliki nilai yang sama, maka $x=7$ merupakan penyelesaian dari persamaan tersebut.",
+              "**Jadi,** penyelesaian PLSV adalah nilai variabel yang membuat suatu persamaan menjadi benar."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan persamaan $x+4=10$. Manakah nilai variabel yang membuat persamaan tersebut benar?",
+              "opsi": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "jawaban": 2,
+              "pembahasan": "Karena $6+4=10$, sehingga $x=6$ adalah penyelesaiannya."
+            }
+          },
+          {
+            "judul": "Menyelesaikan PLSV dengan Operasi Kebalikan",
+            "subjudul": "Menggunakan operasi kebalikan dengan menerapkan sifat-sifat persamaan untuk menemukan nilai variabel.",
+            "paragraf": [
+              "**Pengantar: Bagaimana Operasi Kebalikan Membantu Menyelesaikan Persamaan?**",
+              "Untuk menemukan nilai variabel, kita perlu menghilangkan operasi yang menyertai variabel tersebut. Caranya adalah menggunakan operasi kebalikan.",
+              "Misalnya, pada persamaan $x+4=10$, variabel $x$ ditambah 4. Agar $x$ berdiri sendiri, kita perlu melakukan operasi kebalikan dari penjumlahan, yaitu pengurangan.",
+              "Namun, apakah kita boleh mengurangi 4 hanya pada ruas kiri? Tentu tidak! Agar persamaan tetap setara, kedua ruas harus mendapatkan perlakuan yang sama.",
+              "Di sinilah sifat-sifat persamaan digunakan. Sifat-sifat persamaan merupakan aturan yang memastikan bahwa kesetaraan tetap terjaga ketika kita melakukan operasi pada kedua ruas.",
+              "**1. Menggunakan sifat penjumlahan.** Jika kedua ruas persamaan ditambahkan dengan bilangan yang sama, kesetaraan tetap terjaga.",
+              "[rumus:A=B \\Rightarrow A+m=B+m]",
+              "Contoh:",
+              "[langkah:tambah]",
+              "Karena terdapat pengurangan 3, gunakan operasi kebalikan berupa penjumlahan 3 pada kedua ruas.",
+              "**2. Menggunakan sifat pengurangan.** Jika kedua ruas persamaan dikurangi dengan bilangan yang sama, kesetaraan tetap terjaga.",
+              "[rumus:A=B \\Rightarrow A-m=B-m]",
+              "Contoh:",
+              "[langkah:kurang]",
+              "Karena terdapat penjumlahan 4, gunakan operasi kebalikan berupa pengurangan 4 pada kedua ruas.",
+              "**3. Menggunakan sifat perkalian.** Jika kedua ruas persamaan dikalikan dengan bilangan yang sama, kesetaraan tetap terjaga.",
+              "[rumus:A=B \\Rightarrow A\\times m=B\\times m]",
+              "Contoh:",
+              "[langkah:kali]",
+              "Karena terdapat pembagian 3, gunakan operasi kebalikan berupa perkalian 3 pada kedua ruas.",
+              "**4. Menggunakan sifat pembagian.** Jika kedua ruas persamaan dibagi dengan bilangan yang sama dan bukan nol, kesetaraan tetap terjaga.",
+              "[rumus:A=B \\Rightarrow \\frac{A}{m}=\\frac{B}{m},\\quad m\\neq0]",
+              "Contoh:",
+              "[langkah:bagi]",
+              "Karena terdapat perkalian 3, gunakan operasi kebalikan berupa pembagian 3 pada kedua ruas."
+            ],
+            "tantangan": {
+              "pertanyaan": "Perhatikan persamaan $x-7=11$. Operasi kebalikan apa yang harus digunakan agar $x$ tersisa sendiri?",
+              "opsi": [
+                "Mengurangi kedua ruas dengan 7.",
+                "Menambahkan kedua ruas dengan 7.",
+                "Mengalikan kedua ruas dengan 7.",
+                "Membagi kedua ruas dengan 7."
+              ],
+              "jawaban": 1,
+              "pembahasan": "Karena $x$ dikurangi 7, operasi kebalikannya adalah menambahkan 7 pada kedua ruas: $x-7+7=11+7$, sehingga $x=18$."
+            }
+          },
+          {
+            "judul": "Memeriksa Hasil Penyelesaian",
+            "subjudul": "Substitusi: masukkan kembali nilai variabel",
+            "paragraf": [
+              "Setelah memperoleh nilai variabel, kita perlu memastikan apakah jawaban tersebut benar. Caranya adalah dengan melakukan **substitusi**, yaitu mengganti variabel dengan nilai yang telah ditemukan ke dalam persamaan awal.",
+              "Contoh: diketahui persamaan $2x+3=11$, dan dari proses penyelesaian diperoleh $x=4$. Sekarang, kita periksa apakah nilai tersebut benar.",
+              "[langkah:periksa]",
+              "Karena ruas kiri dan ruas kanan memiliki nilai yang sama, maka $x=4$ merupakan penyelesaian yang benar."
+            ],
+            "tantangan": {
+              "pertanyaan": "Diketahui persamaan $x+8=15$. Jika diperoleh $x=7$, berapakah hasil ruas kiri setelah nilai tersebut disubstitusikan?",
+              "opsi": [
+                "13",
+                "14",
+                "15",
+                "16"
+              ],
+              "jawaban": 2,
+              "pembahasan": "Substitusi $x=7$ ke ruas kiri: $7+8=15$. Jadi, hasil ruas kiri adalah 15."
+            }
+          }
+        ],
+        "transkripAudio": "Hai, teman-teman! Pada pembelajaran sebelumnya, kita sudah belajar mengenal Persamaan Linear Satu Variabel atau PLSV, mulai dari pengertian hingga ciri-cirinya. Nah, masih ingat cerita Alya yang membeli tiga buah pensil dan sebuah penghapus? Dari cerita tersebut, kita sudah memperoleh persamaan tiga x ditambah dua ribu sama dengan sebelas ribu. Sekarang, muncul pertanyaan baru. Jika total belanja Alya adalah sebelas ribu rupiah, berapakah harga satu pensil? Untuk mengetahuinya, kita perlu mencari nilai x yang membuat persamaan tersebut menjadi benar. Nilai yang memenuhi suatu persamaan disebut penyelesaian atau akar persamaan. Lalu, bagaimana cara menemukannya? Yuk, kita perhatikan persamaan yang dimiliki Alya. Tiga x ditambah dua ribu sama dengan sebelas ribu. Pertama, kita perlu menghilangkan angka dua ribu yang ditambahkan pada tiga x. Caranya, kurangi kedua ruas dengan dua ribu. Mengapa harus kedua ruas? Karena kita harus menjaga agar ruas kiri dan ruas kanan tetap memiliki nilai yang sama. Setelah dikurangi dua ribu, kita memperoleh tiga x sama dengan sembilan ribu. Selanjutnya, karena x masih dikalikan dengan tiga, kita perlu membagi kedua ruas dengan tiga. Hasilnya, x sama dengan tiga ribu. Nah, sekarang kita sudah menemukan nilai x, yaitu tiga ribu rupiah. Artinya, harga satu pensil milik Alya adalah tiga ribu rupiah. Namun, apakah jawaban kita sudah benar? Untuk memastikannya, kita bisa melakukan pemeriksaan dengan memasukkan nilai x sama dengan tiga ribu ke persamaan awal. Tiga dikali tiga ribu, ditambah dua ribu, sama dengan sebelas ribu. Sembilan ribu ditambah dua ribu sama dengan sebelas ribu. Ternyata, kedua ruas memiliki nilai yang sama. Jadi, jawaban kita benar! Dari cerita Alya, kita belajar bahwa untuk menyelesaikan PLSV, kita dapat menggunakan operasi kebalikan, seperti penjumlahan, pengurangan, perkalian, dan pembagian. Ingat, operasi yang dilakukan pada satu ruas juga harus dilakukan pada ruas lainnya agar kesetaraan tetap terjaga. Setelah menemukan nilai variabel, jangan lupa untuk memeriksa kembali jawaban dengan melakukan substitusi. Nah, sekarang kalian sudah mengetahui gambaran cara menyelesaikan Persamaan Linear Satu Variabel. Selanjutnya, mari kita pelajari langkah-langkahnya lebih dalam melalui materi dan aktivitas yang tersedia. Yuk, lanjutkan perjalanan belajarmu!",
+        "audio": {
+          "src": "media/topik-4/audio.mp3",
+          "ukuranByte": 1194768,
+          "durasiDetik": 200.0
+        },
+        "video": {
+          "src": "media/topik-4/video.mp4",
+          "poster": "media/topik-4/poster.png",
+          "ukuranByte": 11442443,
+          "durasiDetik": 200.0
+        }
+      },
+      "eksplorasi": {
+        "tipe": "timbangan",
+        "judul": "Eksplorasi: Ayo, Seimbangkan Persamaannya!",
+        "instruksi": "",
+        "persamaanAwal": "3x + 9 = 36",
+        "langkahCepat": [],
+        "judulPanel": "Ayo, temukan nilai $x$ atau penyelesaiannya!"
+      },
+      "kuis": "topik-4"
+    },
+    {
+      "id": "topik-5",
+      "nomor": 5,
+      "judul": "Menyelesaikan Masalah Kontekstual Persamaan Linear Satu Variabel",
+      "deskripsi": "Selesaikan soal cerita lalu cek hasilnya dengan ceritanya.",
+      "tujuan": [
+        "Menyelesaikan soal cerita yang memuat hubungan antar angka.",
+        "Mengartikan dan mengecek kembali jawaban sesuai cerita."
+      ],
+      "materi": {
+        "bagian": [
+          {
+            "judul": "Memahami Permasalahan dan Menentukan Variabel",
+            "subjudul": "Memahami informasi dan menentukan nilai yang belum diketahui",
+            "paragraf": [
+              "Dalam kehidupan sehari-hari, kita sering menemukan permasalahan yang melibatkan suatu nilai yang belum diketahui. Untuk menyelesaikannya, kita perlu membaca soal dengan cermat, menemukan informasi yang diketahui, menentukan apa yang ditanyakan, dan memisalkan nilai yang belum diketahui menggunakan variabel.",
+              "Perhatikan contoh berikut!",
+              "**Permasalahan:** Dina membeli 3 buku tulis dengan harga yang sama. Ia membayar sebesar Rp18.000. Berapakah harga satu buku tulis?",
+              "Dari permasalahan tersebut, kita dapat menemukan informasi berikut:",
+              "• **Diketahui:** Dina membeli 3 buku tulis.",
+              "• **Diketahui:** Total harga seluruh buku adalah Rp18.000.",
+              "• **Ditanyakan:** Harga satu buku tulis.",
+              "Karena harga satu buku tulis belum diketahui, kita dapat memisalkannya dengan variabel $x$.",
+              "Artinya, $x$ menyatakan harga satu buku tulis.",
+              "Dengan demikian, $x$ mewakili harga satu buku tulis yang ingin kita cari."
+            ],
+            "tantangan": {
+              "pertanyaan": "Rani membeli 5 penghapus dengan harga yang sama. Total harga seluruh penghapus adalah Rp10.000. Jika harga satu penghapus belum diketahui, apa yang dapat dinyatakan dengan variabel $x$?",
+              "opsi": [
+                "Jumlah seluruh penghapus",
+                "Harga satu penghapus",
+                "Total harga seluruh penghapus"
+              ],
+              "jawaban": 1,
+              "pembahasan": "Harga satu penghapus belum diketahui, sehingga variabel $x$ mewakili harga satu penghapus."
+            }
+          },
+          {
+            "judul": "Menyusun Model Matematika",
+            "subjudul": "Mengubah permasalahan sehari-hari menjadi persamaan",
+            "paragraf": [
+              "Setelah memahami informasi dan menentukan variabel, langkah berikutnya adalah menyusun model matematika.",
+              "Model matematika merupakan bentuk persamaan yang digunakan untuk menggambarkan hubungan antara informasi yang terdapat dalam permasalahan.",
+              "Perhatikan kembali cerita Dina!",
+              "**Diketahui:**",
+              "• Harga satu buku tulis adalah $x$.",
+              "• Jumlah buku yang dibeli adalah 3.",
+              "• Total harga seluruh buku adalah Rp18.000.",
+              "Karena Dina membeli 3 buku dengan harga yang sama, maka total harganya dapat dituliskan sebagai:",
+              "[rumus:x+x+x=18.000]",
+              "Jika disederhanakan, diperoleh:",
+              "[rumus:3x=18.000]",
+              "Jadi, model matematika dari permasalahan Dina adalah $3x=18.000$.",
+              "**Ingat!** Saat menyusun model matematika, perhatikan hubungan antara jumlah barang, nilai setiap barang, dan total harga. Jangan hanya mengambil angka yang terdapat dalam soal."
+            ],
+            "tantangan": {
+              "pertanyaan": "Budi membeli 4 roti dengan harga yang sama. Total harga seluruh roti adalah Rp20.000. Jika $x$ menyatakan harga satu roti, model matematika yang tepat adalah ....",
+              "opsi": [
+                "$x+4=20.000$",
+                "$4x=20.000$",
+                "$x-4=20.000$"
+              ],
+              "jawaban": 1,
+              "pembahasan": "Empat roti dengan harga yang sama berarti $x+x+x+x=4x$. Jadi, model matematikanya adalah $4x=20.000$."
+            }
+          },
+          {
+            "judul": "Menyelesaikan Persamaan",
+            "subjudul": "Menentukan nilai variabel dari model matematika",
+            "paragraf": [
+              "Setelah memperoleh model matematika, langkah selanjutnya adalah menyelesaikan persamaan untuk menemukan nilai variabel.",
+              "Dalam proses ini, kita dapat menggunakan sifat-sifat persamaan dan operasi kebalikan yang telah dipelajari pada Topik 4.",
+              "Melanjutkan permasalahan Dina, diperoleh model matematika:",
+              "[rumus:3x=18.000]",
+              "Artinya, harga satu buku dikalikan 3 menghasilkan Rp18.000.",
+              "Untuk mendapatkan nilai $x$, kita perlu membagi kedua ruas dengan 3.",
+              "[rumus:\\frac{3x}{3}=\\frac{18.000}{3}]",
+              "Sehingga diperoleh:",
+              "[rumus:x=6.000]",
+              "Jadi, nilai variabel $x$ adalah 6.000.",
+              "**Perhatikan!** Operasi yang digunakan harus dilakukan pada kedua ruas persamaan agar kesetaraan tetap terjaga."
+            ],
+            "tantangan": {
+              "pertanyaan": "Sebuah toko menjual 5 buku dengan harga yang sama. Total harga seluruh buku adalah Rp25.000. Jika model matematikanya adalah $5x=25.000$, berapakah nilai $x$?",
+              "opsi": [
+                "Rp4.000",
+                "Rp5.000",
+                "Rp6.000"
+              ],
+              "jawaban": 1,
+              "pembahasan": "Bagi kedua ruas dengan 5: $\\frac{5x}{5}=\\frac{25.000}{5}$, sehingga $x=5.000$."
+            }
+          },
+          {
+            "judul": "Menginterpretasikan dan Memeriksa Hasil",
+            "subjudul": "Menghubungkan hasil penyelesaian dengan permasalahan awal",
+            "paragraf": [
+              "Setelah mendapatkan nilai variabel, kita perlu menghubungkan kembali hasil tersebut dengan pertanyaan dalam soal. Selain itu, hasil penyelesaian perlu diperiksa untuk memastikan bahwa jawaban yang diperoleh sudah benar.",
+              "Melanjutkan permasalahan Dina, kita telah memperoleh:",
+              "[rumus:x=6.000]",
+              "Karena $x$ menyatakan harga satu buku tulis, maka dapat disimpulkan bahwa harga satu buku tulis adalah Rp6.000.",
+              "Selanjutnya, kita periksa hasil tersebut dengan memasukkan nilai $x=6.000$ ke dalam persamaan awal.",
+              "[rumus:3x=18.000]",
+              "Substitusikan nilai $x$:",
+              "[rumus:3(6.000)=18.000]",
+              "[rumus:18.000=18.000]",
+              "Ternyata, kedua ruas memiliki nilai yang sama. Artinya, hasil penyelesaian sudah benar dan sesuai dengan permasalahan awal.",
+              "**Kesimpulan:** Harga satu buku tulis yang dibeli Dina adalah Rp6.000."
+            ],
+            "tantangan": {
+              "pertanyaan": "Sebuah toko menjual 4 kotak pensil dengan harga yang sama. Total harga seluruhnya Rp32.000. Setelah diselesaikan, diperoleh $x=8.000$. Apa arti nilai tersebut?",
+              "opsi": [
+                "Harga satu kotak pensil adalah Rp8.000.",
+                "Harga empat kotak pensil adalah Rp8.000.",
+                "Jumlah kotak pensil yang dibeli adalah 8.000 buah."
+              ],
+              "jawaban": 0,
+              "pembahasan": "Karena $x$ menyatakan harga satu kotak pensil, nilai $x=8.000$ berarti harga satu kotak pensil adalah Rp8.000. Pilihan lain keliru karena $x$ bukan jumlah kotak."
+            }
+          }
+        ],
+        "transkripAudio": "Pernahkah kamu membeli beberapa barang dengan harga yang sama, tetapi belum mengetahui harga satu barang tersebut? Ternyata, permasalahan seperti ini dapat diselesaikan menggunakan Persamaan Linear Satu Variabel atau PLSV. Perhatikan cerita berikut. Dina membeli tiga buku tulis dengan harga yang sama. Setelah membayar, total harga ketiga buku tersebut adalah delapan belas ribu rupiah. Dina ingin mengetahui harga satu buku tulis. Untuk mengetahuinya, langkah pertama yang bisa kita lakukan adalah pahami informasi yang terdapat dalam soal. Diketahui Dina membeli tiga buku tulis dengan total harga delapan belas ribu rupiah. Sementara itu, yang ditanyakan adalah harga satu buku tulis. Untuk memudahkan penyelesaian, kita misalkan harga satu buku tulis sebagai variabel x. Karena setiap buku memiliki harga yang sama, maka harga ketiga buku dapat dituliskan sebagai x ditambah x ditambah x. Jika dijumlahkan, kita memperoleh tiga x sama dengan delapan belas ribu. Inilah yang disebut model matematika, yaitu bentuk persamaan yang mewakili permasalahan dalam kehidupan sehari-hari. Setelah mendapatkan model matematika, langkah berikutnya adalah menyelesaikan persamaan untuk menemukan nilai x. Karena x dikalikan tiga, kita gunakan operasi kebalikan, yaitu membagi kedua ruas dengan tiga. Jadi, diperoleh nilai x sama dengan enam ribu. Namun, apakah hasil tersebut sudah sesuai dengan permasalahan awal? Ingat, x menyatakan harga satu buku tulis. Jadi, harga satu buku tulis adalah enam ribu rupiah. Untuk memastikan jawaban benar, kita substitusikan nilai x ke persamaan awal. Kedua ruas memiliki nilai yang sama. Artinya, penyelesaian yang kita peroleh sudah benar. Nah, sekarang kamu sudah mengetahui bahwa masalah sehari-hari dapat diselesaikan menggunakan PLSV. Secara umum, ada empat langkah yang dapat kamu lakukan, yaitu memahami permasalahan dan menentukan variabel, menyusun model matematika, menyelesaikan persamaan, serta menginterpretasikan dan memeriksa hasil. Yuk, gunakan langkah-langkah tersebut untuk menyelesaikan berbagai permasalahan menarik di sekitar kita!",
+        "audio": {
+          "src": "media/topik-5/audio.mp3",
+          "ukuranByte": 1022112,
+          "durasiDetik": 170.35
+        },
+        "video": {
+          "src": "media/topik-5/video.mp4",
+          "poster": "media/topik-5/poster.png",
+          "ukuranByte": 13186424,
+          "durasiDetik": 171.3
+        }
+      },
+      "eksplorasi": {
+        "tipe": "garisPasangan",
+        "judul": "Eksplorasi: Cocokkan Situasi dengan Model Persamaan",
+        "instruksi": "Hubungkan setiap situasi di kiri dengan model persamaan yang sesuai di kanan.",
+        "situasi": [
+          {
+            "id": "a",
+            "label": "Situasi A",
+            "ikon": "📚",
+            "teks": "Rina membeli 3 buku tulis dengan harga yang sama. Total harganya Rp18.000. Jika $x$ adalah harga satu buku, bagaimana model matematika yang sesuai?"
+          },
+          {
+            "id": "b",
+            "label": "Situasi B",
+            "ikon": "🍎",
+            "teks": "Andi membeli 4 apel dengan harga yang sama. Total harganya Rp20.000. Jika $x$ adalah harga satu apel, bagaimana model matematika yang sesuai?"
+          },
+          {
+            "id": "c",
+            "label": "Situasi C",
+            "ikon": "🍦",
+            "teks": "Siti membeli 2 es krim dengan harga yang sama. Total harganya Rp12.000. Jika $x$ adalah harga satu es krim, bagaimana model matematika yang sesuai?"
+          }
+        ],
+        "model": [
+          {
+            "id": "m1",
+            "teks": "2x=12.000"
+          },
+          {
+            "id": "m2",
+            "teks": "x+2=12.000"
+          },
+          {
+            "id": "m3",
+            "teks": "4x=20.000"
+          },
+          {
+            "id": "m4",
+            "teks": "3x=18.000"
+          },
+          {
+            "id": "m5",
+            "teks": "x-2=12.000"
+          }
+        ],
+        "jawaban": {
+          "a": "m4",
+          "b": "m3",
+          "c": "m1"
+        },
+        "pembahasan": "Jumlah barang dikalikan harga satu barang sama dengan total harga. Situasi A: $3x=18.000$. Situasi B: $4x=20.000$. Situasi C: $2x=12.000$."
+      },
+      "kuis": "topik-5"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "versi": 2,
+    "status": "draft",
+    "topikId": "topik-1"
+  },
+  "soal": [
+    {
+      "id": "t1-q1",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Harga satu pensil adalah x rupiah. Berapa harga 4 pensil?",
+      "pembahasan": "4 pensil berarti 4 kali x, ditulis 4x.",
+      "opsi": [
+        { "id": "a", "teks": "x + 4" },
+        { "id": "b", "teks": "4x" },
+        { "id": "c", "teks": "x/4" }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t1-q2",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Pada bentuk 5y − 8, mana yang merupakan konstanta?",
+      "pembahasan": "Konstanta adalah bilangan yang tidak memuat huruf. Angka −8 adalah konstanta.",
+      "opsi": [
+        { "id": "a", "teks": "5" },
+        { "id": "b", "teks": "−8" },
+        { "id": "c", "teks": "y" }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t1-q3",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Berapa koefisien dari a pada bentuk −a + 3?",
+      "pembahasan": "−a sama dengan (−1)·a. Jadi koefisien a adalah −1.",
+      "opsi": [
+        { "id": "a", "teks": "1" },
+        { "id": "b", "teks": "−1" },
+        { "id": "c", "teks": "3" }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t1-q4",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Pada bentuk 2x + 7, berapa koefisien dari x?",
+      "pembahasan": "Angka 2 berada di depan x dan ikut mengalikannya. Jadi koefisien x adalah 2.",
+      "opsi": [
+        { "id": "a", "teks": "7" },
+        { "id": "b", "teks": "2" },
+        { "id": "c", "teks": "x" }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t1-q5",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Bentuk 4p − 9 terdiri dari berapa suku?",
+      "pembahasan": "Suku-sukunya adalah 4p dan −9. Jadi ada dua suku.",
+      "opsi": [
+        { "id": "a", "teks": "1" },
+        { "id": "b", "teks": "2" },
+        { "id": "c", "teks": "4" }
+      ],
+      "jawaban": "b"
+    }
+  ]
+}

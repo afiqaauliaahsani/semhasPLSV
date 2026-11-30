@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PLSV">
+  <rect width="64" height="64" rx="15" fill="#0f766e"/>
+  <path d="M16 21h32M32 21v27M24 48h16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M16 21l-6 11h12zM48 21l-6 11h12z" fill="#ccfbf1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#115e59">x</text>
+</svg>

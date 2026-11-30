@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "versi": 3,
+    "status": "draft",
+    "topikId": "topik-3"
+  },
+  "soal": [
+    {
+      "id": "t3-q1",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Apa yang dimaksud dengan Persamaan Linear Satu Variabel (PLSV)?",
+      "pembahasan": "PLSV adalah persamaan yang hanya memiliki satu variabel dengan pangkat tertinggi satu. Pilihan lain tidak memenuhi salah satu ciri ini: ada yang memiliki dua variabel, tidak memiliki tanda sama dengan, atau berpangkat dua.",
+      "opsi": [
+        { "id": "a", "teks": "Persamaan yang memiliki dua variabel dengan pangkat satu." },
+        { "id": "b", "teks": "Persamaan yang memiliki satu variabel dengan pangkat tertinggi satu." },
+        { "id": "c", "teks": "Bentuk aljabar yang tidak memiliki tanda sama dengan." }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t3-q2",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Berikut ini yang merupakan ciri-ciri PLSV adalah ....",
+      "pembahasan": "PLSV memiliki tanda sama dengan dan satu variabel yang berpangkat satu. Tanda pertidaksamaan tidak termasuk ciri PLSV, dan PLSV tidak boleh memiliki dua variabel.",
+      "opsi": [
+        { "id": "a", "teks": "Memiliki tanda sama dengan dan satu variabel berpangkat satu." },
+        { "id": "b", "teks": "Memiliki tanda pertidaksamaan dan satu variabel." },
+        { "id": "c", "teks": "Memiliki dua variabel yang berbeda." }
+      ],
+      "jawaban": "a"
+    },
+    {
+      "id": "t3-q3",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Perhatikan persamaan berikut: $5x+7=17$. Bilangan yang merupakan koefisien dari variabel $x$ adalah ....",
+      "pembahasan": "Koefisien adalah bilangan di depan variabel. Pada $5x+7=17$, koefisien dari $x$ adalah 5. Angka 7 dan 17 adalah konstanta, sedangkan $5x$ disebut suku, bukan koefisien.",
+      "opsi": [
+        { "id": "a", "teks": "5" },
+        { "id": "b", "teks": "7" },
+        { "id": "c", "teks": "17" }
+      ],
+      "jawaban": "a"
+    },
+    {
+      "id": "t3-q4",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Manakah di antara bentuk berikut yang BUKAN merupakan PLSV?",
+      "pembahasan": "$x+4=9$, $3x-2=7$, dan $6x+1=13$ memiliki satu variabel dan pangkat tertingginya satu. $x^2+5=14$ memiliki variabel berpangkat dua, sehingga bukan PLSV.",
+      "opsi": [
+        { "id": "a", "teks": "$3x-2=7$" },
+        { "id": "b", "teks": "$x^2+5=14$" },
+        { "id": "c", "teks": "$6x+1=13$" }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t3-q5",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Mengapa persamaan $x+y=12$ tidak termasuk PLSV?",
+      "pembahasan": "PLSV hanya boleh memiliki satu variabel. Pada $x+y=12$ ada dua variabel, yaitu $x$ dan $y$. Persamaan ini sebenarnya sudah memiliki tanda sama dengan, dan 12 hanyalah konstanta.",
+      "opsi": [
+        { "id": "a", "teks": "Karena tidak memiliki tanda sama dengan." },
+        { "id": "b", "teks": "Karena memiliki dua variabel, yaitu $x$ dan $y$." },
+        { "id": "c", "teks": "Karena variabelnya berpangkat satu." }
+      ],
+      "jawaban": "b"
+    }
+  ]
+}

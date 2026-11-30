@@ -1,0 +1,1878 @@
+{
+  "meta": {
+    "versi": 1,
+    "status": "draft"
+  },
+  "konteks": [
+    {
+      "id": "olahraga",
+      "nama": "Olahraga",
+      "ikon": "run",
+      "deskripsi": "Jarak, putaran, dan poin pertandingan."
+    },
+    {
+      "id": "makanan",
+      "nama": "Makanan",
+      "ikon": "food",
+      "deskripsi": "Harga porsi, kemasan, dan biaya katering."
+    },
+    {
+      "id": "permainan",
+      "nama": "Permainan",
+      "ikon": "game",
+      "deskripsi": "Kelereng, kartu, dan token permainan."
+    },
+    {
+      "id": "musik",
+      "nama": "Musik",
+      "ikon": "music",
+      "deskripsi": "Durasi lagu, tiket, dan biaya les musik."
+    },
+    {
+      "id": "belanja",
+      "nama": "Belanja",
+      "ikon": "bag",
+      "deskripsi": "Harga barang, kain, dan paket alat tulis."
+    },
+    {
+      "id": "sekolah",
+      "nama": "Sekolah",
+      "ikon": "school",
+      "deskripsi": "Perlengkapan kelas, iuran, dan fasilitas."
+    },
+    {
+      "id": "transportasi",
+      "nama": "Transportasi",
+      "ikon": "bus",
+      "deskripsi": "Tarif perjalanan, tiket, dan bahan bakar."
+    },
+    {
+      "id": "lingkungan",
+      "nama": "Lingkungan",
+      "ikon": "leaf",
+      "deskripsi": "Bibit, sampah daur ulang, dan air minum."
+    }
+  ],
+  "templates": [
+    {
+      "id": "olahraga-01",
+      "konteks": "olahraga",
+      "cerita": "Rian berlari sebanyak {a} putaran di lintasan yang sama. Setelah itu, ia berlari lagi sejauh {b} meter. Jika total jarak yang ditempuh adalah {c} meter, berapa panjang satu putaran lintasan?",
+      "objek": "panjang satu putaran lintasan",
+      "satuan": "meter",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah putaran yang dilakukan Rian?",
+        "isianJumlah": "Masukkan jumlah putaran...",
+        "total": "Berapa total jarak yang ditempuh Rian?",
+        "isianTotal": "Masukkan total jarak...",
+        "pembuka": "Kita sudah mengetahui bahwa Rian berlari {a} putaran dan menambah {b} meter, dengan total jarak {c} meter.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jarak {a} putaran lintasan!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara jarak {a} putaran, tambahan {b} meter, dan total jarak {c} meter! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "putaran",
+        "fbKalimat": "Karena Rian berlari {a} putaran dengan panjang setiap putaran $x$, maka:",
+        "fbSuku": true,
+        "fbB": "Setelah itu, Rian berlari lagi sejauh {b} meter."
+      },
+      "variabel": {
+        "utama": "panjang satu putaran lintasan (x)",
+        "kataKunci": [
+          [
+            "panjang",
+            "putaran",
+            "lintasan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "panjang",
+            "putaran",
+            "lintasan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "olahraga-02",
+      "konteks": "olahraga",
+      "cerita": "Sinta melakukan {a} sesi pemanasan dengan jumlah gerakan yang sama pada setiap sesi. Setelah itu, ia melakukan {b} gerakan pendinginan. Jika jumlah seluruh gerakannya adalah {c}, berapa banyak gerakan dalam satu sesi pemanasan?",
+      "objek": "banyak gerakan pemanasan per sesi",
+      "satuan": "gerakan",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah sesi pemanasan yang dilakukan Sinta?",
+        "isianJumlah": "Masukkan jumlah sesi...",
+        "total": "Berapa total gerakan yang dilakukan Sinta?",
+        "isianTotal": "Masukkan total gerakan...",
+        "pembuka": "Kita sudah mengetahui bahwa Sinta melakukan {a} sesi pemanasan dan {b} gerakan pendinginan, dengan total {c} gerakan.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah gerakan dalam {a} sesi pemanasan!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara gerakan {a} sesi pemanasan, gerakan pendinginan {b}, dan total gerakan {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "sesi",
+        "fbKalimat": "Karena Sinta melakukan {a} sesi pemanasan dengan $x$ gerakan di setiap sesi, maka:",
+        "fbSuku": true,
+        "fbB": "Sinta juga melakukan {b} gerakan pendinginan."
+      },
+      "variabel": {
+        "utama": "banyak gerakan pemanasan per sesi (x)",
+        "kataKunci": [
+          [
+            "gerakan",
+            "pemanasan",
+            "sesi"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "gerakan",
+            "pemanasan",
+            "sesi"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "olahraga-03",
+      "konteks": "olahraga",
+      "cerita": "Dalam sebuah turnamen, setiap kemenangan memberikan {a} poin. Tim juga memperoleh {b} poin bonus. Jika total poin yang diperoleh adalah {c}, berapa banyak pertandingan yang dimenangkan tim?",
+      "objek": "banyak pertandingan yang dimenangkan",
+      "satuan": "pertandingan",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa poin yang diperoleh tim untuk setiap kemenangan?",
+        "isianJumlah": "Masukkan poin per kemenangan...",
+        "total": "Berapa total poin yang diperoleh tim?",
+        "isianTotal": "Masukkan total poin...",
+        "pembuka": "Kita sudah mengetahui bahwa setiap kemenangan memberikan {a} poin dan tim mendapat bonus {b} poin, dengan total {c} poin.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk poin yang diperoleh dari kemenangan tim!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara poin dari kemenangan, poin bonus {b}, dan total poin {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kemenangan",
+        "fbKalimat": "Karena setiap kemenangan memberikan {a} poin dan banyak kemenangan adalah $x$, maka poin dari semua kemenangan adalah $ax$.",
+        "fbSuku": false,
+        "fbB": "Tim juga memperoleh {b} poin bonus."
+      },
+      "variabel": {
+        "utama": "banyak pertandingan yang dimenangkan (x)",
+        "kataKunci": [
+          [
+            "pertandingan",
+            "dimenangkan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "pertandingan",
+            "dimenangkan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "olahraga-04",
+      "konteks": "olahraga",
+      "cerita": "Seorang atlet berlari dengan jarak yang sama pada setiap putaran. Setelah menyelesaikan {a} putaran, total jarak yang ditempuhnya adalah {c} meter. Berapa jarak yang ditempuh pada setiap putaran?",
+      "objek": "jarak setiap putaran",
+      "satuan": "meter",
+      "formatAngka": "angka",
+      "pola": "ax=c",
+      "model": "{a}x = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah putaran yang diselesaikan atlet?",
+        "isianJumlah": "Masukkan jumlah putaran...",
+        "total": "Berapa total jarak yang ditempuh atlet?",
+        "isianTotal": "Masukkan total jarak...",
+        "pembuka": "Kita sudah mengetahui bahwa atlet menyelesaikan {a} putaran dengan total jarak {c} meter.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jarak yang ditempuh dalam {a} putaran!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara jarak setiap putaran, {a} putaran, dan total jarak {c} meter! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "putaran",
+        "fbKalimat": "Karena atlet menyelesaikan {a} putaran dengan jarak $x$ di setiap putaran, maka:",
+        "fbSuku": true,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "jarak setiap putaran (x)",
+        "kataKunci": [
+          [
+            "jarak",
+            "putaran"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "jarak",
+            "putaran"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "olahraga-05",
+      "konteks": "olahraga",
+      "cerita": "Seorang atlet menembak dalam {a} ronde dengan jumlah poin yang sama pada setiap ronde. Setelah seluruh ronde selesai, {b} poin dikurangkan sebagai penalti, sehingga total skornya menjadi {c} poin. Berapa poin yang diperoleh atlet pada setiap ronde?",
+      "objek": "poin yang diperoleh setiap ronde",
+      "satuan": "poin",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah ronde yang ditembak atlet?",
+        "isianJumlah": "Masukkan jumlah ronde...",
+        "total": "Berapa total skor atlet setelah penalti?",
+        "isianTotal": "Masukkan total skor...",
+        "pembuka": "Kita sudah mengetahui bahwa atlet menembak {a} ronde dengan penalti {b} poin, sehingga total skornya {c} poin.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk poin yang diperoleh dari {a} ronde!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara poin dari {a} ronde, penalti {b} poin, dan total skor {c} poin! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "ronde",
+        "fbKalimat": "Karena atlet menembak {a} ronde dengan poin $x$ di setiap ronde, maka:",
+        "fbSuku": true,
+        "fbB": "Ada penalti sebesar {b} poin yang dikurangkan dari total skor."
+      },
+      "variabel": {
+        "utama": "poin yang diperoleh setiap ronde (x)",
+        "kataKunci": [
+          [
+            "poin",
+            "diperoleh",
+            "ronde"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "poin",
+            "diperoleh",
+            "ronde"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "makanan-01",
+      "konteks": "makanan",
+      "cerita": "Ibu membeli {a} porsi nasi goreng dengan harga yang sama. Ia juga membeli satu gelas es teh seharga Rp{b}. Jika total pembayaran adalah Rp{c}, berapa harga satu porsi nasi goreng?",
+      "objek": "harga satu porsi nasi goreng",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah porsi nasi goreng yang dibeli Ibu?",
+        "isianJumlah": "Masukkan jumlah porsi...",
+        "total": "Berapa total uang yang dibayarkan Ibu?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa Ibu membeli {a} porsi nasi goreng dan satu gelas es teh seharga {b}, dengan total pembayaran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} porsi nasi goreng!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} porsi nasi goreng, harga es teh {b}, dan total pembayaran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "porsi",
+        "fbKalimat": "Karena Ibu membeli {a} porsi nasi goreng dengan harga $x$ per porsi, maka:",
+        "fbSuku": true,
+        "fbB": "Ia juga membeli satu gelas es teh seharga Rp{b}."
+      },
+      "variabel": {
+        "utama": "harga satu porsi nasi goreng (x)",
+        "kataKunci": [
+          [
+            "porsi",
+            "nasi",
+            "goreng"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "porsi",
+            "nasi",
+            "goreng"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "makanan-02",
+      "konteks": "makanan",
+      "cerita": "Sebuah katering menyiapkan {a} kotak makanan dengan biaya yang sama untuk setiap kotak. Biaya pengirimannya adalah Rp{b}. Jika total biaya yang harus dibayar Rp{c}, berapa biaya untuk satu kotak makanan?",
+      "objek": "biaya satu kotak makanan",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kotak makanan yang disiapkan katering?",
+        "isianJumlah": "Masukkan jumlah kotak...",
+        "total": "Berapa total biaya yang harus dibayar?",
+        "isianTotal": "Masukkan total biaya...",
+        "pembuka": "Kita sudah mengetahui bahwa katering menyiapkan {a} kotak makanan dengan biaya pengiriman {b}, dan total biaya {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk biaya {a} kotak makanan!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara biaya {a} kotak makanan, biaya pengiriman {b}, dan total biaya {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kotak",
+        "fbKalimat": "Karena katering menyiapkan {a} kotak makanan dengan biaya $x$ di setiap kotak, maka:",
+        "fbSuku": true,
+        "fbB": "Biaya pengiriman katering adalah Rp{b}."
+      },
+      "variabel": {
+        "utama": "biaya satu kotak makanan (x)",
+        "kataKunci": [
+          [
+            "kotak",
+            "makanan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kotak",
+            "makanan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "makanan-03",
+      "konteks": "makanan",
+      "cerita": "Dina membeli {a} bungkus keripik dengan harga yang sama. Jika total pembayaran untuk seluruh keripik adalah Rp{c}, berapa harga satu bungkus keripik?",
+      "objek": "harga satu bungkus keripik",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax=c",
+      "model": "{a}x = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah bungkus keripik yang dibeli Dina?",
+        "isianJumlah": "Masukkan jumlah bungkus...",
+        "total": "Berapa total uang yang dibayarkan Dina?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa Dina membeli {a} bungkus keripik dengan total pembayaran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} bungkus keripik!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} bungkus keripik dan total pembayaran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bungkus",
+        "fbKalimat": "Karena Dina membeli {a} bungkus keripik dengan harga $x$ per bungkus, maka:",
+        "fbSuku": true,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "harga satu bungkus keripik (x)",
+        "kataKunci": [
+          [
+            "bungkus",
+            "keripik"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "bungkus",
+            "keripik"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "makanan-04",
+      "konteks": "makanan",
+      "cerita": "Ibu memiliki sejumlah kue. Setelah memberikan {b} kue kepada tetangga, tersisa {c} kue. Berapa banyak kue yang dimiliki Ibu sebelum dibagikan?",
+      "objek": "jumlah kue sebelum dibagikan",
+      "satuan": "kue",
+      "formatAngka": "angka",
+      "pola": "x-b=c",
+      "model": "x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kue yang dimiliki Ibu?",
+        "isianJumlah": "Masukkan jumlah kue...",
+        "total": "Berapa sisa kue Ibu setelah dibagikan?",
+        "isianTotal": "Masukkan sisa kue...",
+        "pembuka": "Kita sudah mengetahui bahwa Ibu memberikan {b} kue kepada tetangga, dan sisa kuenya {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kue yang dimiliki Ibu!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara jumlah kue Ibu, kue yang diberikan {b}, dan sisa kue {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bagian",
+        "fbKalimat": "Karena jumlah kue Ibu adalah $x$ dan Ibu memberikan {b} kue, maka:",
+        "fbSuku": false,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "jumlah kue sebelum dibagikan (x)",
+        "kataKunci": [
+          [
+            "kue",
+            "dibagikan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kue",
+            "dibagikan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "makanan-05",
+      "konteks": "makanan",
+      "cerita": "Sebuah toko membuat {a} kotak kue dengan isi yang sama. Setelah seluruh kotak dibuka dan {b} kue dipakai untuk kegiatan mencicipi, tersisa {c} kue. Berapa banyak kue dalam setiap kotak sebelum dipakai?",
+      "objek": "jumlah kue dalam satu kotak",
+      "satuan": "kue",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kotak kue yang dibuat toko?",
+        "isianJumlah": "Masukkan jumlah kotak...",
+        "total": "Berapa sisa kue setelah dipakai untuk mencicipi?",
+        "isianTotal": "Masukkan sisa kue...",
+        "pembuka": "Kita sudah mengetahui bahwa toko membuat {a} kotak kue, {b} kue dipakai untuk mencicipi, dan sisanya {c} kue.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kue dalam {a} kotak!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara kue dalam {a} kotak, kue yang dipakai {b}, dan sisa kue {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kotak",
+        "fbKalimat": "Karena toko membuat {a} kotak kue dengan $x$ kue di setiap kotak, maka:",
+        "fbSuku": true,
+        "fbB": "{b} kue dipakai untuk kegiatan mencicipi, sehingga dikurangkan dari total kue."
+      },
+      "variabel": {
+        "utama": "jumlah kue dalam satu kotak (x)",
+        "kataKunci": [
+          [
+            "kue",
+            "kotak"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kue",
+            "kotak"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "permainan-01",
+      "konteks": "permainan",
+      "cerita": "Bayu membeli {a} bungkus kelereng dengan jumlah yang sama pada setiap bungkus. Ia juga mendapat {b} kelereng tambahan dari kotak hadiah. Jika jumlah seluruh kelerengnya {c}, berapa banyak kelereng dalam satu bungkus?",
+      "objek": "isi satu bungkus kelereng",
+      "satuan": "kelereng",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah bungkus kelereng yang dibeli Bayu?",
+        "isianJumlah": "Masukkan jumlah bungkus...",
+        "total": "Berapa total kelereng yang dimiliki Bayu?",
+        "isianTotal": "Masukkan total kelereng...",
+        "pembuka": "Kita sudah mengetahui bahwa Bayu membeli {a} bungkus kelereng dan mendapat {b} kelereng tambahan, dengan total {c} kelereng.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kelereng dalam {a} bungkus!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara kelereng dalam {a} bungkus, kelereng bonus {b}, dan jumlah seluruh kelereng {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bungkus",
+        "fbKalimat": "Karena Bayu membeli {a} bungkus kelereng dengan $x$ kelereng di setiap bungkus, maka:",
+        "fbSuku": true,
+        "fbB": "Bayu juga mendapat {b} kelereng tambahan dari kotak hadiah."
+      },
+      "variabel": {
+        "utama": "isi satu bungkus kelereng (x)",
+        "kataKunci": [
+          [
+            "isi",
+            "bungkus",
+            "kelereng"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "isi",
+            "bungkus",
+            "kelereng"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "permainan-02",
+      "konteks": "permainan",
+      "cerita": "Dalam sebuah permainan kartu, setiap pemain mendapat {a} kartu. Panitia juga membagikan {b} kartu tambahan sebagai bonus. Jika jumlah seluruh kartu yang dibagikan adalah {c}, berapa banyak pemain yang mengikuti permainan?",
+      "objek": "banyak pemain",
+      "satuan": "pemain",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa kartu yang didapat setiap pemain?",
+        "isianJumlah": "Masukkan jumlah kartu per pemain...",
+        "total": "Berapa total kartu yang dibagikan?",
+        "isianTotal": "Masukkan total kartu...",
+        "pembuka": "Kita sudah mengetahui bahwa setiap pemain mendapat {a} kartu dan panitia membagikan {b} kartu tambahan, dengan total {c} kartu.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kartu yang dibagikan kepada semua pemain!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara kartu untuk semua pemain, kartu tambahan {b}, dan total kartu {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "pemain",
+        "fbKalimat": "Karena setiap pemain mendapat {a} kartu dan banyak pemain adalah $x$, maka jumlah kartu untuk semua pemain adalah $ax$.",
+        "fbSuku": false,
+        "fbB": "Panitia juga membagikan {b} kartu tambahan sebagai bonus."
+      },
+      "variabel": {
+        "utama": "banyak pemain (x)",
+        "kataKunci": [
+          [
+            "pemain"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "pemain"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "permainan-03",
+      "konteks": "permainan",
+      "cerita": "Setiap putaran permainan memberikan {a} token kepada pemain. Raka juga mendapat {b} token bonus. Jika total token yang dimilikinya {c}, berapa banyak putaran yang telah dimainkan Raka?",
+      "objek": "banyak putaran permainan",
+      "satuan": "putaran",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa token yang didapat setiap putaran?",
+        "isianJumlah": "Masukkan jumlah token per putaran...",
+        "total": "Berapa total token yang dimiliki Raka?",
+        "isianTotal": "Masukkan total token...",
+        "pembuka": "Kita sudah mengetahui bahwa setiap putaran memberikan {a} token dan Raka mendapat {b} token bonus, dengan total {c} token.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk token dari semua putaran!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara token dari semua putaran, token bonus {b}, dan total token {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "putaran",
+        "fbKalimat": "Karena setiap putaran memberikan {a} token dan banyak putaran adalah $x$, maka jumlah token adalah $ax$.",
+        "fbSuku": false,
+        "fbB": "Raka juga mendapat {b} token bonus."
+      },
+      "variabel": {
+        "utama": "banyak putaran permainan (x)",
+        "kataKunci": [
+          [
+            "putaran",
+            "permainan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "putaran",
+            "permainan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "permainan-04",
+      "konteks": "permainan",
+      "cerita": "Maya memiliki sejumlah kartu permainan. Setelah memberikan {b} kartu kepada temannya, ia masih memiliki {c} kartu. Berapa banyak kartu yang dimiliki Maya sebelum diberikan kepada temannya?",
+      "objek": "jumlah kartu sebelum diberikan",
+      "satuan": "kartu",
+      "formatAngka": "angka",
+      "pola": "x-b=c",
+      "model": "x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kartu yang dimiliki Maya?",
+        "isianJumlah": "Masukkan jumlah kartu...",
+        "total": "Berapa sisa kartu Maya setelah diberikan?",
+        "isianTotal": "Masukkan sisa kartu...",
+        "pembuka": "Kita sudah mengetahui bahwa Maya memberikan {b} kartu kepada temannya, dan kartu yang tersisa {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kartu yang dimiliki Maya!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara kartu yang dimiliki Maya, kartu yang diberikan {b}, dan sisa kartu {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bagian",
+        "fbKalimat": "Karena jumlah kartu Maya adalah $x$ dan Maya memberikan {b} kartu, maka:",
+        "fbSuku": false,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "jumlah kartu sebelum diberikan (x)",
+        "kataKunci": [
+          [
+            "kartu",
+            "diberikan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kartu",
+            "diberikan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "permainan-05",
+      "konteks": "permainan",
+      "cerita": "Dalam sebuah permainan, setiap kotak hadiah berisi {a} bintang yang sama banyaknya. Setelah seluruh kotak dibuka dan {b} bintang dipakai untuk menukarkan hadiah, tersisa {c} bintang. Berapa banyak kotak hadiah yang tersedia?",
+      "objek": "banyak kotak hadiah",
+      "satuan": "kotak",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa bintang yang ada dalam setiap kotak hadiah?",
+        "isianJumlah": "Masukkan jumlah bintang per kotak...",
+        "total": "Berapa sisa bintang setelah ditukarkan?",
+        "isianTotal": "Masukkan sisa bintang...",
+        "pembuka": "Kita sudah mengetahui bahwa setiap kotak hadiah berisi {a} bintang, {b} bintang dipakai untuk menukarkan hadiah, dan sisanya {c} bintang.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah bintang dalam semua kotak hadiah!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara bintang dalam semua kotak, bintang yang dipakai {b}, dan sisa bintang {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kotak",
+        "fbKalimat": "Karena setiap kotak hadiah berisi {a} bintang dan banyak kotak adalah $x$, maka jumlah bintang adalah $ax$.",
+        "fbSuku": false,
+        "fbB": "{b} bintang dipakai untuk menukarkan hadiah, sehingga dikurangkan dari total bintang."
+      },
+      "variabel": {
+        "utama": "banyak kotak hadiah (x)",
+        "kataKunci": [
+          [
+            "kotak",
+            "hadiah"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kotak",
+            "hadiah"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "musik-01",
+      "konteks": "musik",
+      "cerita": "Sebuah playlist berisi {a} lagu dengan durasi yang sama. Selain itu, terdapat jingle pembuka selama {b} menit. Jika total durasi playlist adalah {c} menit, berapa durasi satu lagu?",
+      "objek": "durasi satu lagu",
+      "satuan": "menit",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah lagu dalam playlist?",
+        "isianJumlah": "Masukkan jumlah lagu...",
+        "total": "Berapa total durasi playlist?",
+        "isianTotal": "Masukkan total menit...",
+        "pembuka": "Kita sudah mengetahui bahwa playlist berisi {a} lagu dengan durasi yang sama, ditambah jingle pembuka {b} menit, dan total durasi {c} menit.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk durasi seluruh lagu!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara durasi seluruh lagu, durasi jingle {b} menit, dan total durasi {c} menit! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "lagu",
+        "fbKalimat": "Karena playlist berisi {a} lagu dengan durasi $x$ di setiap lagu, maka:",
+        "fbSuku": true,
+        "fbB": "Playlist juga memiliki jingle pembuka selama {b} menit."
+      },
+      "variabel": {
+        "utama": "durasi satu lagu (x)",
+        "kataKunci": [
+          [
+            "durasi",
+            "lagu"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "durasi",
+            "lagu"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "musik-02",
+      "konteks": "musik",
+      "cerita": "Rina membeli {a} tiket konser dengan harga yang sama untuk setiap tiket. Ia juga membayar biaya layanan sebesar Rp{b}. Jika total pembayaran adalah Rp{c}, berapa harga satu tiket konser?",
+      "objek": "harga satu tiket konser",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah tiket konser yang dibeli Rina?",
+        "isianJumlah": "Masukkan jumlah tiket...",
+        "total": "Berapa total uang yang dibayarkan Rina?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa Rina membeli {a} tiket konser dan membayar biaya layanan {b}, dengan total pembayaran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} tiket konser!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} tiket konser, biaya layanan {b}, dan total pembayaran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "tiket",
+        "fbKalimat": "Karena Rina membeli {a} tiket konser dengan harga $x$ per tiket, maka:",
+        "fbSuku": true,
+        "fbB": "Rina juga membayar biaya layanan sebesar Rp{b}."
+      },
+      "variabel": {
+        "utama": "harga satu tiket konser (x)",
+        "kataKunci": [
+          [
+            "tiket",
+            "konser"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "tiket",
+            "konser"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "musik-03",
+      "konteks": "musik",
+      "cerita": "Tempat les musik memungut biaya pendaftaran sebesar Rp{b}. Seorang siswa juga mengikuti {a} pertemuan dengan biaya yang sama untuk setiap pertemuan. Jika total biaya yang dibayar Rp{c}, berapa biaya satu pertemuan les?",
+      "objek": "biaya satu pertemuan les",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah pertemuan les yang diikuti siswa?",
+        "isianJumlah": "Masukkan jumlah pertemuan...",
+        "total": "Berapa total biaya yang dibayar siswa?",
+        "isianTotal": "Masukkan total biaya...",
+        "pembuka": "Kita sudah mengetahui bahwa siswa mengikuti {a} pertemuan les dan membayar biaya pendaftaran {b}, dengan total biaya {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk biaya {a} pertemuan les!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara biaya {a} pertemuan les, biaya pendaftaran {b}, dan total biaya {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "pertemuan",
+        "fbKalimat": "Karena siswa mengikuti {a} pertemuan les dengan biaya $x$ per pertemuan, maka:",
+        "fbSuku": true,
+        "fbB": "Siswa juga membayar biaya pendaftaran sebesar Rp{b}."
+      },
+      "variabel": {
+        "utama": "biaya satu pertemuan les (x)",
+        "kataKunci": [
+          [
+            "pertemuan",
+            "les"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "pertemuan",
+            "les"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "musik-04",
+      "konteks": "musik",
+      "cerita": "Sebuah kelompok musik berlatih selama sejumlah menit. Setelah {b} menit digunakan untuk istirahat, waktu latihan yang tersisa adalah {c} menit. Berapa lama waktu latihan sebelum istirahat?",
+      "objek": "durasi latihan sebelum istirahat",
+      "satuan": "menit",
+      "formatAngka": "angka",
+      "pola": "x-b=c",
+      "model": "x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa lama waktu latihan sebelum istirahat?",
+        "isianJumlah": "Masukkan jumlah menit...",
+        "total": "Berapa waktu latihan yang tersisa?",
+        "isianTotal": "Masukkan sisa menit...",
+        "pembuka": "Kita sudah mengetahui bahwa {b} menit digunakan untuk istirahat, dan waktu latihan yang tersisa {c} menit.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk lama latihan sebelum istirahat!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara lama latihan sebelum istirahat, waktu istirahat {b} menit, dan sisa waktu latihan {c} menit! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bagian",
+        "fbKalimat": "Karena lama latihan sebelum istirahat adalah $x$ menit dan {b} menit digunakan untuk istirahat, maka:",
+        "fbSuku": false,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "durasi latihan sebelum istirahat (x)",
+        "kataKunci": [
+          [
+            "durasi",
+            "latihan",
+            "istirahat"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "durasi",
+            "latihan",
+            "istirahat"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "musik-05",
+      "konteks": "musik",
+      "cerita": "Seorang penyanyi berlatih {a} lagu dengan durasi yang sama. Setelah seluruh latihan selesai, {b} menit dikurangkan untuk jeda, sehingga total waktu latihan menjadi {c} menit. Berapa durasi latihan untuk setiap lagu?",
+      "objek": "durasi latihan setiap lagu",
+      "satuan": "menit",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah lagu yang dilatih penyanyi?",
+        "isianJumlah": "Masukkan jumlah lagu...",
+        "total": "Berapa total waktu latihan yang tercatat?",
+        "isianTotal": "Masukkan total menit...",
+        "pembuka": "Kita sudah mengetahui bahwa penyanyi berlatih {a} lagu dengan durasi sama, dikurangi jeda {b} menit, sehingga total waktu latihan {c} menit.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk durasi seluruh lagu sebelum dikurangi jeda!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara durasi seluruh lagu, jeda {b} menit, dan total waktu latihan {c} menit! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "lagu",
+        "fbKalimat": "Karena penyanyi berlatih {a} lagu dengan durasi $x$ di setiap lagu, maka:",
+        "fbSuku": true,
+        "fbB": "{b} menit dikurangkan untuk jeda latihan."
+      },
+      "variabel": {
+        "utama": "durasi latihan setiap lagu (x)",
+        "kataKunci": [
+          [
+            "durasi",
+            "latihan",
+            "lagu"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "durasi",
+            "latihan",
+            "lagu"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "belanja-01",
+      "konteks": "belanja",
+      "cerita": "Dina membeli {a} buku tulis dengan harga yang sama. Ia juga membeli satu pena seharga Rp{b}. Jika total pembayaran adalah Rp{c}, berapa harga satu buku tulis?",
+      "objek": "harga satu buku tulis",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah buku tulis yang dibeli Dina?",
+        "isianJumlah": "Masukkan jumlah buku...",
+        "total": "Berapa total uang yang dibayarkan Dina?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa Dina membeli {a} buku tulis dan satu pena seharga {b}, dengan total pembayaran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} buku tulis!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} buku tulis, harga pena {b}, dan total pembayaran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "buku tulis",
+        "fbKalimat": "Karena Dina membeli {a} buku tulis dengan harga $x$ per buku, maka:",
+        "fbSuku": true,
+        "fbB": "Ia juga membeli satu pena seharga Rp{b}."
+      },
+      "variabel": {
+        "utama": "harga satu buku tulis (x)",
+        "kataKunci": [
+          [
+            "buku",
+            "tulis"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "buku",
+            "tulis"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "belanja-02",
+      "konteks": "belanja",
+      "cerita": "Ayah membeli {a} meter kain dengan harga yang sama untuk setiap meter. Ia juga membayar biaya jahit sebesar Rp{b}. Jika total biaya yang dikeluarkan Rp{c}, berapa harga satu meter kain?",
+      "objek": "harga satu meter kain",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa meter kain yang dibeli Ayah?",
+        "isianJumlah": "Masukkan jumlah meter...",
+        "total": "Berapa total biaya yang dikeluarkan Ayah?",
+        "isianTotal": "Masukkan total biaya...",
+        "pembuka": "Kita sudah mengetahui bahwa Ayah membeli {a} meter kain dan membayar biaya jahit {b}, dengan total biaya {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} meter kain!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} meter kain, biaya jahit {b}, dan total biaya {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "meter",
+        "fbKalimat": "Karena Ayah membeli {a} meter kain dengan harga $x$ per meter, maka:",
+        "fbSuku": true,
+        "fbB": "Ayah juga membayar biaya jahit sebesar Rp{b}."
+      },
+      "variabel": {
+        "utama": "harga satu meter kain (x)",
+        "kataKunci": [
+          [
+            "meter",
+            "kain"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "meter",
+            "kain"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "belanja-03",
+      "konteks": "belanja",
+      "cerita": "Siti membeli {a} paket alat tulis dengan harga yang sama. Jika total pembayaran untuk seluruh paket adalah Rp{c}, berapa harga satu paket alat tulis?",
+      "objek": "harga satu paket alat tulis",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax=c",
+      "model": "{a}x = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah paket alat tulis yang dibeli Siti?",
+        "isianJumlah": "Masukkan jumlah paket...",
+        "total": "Berapa total uang yang dibayarkan Siti?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa Siti membeli {a} paket alat tulis dengan total pembayaran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} paket alat tulis!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} paket alat tulis dan total pembayaran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "paket",
+        "fbKalimat": "Karena Siti membeli {a} paket alat tulis dengan harga $x$ per paket, maka:",
+        "fbSuku": true,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "harga satu paket alat tulis (x)",
+        "kataKunci": [
+          [
+            "paket",
+            "alat",
+            "tulis"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "paket",
+            "alat",
+            "tulis"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "belanja-04",
+      "konteks": "belanja",
+      "cerita": "Doni memiliki sejumlah uang. Setelah membeli sebuah penggaris seharga Rp{b}, uangnya tersisa Rp{c}. Berapa jumlah uang Doni sebelum membeli penggaris?",
+      "objek": "uang Doni sebelum membeli penggaris",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "x-b=c",
+      "model": "x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah uang Doni sebelum membeli penggaris?",
+        "isianJumlah": "Masukkan jumlah uang...",
+        "total": "Berapa sisa uang Doni setelah membeli penggaris?",
+        "isianTotal": "Masukkan sisa uang...",
+        "pembuka": "Kita sudah mengetahui bahwa Doni membeli penggaris seharga {b}, dan uangnya tersisa {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah uang Doni!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara uang Doni, harga penggaris {b}, dan sisa uang {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bagian",
+        "fbKalimat": "Karena uang Doni adalah $x$ dan Doni membeli penggaris seharga {b}, maka:",
+        "fbSuku": false,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "uang Doni sebelum membeli penggaris (x)",
+        "kataKunci": [
+          [
+            "Doni",
+            "membeli",
+            "penggaris"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "Doni",
+            "membeli",
+            "penggaris"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "belanja-05",
+      "konteks": "belanja",
+      "cerita": "Sebuah toko menyiapkan {a} paket hadiah dengan isi yang sama. Setelah seluruh paket dibuka dan {b} barang dipakai untuk keperluan toko, tersisa {c} barang. Berapa banyak barang dalam setiap paket sebelum dipakai?",
+      "objek": "jumlah barang dalam satu paket",
+      "satuan": "barang",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah paket hadiah yang disiapkan toko?",
+        "isianJumlah": "Masukkan jumlah paket...",
+        "total": "Berapa sisa barang setelah dipakai?",
+        "isianTotal": "Masukkan sisa barang...",
+        "pembuka": "Kita sudah mengetahui bahwa toko menyiapkan {a} paket hadiah dengan isi yang sama, {b} barang dipakai untuk keperluan toko, dan sisanya {c} barang.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah barang dalam {a} paket!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara barang dalam {a} paket, barang yang dipakai {b}, dan sisa barang {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "paket",
+        "fbKalimat": "Karena toko menyiapkan {a} paket hadiah dengan $x$ barang di setiap paket, maka:",
+        "fbSuku": true,
+        "fbB": "{b} barang dipakai untuk keperluan toko, sehingga dikurangkan dari total barang."
+      },
+      "variabel": {
+        "utama": "jumlah barang dalam satu paket (x)",
+        "kataKunci": [
+          [
+            "barang",
+            "paket"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "barang",
+            "paket"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sekolah-01",
+      "konteks": "sekolah",
+      "cerita": "Kelas VII membeli {a} kotak pensil dengan harga yang sama. Kelas tersebut juga membeli satu penghapus seharga Rp{b}. Jika total pembayaran adalah Rp{c}, berapa harga satu kotak pensil?",
+      "objek": "harga satu kotak pensil",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kotak pensil yang dibeli kelas?",
+        "isianJumlah": "Masukkan jumlah kotak...",
+        "total": "Berapa total uang yang dibayarkan kelas?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa kelas membeli {a} kotak pensil dan satu penghapus seharga {b}, dengan total pembayaran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} kotak pensil!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} kotak pensil, harga penghapus {b}, dan total pembayaran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kotak",
+        "fbKalimat": "Karena kelas membeli {a} kotak pensil dengan harga $x$ per kotak, maka:",
+        "fbSuku": true,
+        "fbB": "Kelas juga membeli satu penghapus seharga Rp{b}."
+      },
+      "variabel": {
+        "utama": "harga satu kotak pensil (x)",
+        "kataKunci": [
+          [
+            "kotak",
+            "pensil"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kotak",
+            "pensil"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sekolah-02",
+      "konteks": "sekolah",
+      "cerita": "Siswa membayar iuran untuk {a} kegiatan sekolah dengan nominal yang sama untuk setiap kegiatan. Selain itu, terdapat biaya administrasi sebesar Rp{b}. Jika total iuran yang dibayarkan Rp{c}, berapa iuran untuk satu kegiatan?",
+      "objek": "iuran satu kegiatan",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kegiatan sekolah yang diikuti siswa?",
+        "isianJumlah": "Masukkan jumlah kegiatan...",
+        "total": "Berapa total iuran yang dibayarkan siswa?",
+        "isianTotal": "Masukkan total iuran...",
+        "pembuka": "Kita sudah mengetahui bahwa siswa membayar iuran {a} kegiatan sekolah dan biaya administrasi {b}, dengan total iuran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk iuran {a} kegiatan sekolah!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara iuran {a} kegiatan, biaya administrasi {b}, dan total iuran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kegiatan",
+        "fbKalimat": "Karena siswa membayar iuran $x$ untuk setiap kegiatan dan ada {a} kegiatan, maka:",
+        "fbSuku": true,
+        "fbB": "Siswa juga membayar biaya administrasi sebesar Rp{b}."
+      },
+      "variabel": {
+        "utama": "iuran satu kegiatan (x)",
+        "kataKunci": [
+          [
+            "iuran",
+            "kegiatan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "iuran",
+            "kegiatan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sekolah-03",
+      "konteks": "sekolah",
+      "cerita": "Perpustakaan membeli {a} rak buku dengan harga yang sama. Jika total biaya pembelian seluruh rak adalah Rp{c}, berapa harga satu rak buku?",
+      "objek": "harga satu rak buku",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax=c",
+      "model": "{a}x = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah rak buku yang dibeli perpustakaan?",
+        "isianJumlah": "Masukkan jumlah rak...",
+        "total": "Berapa total uang yang dikeluarkan perpustakaan?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa perpustakaan membeli {a} rak buku dengan total biaya {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} rak buku!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} rak buku dan total biaya {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "rak",
+        "fbKalimat": "Karena perpustakaan membeli {a} rak buku dengan harga $x$ per rak, maka:",
+        "fbSuku": true,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "harga satu rak buku (x)",
+        "kataKunci": [
+          [
+            "rak",
+            "buku"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "rak",
+            "buku"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sekolah-04",
+      "konteks": "sekolah",
+      "cerita": "Perpustakaan memiliki sejumlah buku. Setelah {b} buku dipinjam oleh siswa, masih tersisa {c} buku di perpustakaan. Berapa jumlah buku sebelum dipinjam?",
+      "objek": "jumlah buku sebelum dipinjam",
+      "satuan": "buku",
+      "formatAngka": "angka",
+      "pola": "x-b=c",
+      "model": "x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah buku sebelum dipinjam?",
+        "isianJumlah": "Masukkan jumlah buku...",
+        "total": "Berapa sisa buku di perpustakaan?",
+        "isianTotal": "Masukkan sisa buku...",
+        "pembuka": "Kita sudah mengetahui bahwa {b} buku dipinjam oleh siswa, dan sisa buku di perpustakaan {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah buku sebelum dipinjam!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara jumlah buku sebelum dipinjam, buku yang dipinjam {b}, dan sisa buku {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bagian",
+        "fbKalimat": "Karena jumlah buku sebelum dipinjam adalah $x$ dan {b} buku dipinjam, maka:",
+        "fbSuku": false,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "jumlah buku sebelum dipinjam (x)",
+        "kataKunci": [
+          [
+            "buku",
+            "dipinjam"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "buku",
+            "dipinjam"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sekolah-05",
+      "konteks": "sekolah",
+      "cerita": "Sekolah menyiapkan {a} kotak alat tulis dengan isi yang sama. Setelah seluruh kotak dibuka dan {b} alat tulis dibagikan kepada siswa, tersisa {c} alat tulis. Berapa banyak alat tulis dalam setiap kotak sebelum dibagikan?",
+      "objek": "jumlah alat tulis dalam satu kotak",
+      "satuan": "alat tulis",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kotak alat tulis yang disiapkan sekolah?",
+        "isianJumlah": "Masukkan jumlah kotak...",
+        "total": "Berapa sisa alat tulis setelah dibagikan?",
+        "isianTotal": "Masukkan sisa alat tulis...",
+        "pembuka": "Kita sudah mengetahui bahwa sekolah menyiapkan {a} kotak alat tulis, {b} alat tulis dibagikan kepada siswa, dan sisanya {c} alat tulis.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah alat tulis dalam {a} kotak!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara alat tulis dalam {a} kotak, alat tulis yang dibagikan {b}, dan sisa alat tulis {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kotak",
+        "fbKalimat": "Karena sekolah menyiapkan {a} kotak alat tulis dengan $x$ alat tulis di setiap kotak, maka:",
+        "fbSuku": true,
+        "fbB": "{b} alat tulis dibagikan kepada siswa, sehingga dikurangkan dari total alat tulis."
+      },
+      "variabel": {
+        "utama": "jumlah alat tulis dalam satu kotak (x)",
+        "kataKunci": [
+          [
+            "alat",
+            "tulis",
+            "kotak"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "alat",
+            "tulis",
+            "kotak"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "transportasi-01",
+      "konteks": "transportasi",
+      "cerita": "Rina melakukan {a} kali perjalanan menggunakan angkutan dengan tarif yang sama untuk setiap perjalanan. Ia juga membayar biaya tol sebesar Rp{b}. Jika total biaya yang dikeluarkan Rp{c}, berapa tarif satu perjalanan?",
+      "objek": "tarif satu perjalanan",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa kali Rina melakukan perjalanan?",
+        "isianJumlah": "Masukkan jumlah perjalanan...",
+        "total": "Berapa total biaya yang dikeluarkan Rina?",
+        "isianTotal": "Masukkan total biaya...",
+        "pembuka": "Kita sudah mengetahui bahwa Rina melakukan {a} perjalanan dan membayar biaya tol {b}, dengan total biaya {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk biaya {a} perjalanan!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara biaya {a} perjalanan, biaya tol {b}, dan total biaya {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "perjalanan",
+        "fbKalimat": "Karena Rina melakukan {a} perjalanan dengan tarif $x$ per perjalanan, maka:",
+        "fbSuku": true,
+        "fbB": "Rina juga membayar biaya tol sebesar Rp{b}."
+      },
+      "variabel": {
+        "utama": "tarif satu perjalanan (x)",
+        "kataKunci": [
+          [
+            "tarif",
+            "perjalanan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "tarif",
+            "perjalanan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "transportasi-02",
+      "konteks": "transportasi",
+      "cerita": "Rina membeli {a} tiket kereta dengan harga yang sama untuk setiap tiket. Ia juga membayar biaya layanan sebesar Rp{b}. Jika total pembayaran Rp{c}, berapa harga satu tiket kereta?",
+      "objek": "harga satu tiket kereta",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah tiket kereta yang dibeli Rina?",
+        "isianJumlah": "Masukkan jumlah tiket...",
+        "total": "Berapa total uang yang dibayarkan Rina?",
+        "isianTotal": "Masukkan total harga...",
+        "pembuka": "Kita sudah mengetahui bahwa Rina membeli {a} tiket kereta dan membayar biaya layanan {b}, dengan total pembayaran {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} tiket kereta!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} tiket kereta, biaya layanan {b}, dan total pembayaran {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "tiket",
+        "fbKalimat": "Karena Rina membeli {a} tiket kereta dengan harga $x$ per tiket, maka:",
+        "fbSuku": true,
+        "fbB": "Rina juga membayar biaya layanan sebesar Rp{b}."
+      },
+      "variabel": {
+        "utama": "harga satu tiket kereta (x)",
+        "kataKunci": [
+          [
+            "tiket",
+            "kereta"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "tiket",
+            "kereta"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "transportasi-03",
+      "konteks": "transportasi",
+      "cerita": "Pak Andi membeli {a} liter bahan bakar dengan harga yang sama untuk setiap liter. Ia juga membayar biaya parkir sebesar Rp{b}. Jika total biaya yang dibayar Rp{c}, berapa harga satu liter bahan bakar?",
+      "objek": "harga satu liter bahan bakar",
+      "satuan": "",
+      "formatAngka": "rupiah",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa liter bahan bakar yang dibeli Pak Andi?",
+        "isianJumlah": "Masukkan jumlah liter...",
+        "total": "Berapa total biaya yang dibayar Pak Andi?",
+        "isianTotal": "Masukkan total biaya...",
+        "pembuka": "Kita sudah mengetahui bahwa Pak Andi membeli {a} liter bahan bakar dan membayar biaya parkir {b}, dengan total biaya {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk harga {a} liter bahan bakar!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara harga {a} liter bahan bakar, biaya parkir {b}, dan total biaya {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "liter",
+        "fbKalimat": "Karena Pak Andi membeli {a} liter bahan bakar dengan harga $x$ per liter, maka:",
+        "fbSuku": true,
+        "fbB": "Pak Andi juga membayar biaya parkir sebesar Rp{b}."
+      },
+      "variabel": {
+        "utama": "harga satu liter bahan bakar (x)",
+        "kataKunci": [
+          [
+            "liter",
+            "bahan",
+            "bakar"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "liter",
+            "bahan",
+            "bakar"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "transportasi-04",
+      "konteks": "transportasi",
+      "cerita": "Sebuah bus memiliki sejumlah penumpang. Setelah {b} penumpang turun di halte pertama, masih ada {c} penumpang di dalam bus. Berapa jumlah penumpang sebelum bus berhenti di halte pertama?",
+      "objek": "jumlah penumpang sebelum berhenti",
+      "satuan": "penumpang",
+      "formatAngka": "angka",
+      "pola": "x-b=c",
+      "model": "x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah penumpang sebelum bus berhenti?",
+        "isianJumlah": "Masukkan jumlah penumpang...",
+        "total": "Berapa penumpang yang tersisa di dalam bus?",
+        "isianTotal": "Masukkan jumlah penumpang sisa...",
+        "pembuka": "Kita sudah mengetahui bahwa {b} penumpang turun di halte pertama, dan masih ada {c} penumpang di dalam bus.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah penumpang sebelum bus berhenti!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara jumlah penumpang sebelum berhenti, penumpang yang turun {b}, dan sisa penumpang {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bagian",
+        "fbKalimat": "Karena jumlah penumpang sebelum berhenti adalah $x$ dan {b} penumpang turun, maka:",
+        "fbSuku": false,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "jumlah penumpang sebelum berhenti (x)",
+        "kataKunci": [
+          [
+            "penumpang",
+            "berhenti"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "penumpang",
+            "berhenti"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "transportasi-05",
+      "konteks": "transportasi",
+      "cerita": "Sebuah perusahaan menyediakan {a} bus dengan jumlah kursi yang sama pada setiap bus. Setelah seluruh bus diperiksa, {b} kursi rusak dan tidak dapat digunakan, sehingga kursi yang masih dapat digunakan berjumlah {c}. Berapa jumlah kursi pada setiap bus sebelum ada yang rusak?",
+      "objek": "jumlah kursi dalam satu bus",
+      "satuan": "kursi",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah bus yang disediakan perusahaan?",
+        "isianJumlah": "Masukkan jumlah bus...",
+        "total": "Berapa kursi yang masih dapat digunakan?",
+        "isianTotal": "Masukkan jumlah kursi...",
+        "pembuka": "Kita sudah mengetahui bahwa perusahaan menyediakan {a} bus dengan jumlah kursi yang sama, {b} kursi rusak, dan kursi yang masih dapat digunakan {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kursi dalam {a} bus!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara kursi dalam {a} bus, kursi yang rusak {b}, dan kursi yang masih dapat digunakan {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bus",
+        "fbKalimat": "Karena perusahaan menyediakan {a} bus dengan $x$ kursi di setiap bus, maka:",
+        "fbSuku": true,
+        "fbB": "{b} kursi rusak sehingga dikurangkan dari jumlah kursi."
+      },
+      "variabel": {
+        "utama": "jumlah kursi dalam satu bus (x)",
+        "kataKunci": [
+          [
+            "kursi",
+            "bus"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kursi",
+            "bus"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lingkungan-01",
+      "konteks": "lingkungan",
+      "cerita": "Kelompok Pramuka menanam {a} paket bibit dengan jumlah yang sama pada setiap paket. Mereka juga mendapat {b} bibit sumbangan. Jika total bibit yang dimiliki adalah {c}, berapa banyak bibit dalam satu paket?",
+      "objek": "jumlah bibit dalam satu paket",
+      "satuan": "bibit",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah paket bibit yang ditanam Pramuka?",
+        "isianJumlah": "Masukkan jumlah paket...",
+        "total": "Berapa total bibit yang dimiliki kelompok?",
+        "isianTotal": "Masukkan total bibit...",
+        "pembuka": "Kita sudah mengetahui bahwa Pramuka menanam {a} paket bibit dan mendapat {b} bibit sumbangan, dengan total bibit {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah bibit dalam {a} paket!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara bibit dalam {a} paket, bibit sumbangan {b}, dan total bibit {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "paket",
+        "fbKalimat": "Karena Pramuka menanam {a} paket bibit dengan $x$ bibit di setiap paket, maka:",
+        "fbSuku": true,
+        "fbB": "Mereka juga mendapat {b} bibit sumbangan."
+      },
+      "variabel": {
+        "utama": "jumlah bibit dalam satu paket (x)",
+        "kataKunci": [
+          [
+            "bibit",
+            "paket"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "bibit",
+            "paket"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lingkungan-02",
+      "konteks": "lingkungan",
+      "cerita": "Sebanyak {a} kelas mengumpulkan kantong sampah daur ulang dengan jumlah yang sama untuk setiap kelas. Selain itu, terdapat {b} kantong tambahan dari kegiatan bersama. Jika total kantong yang terkumpul {c}, berapa banyak kantong yang dikumpulkan satu kelas?",
+      "objek": "jumlah kantong per kelas",
+      "satuan": "kantong",
+      "formatAngka": "angka",
+      "pola": "ax+b=c",
+      "model": "{a}x + {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah kelas yang mengumpulkan kantong?",
+        "isianJumlah": "Masukkan jumlah kelas...",
+        "total": "Berapa total kantong sampah yang terkumpul?",
+        "isianTotal": "Masukkan total kantong...",
+        "pembuka": "Kita sudah mengetahui bahwa {a} kelas mengumpulkan kantong sampah dengan jumlah sama, ditambah {b} kantong dari kegiatan bersama, dan total kantong {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kantong dari {a} kelas!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara kantong dari {a} kelas, kantong tambahan {b}, dan total kantong {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "kelas",
+        "fbKalimat": "Karena {a} kelas mengumpulkan $x$ kantong di setiap kelas, maka:",
+        "fbSuku": true,
+        "fbB": "Ada {b} kantong tambahan dari kegiatan bersama."
+      },
+      "variabel": {
+        "utama": "jumlah kantong per kelas (x)",
+        "kataKunci": [
+          [
+            "kantong",
+            "kelas"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kantong",
+            "kelas"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lingkungan-03",
+      "konteks": "lingkungan",
+      "cerita": "Sebuah koperasi menyediakan {a} krat air minum dengan jumlah botol yang sama pada setiap krat. Jika jumlah seluruh botol adalah {c}, berapa banyak botol dalam satu krat?",
+      "objek": "jumlah botol dalam satu krat",
+      "satuan": "botol",
+      "formatAngka": "angka",
+      "pola": "ax=c",
+      "model": "{a}x = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah krat air minum yang disediakan koperasi?",
+        "isianJumlah": "Masukkan jumlah krat...",
+        "total": "Berapa total botol air minum?",
+        "isianTotal": "Masukkan total botol...",
+        "pembuka": "Kita sudah mengetahui bahwa koperasi menyediakan {a} krat air minum dengan total {c} botol.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah botol dalam {a} krat!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara botol dalam {a} krat dan total botol {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "krat",
+        "fbKalimat": "Karena koperasi menyediakan {a} krat dengan $x$ botol di setiap krat, maka:",
+        "fbSuku": true,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "jumlah botol dalam satu krat (x)",
+        "kataKunci": [
+          [
+            "botol",
+            "krat"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "botol",
+            "krat"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lingkungan-04",
+      "konteks": "lingkungan",
+      "cerita": "Sebuah kelompok memiliki sejumlah bibit tanaman. Setelah {b} bibit dibagikan kepada warga, masih tersisa {c} bibit. Berapa banyak bibit yang dimiliki kelompok tersebut sebelum dibagikan?",
+      "objek": "jumlah bibit sebelum dibagikan",
+      "satuan": "bibit",
+      "formatAngka": "angka",
+      "pola": "x-b=c",
+      "model": "x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah bibit sebelum dibagikan?",
+        "isianJumlah": "Masukkan jumlah bibit...",
+        "total": "Berapa bibit yang masih tersisa?",
+        "isianTotal": "Masukkan jumlah bibit sisa...",
+        "pembuka": "Kita sudah mengetahui bahwa {b} bibit dibagikan kepada warga, dan sisa bibit {c}.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah bibit sebelum dibagikan!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara jumlah bibit sebelum dibagikan, bibit yang dibagikan {b}, dan sisa bibit {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "bagian",
+        "fbKalimat": "Karena jumlah bibit sebelum dibagikan adalah $x$ dan {b} bibit dibagikan, maka:",
+        "fbSuku": false,
+        "fbB": ""
+      },
+      "variabel": {
+        "utama": "jumlah bibit sebelum dibagikan (x)",
+        "kataKunci": [
+          [
+            "bibit",
+            "dibagikan"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "bibit",
+            "dibagikan"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lingkungan-05",
+      "konteks": "lingkungan",
+      "cerita": "Sebuah kelompok menyiapkan {a} wadah kompos dengan kapasitas yang sama. Setelah seluruh wadah diisi dan {b} kilogram kompos dipakai untuk kebun, tersisa {c} kilogram. Berapa kilogram kompos dalam setiap wadah sebelum dipakai?",
+      "objek": "jumlah kompos dalam satu wadah",
+      "satuan": "kilogram",
+      "formatAngka": "angka",
+      "pola": "ax-b=c",
+      "model": "{a}x - {b} = {c}",
+      "tanya": {
+        "jumlah": "Berapa jumlah wadah kompos yang disiapkan kelompok?",
+        "isianJumlah": "Masukkan jumlah wadah...",
+        "total": "Berapa kilogram kompos yang tersisa?",
+        "isianTotal": "Masukkan jumlah kilogram sisa...",
+        "pembuka": "Kita sudah mengetahui bahwa kelompok menyiapkan {a} wadah kompos dengan kapasitas sama, {b} kilogram kompos dipakai untuk kebun, dan sisa {c} kilogram.",
+        "pertanyaanBentuk": "Tuliskan bentuk matematika untuk jumlah kompos dalam {a} wadah!",
+        "pertanyaanModel": "Berdasarkan cerita, susun model matematika lengkap yang menunjukkan hubungan antara kompos dalam {a} wadah, kompos yang dipakai {b}, dan sisa kompos {c}! Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        "bagian": "wadah",
+        "fbKalimat": "Karena kelompok menyiapkan {a} wadah kompos dengan $x$ kilogram di setiap wadah, maka:",
+        "fbSuku": true,
+        "fbB": "{b} kilogram kompos dipakai untuk kebun, sehingga dikurangkan dari total kompos."
+      },
+      "variabel": {
+        "utama": "jumlah kompos dalam satu wadah (x)",
+        "kataKunci": [
+          [
+            "kompos",
+            "wadah"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "kompos",
+            "wadah"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "versi": 3,
+    "status": "draft",
+    "topikId": "topik-4"
+  },
+  "soal": [
+    {
+      "id": "t4-q1",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Nilai $x$ yang memenuhi persamaan $x+6=14$ adalah ....",
+      "pembahasan": "Kurangi kedua ruas dengan 6: $x+6-6=14-6$, sehingga $x=8$.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$x=6$"
+        },
+        {
+          "id": "b",
+          "teks": "$x=8$"
+        },
+        {
+          "id": "c",
+          "teks": "$x=9$"
+        }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t4-q2",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Untuk menyelesaikan persamaan $x-5=9$, operasi kebalikan yang tepat adalah ....",
+      "pembahasan": "Karena $x$ dikurangi 5, operasi kebalikannya adalah penjumlahan 5 pada kedua ruas: $x-5+5=9+5$.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "Menambahkan 5 pada kedua ruas"
+        },
+        {
+          "id": "b",
+          "teks": "Mengurangkan 5 pada kedua ruas"
+        },
+        {
+          "id": "c",
+          "teks": "Mengalikan kedua ruas dengan 5"
+        }
+      ],
+      "jawaban": "a"
+    },
+    {
+      "id": "t4-q3",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Jika kedua ruas persamaan dikalikan dengan bilangan yang sama, sifat persamaan yang digunakan adalah ....",
+      "pembahasan": "Sifat perkalian menyatakan bahwa kedua ruas dikalikan dengan bilangan yang sama, sehingga persamaan tetap berlaku.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "Sifat penjumlahan"
+        },
+        {
+          "id": "b",
+          "teks": "Sifat pengurangan"
+        },
+        {
+          "id": "c",
+          "teks": "Sifat perkalian"
+        }
+      ],
+      "jawaban": "c"
+    },
+    {
+      "id": "t4-q4",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Penyelesaian dari persamaan $4x=28$ adalah ....",
+      "pembahasan": "Bagi kedua ruas dengan 4: $\\frac{4x}{4}=\\frac{28}{4}$, sehingga $x=7$.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$x=6$"
+        },
+        {
+          "id": "b",
+          "teks": "$x=7$"
+        },
+        {
+          "id": "c",
+          "teks": "$x=8$"
+        }
+      ],
+      "jawaban": "b"
+    },
+    {
+      "id": "t4-q5",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Diketahui persamaan $2x+3=11$. Jika diperoleh $x=4$, hasil pemeriksaan dengan substitusi adalah ....",
+      "pembahasan": "Substitusikan $x=4$ ke persamaan: $2(4)+3=8+3=11$, sehingga $11=11$. Nilai $x=4$ benar.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$2(4)+3=11$, sehingga $11=11$"
+        },
+        {
+          "id": "b",
+          "teks": "$2(4)+3=8$, sehingga $8=11$"
+        },
+        {
+          "id": "c",
+          "teks": "$2(4)+3=14$, sehingga $14=11$"
+        }
+      ],
+      "jawaban": "a"
+    }
+  ]
+}

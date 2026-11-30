@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "versi": 3,
+    "status": "draft",
+    "topikId": "topik-5"
+  },
+  "soal": [
+    {
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Rani membeli 5 buah penghapus dengan harga yang sama. Total harga seluruh penghapus adalah Rp10.000. Jika $x$ menyatakan harga satu penghapus, apa yang ditanyakan dalam permasalahan tersebut?",
+      "pembahasan": "Karena $x$ menyatakan harga satu penghapus, maka yang dicari adalah nilai $x$, yaitu harga satu penghapus.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "Jumlah seluruh penghapus"
+        },
+        {
+          "id": "b",
+          "teks": "Harga satu penghapus"
+        },
+        {
+          "id": "c",
+          "teks": "Total harga seluruh penghapus"
+        }
+      ],
+      "jawaban": "b",
+      "id": "t5-q1"
+    },
+    {
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Budi membeli 4 buah roti dengan harga yang sama. Total harga yang harus dibayar adalah Rp20.000. Jika $x$ adalah harga satu roti, model matematika yang tepat adalah ....",
+      "pembahasan": "Harga satu roti adalah $x$. Karena Budi membeli 4 roti, total harganya adalah $x+x+x+x=4x$. Jadi, model matematikanya adalah $4x=20.000$.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "$4+x=20.000$"
+        },
+        {
+          "id": "b",
+          "teks": "$x-4=20.000$"
+        },
+        {
+          "id": "c",
+          "teks": "$4x=20.000$"
+        }
+      ],
+      "jawaban": "c",
+      "id": "t5-q2"
+    },
+    {
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Sebuah toko menjual 5 buku tulis dengan harga yang sama. Total harga kelima buku tersebut adalah Rp25.000. Persamaan yang diperoleh adalah $5x=25.000$. Berapakah harga satu buku tulis?",
+      "pembahasan": "Dari $5x=25.000$, kedua ruas dibagi 5 sehingga $x=25.000 : 5=5.000$. Jadi, harga satu buku tulis adalah Rp5.000.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "Rp4.000"
+        },
+        {
+          "id": "b",
+          "teks": "Rp5.000"
+        },
+        {
+          "id": "c",
+          "teks": "Rp6.000"
+        }
+      ],
+      "jawaban": "b",
+      "id": "t5-q3"
+    },
+    {
+      "id": "t5-q4",
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Ibu membeli 3 kg apel dan 1 kg jeruk. Harga 1 kg jeruk 20.000 rupiah. Total belanja 50.000 rupiah. Berapa harga 1 kg apel?",
+      "pembahasan": "Misalkan harga 1 kg apel x rupiah. Maka 3x + 20.000 = 50.000, sehingga 3x = 30.000 dan x = 10.000.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "10.000 rupiah"
+        },
+        {
+          "id": "b",
+          "teks": "15.000 rupiah"
+        },
+        {
+          "id": "c",
+          "teks": "30.000 rupiah"
+        }
+      ],
+      "jawaban": "a"
+    },
+    {
+      "tipe": "pilihan-ganda",
+      "pertanyaan": "Alya membeli 2 kotak pensil dengan harga yang sama. Ia membayar sebesar Rp16.000. Jika $x$ menyatakan harga satu kotak pensil, berapakah harga satu kotak pensil?",
+      "pembahasan": "Diketahui jumlah kotak pensil 2 dan total harga Rp16.000. Model matematikanya $2x=16.000$. Kedua ruas dibagi 2 sehingga $x=8.000$. Jadi, harga satu kotak pensil adalah Rp8.000.",
+      "opsi": [
+        {
+          "id": "a",
+          "teks": "Rp6.000"
+        },
+        {
+          "id": "b",
+          "teks": "Rp8.000"
+        },
+        {
+          "id": "c",
+          "teks": "Rp10.000"
+        }
+      ],
+      "jawaban": "b",
+      "id": "t5-q5"
+    }
+  ]
+}
