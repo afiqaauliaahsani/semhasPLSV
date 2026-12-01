@@ -90,13 +90,17 @@ describe("Halaman Materi", () => {
     expect(screen.queryByText(/Ronde kilat/)).not.toBeInTheDocument();
   });
 
-  it("menahan tombol berikutnya sampai video ditonton atau tantangan dijawab", () => {
+  it("membiarkan lanjut dari video tanpa harus menontonnya sampai habis", () => {
     renderMateri();
 
-    expect(screen.getByRole("button", { name: /Berikutnya/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Berikutnya/ })).not.toBeDisabled();
     expect(
-      screen.getByText("Tonton videonya sampai selesai dulu, ya."),
-    ).toBeInTheDocument();
+      screen.queryByText("Tonton videonya sampai selesai dulu, ya."),
+    ).not.toBeInTheDocument();
+  });
+
+  it("tetap menahan materi tertulis sampai tantangan dijawab", () => {
+    renderMateri();
 
     keLangkah(2);
     expect(screen.getByRole("button", { name: /Berikutnya/ })).toBeDisabled();

@@ -203,8 +203,9 @@
       "judul": "Memahami Konsep Persamaan dan Kesetaraan",
       "deskripsi": "Tulis bentuk aljabar dengan benar dan sederhanakan suku sejenis.",
       "tujuan": [
-        "Memahami arti tanda sama dengan dan konsep kesetaraan.",
-        "Mengidentifikasi persamaan, ruas kiri, dan ruas kanan dalam kalimat matematika."
+        "Memahami pengertian persamaan dan tanda sama dengan (=).",
+        "Membedakan bentuk aljabar dan persamaan.",
+        "Mengidentifikasi ruas kiri dan ruas kanan serta memahami konsep kesetaraan."
       ],
       "materi": {
         "bagian": [
@@ -354,8 +355,9 @@
       "judul": "Mengenal Persamaan Linear Satu Variabel",
       "deskripsi": "Kenali persamaan dan susun persamaan dari cerita.",
       "tujuan": [
-        "Memahami arti tanda sama dengan serta sisi kiri dan sisi kanan persamaan.",
-        "Menuliskan model persamaan linear satu variabel dari masalah nyata."
+        "Memahami pengertian dan bentuk umum Persamaan Linear Satu Variabel (PLSV).",
+        "Mengidentifikasi ciri-ciri PLSV berdasarkan tanda sama dengan, jenis variabel, dan pangkat variabel.",
+        "Membedakan PLSV dan bukan PLSV."
       ],
       "materi": {
         "bagian": [
@@ -492,8 +494,9 @@
       "judul": "Menyelesaikan Persamaan Linear Satu Variabel",
       "deskripsi": "Cari nilai x dengan sifat persamaan dan operasi invers.",
       "tujuan": [
-        "Menggunakan sifat-sifat persamaan untuk menyelesaikan PLSV.",
-        "Menyelesaikan PLSV dengan operasi invers secara sistematis dan memeriksa hasilnya."
+        "Memahami pengertian penyelesaian atau akar persamaan.",
+        "Menentukan nilai variabel menggunakan operasi kebalikan pada kedua ruas persamaan.",
+        "Memeriksa kebenaran hasil penyelesaian dengan substitusi ke persamaan awal."
       ],
       "materi": {
         "bagian": [
@@ -614,8 +617,10 @@
       "judul": "Menyelesaikan Masalah Kontekstual Persamaan Linear Satu Variabel",
       "deskripsi": "Selesaikan soal cerita lalu cek hasilnya dengan ceritanya.",
       "tujuan": [
-        "Menyelesaikan soal cerita yang memuat hubungan antar angka.",
-        "Mengartikan dan mengecek kembali jawaban sesuai cerita."
+        "Mengidentifikasi informasi yang diketahui dan ditanyakan serta menentukan variabel dari suatu permasalahan.",
+        "Menyusun model matematika berbentuk PLSV berdasarkan permasalahan sehari-hari.",
+        "Menyelesaikan PLSV dan menafsirkan hasilnya sesuai konteks permasalahan.",
+        "Memeriksa hasil penyelesaian dan menuliskan kesimpulan dengan satuan yang tepat."
       ],
       "materi": {
         "bagian": [

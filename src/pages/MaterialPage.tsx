@@ -173,7 +173,6 @@ export function MaterialPage() {
             id: "video",
             kelompok: "Tonton",
             judul: "Video animasi",
-            wajib: "Tonton videonya sampai selesai dulu, ya.",
             konten: (onSelesai) => (
               <section className="mt-5" aria-labelledby="judul-media">
                 <h2 id="judul-media" className="sr-only">

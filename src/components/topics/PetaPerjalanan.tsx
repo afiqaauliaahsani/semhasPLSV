@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getRingkas } from "../../content/topikRingkas";
 import type { Topik } from "../../content/types";
-import { matikanMusik, nyalakanMusik } from "../../lib/musikLatar";
+import { matikanMusik, nyalakanMusik, pastikanMusikBerjalan } from "../../lib/musikLatar";
 import { LinkButton } from "../ui/Button";
 import { Stars } from "../ui/Card";
 import { Icon } from "../ui/Icon";
@@ -41,8 +41,27 @@ export function PetaPerjalanan({
   const tinggi = ATAS + topics.length * BARIS;
 
   const peta = useRef<HTMLElement | null>(null);
+  /** Bila siswa sudah mematikan musik sendiri, musik tidak dinyalakan lagi otomatis. */
+  const dimatikanSiswa = useRef(false);
 
-  useEffect(() => () => matikanMusik(), []);
+  useEffect(() => {
+    // Musik langsung menyala saat masuk daftar topik.
+    if (!dimatikanSiswa.current) setMusik(nyalakanMusik());
+
+    // Browser memblokir audio sampai ada sentuhan, jadi musik dilanjutkan di sentuhan pertama.
+    function saatSentuh() {
+      if (dimatikanSiswa.current) return;
+      pastikanMusikBerjalan();
+      setMusik(true);
+    }
+    window.addEventListener("pointerdown", saatSentuh);
+    window.addEventListener("keydown", saatSentuh);
+    return () => {
+      window.removeEventListener("pointerdown", saatSentuh);
+      window.removeEventListener("keydown", saatSentuh);
+      matikanMusik();
+    };
+  }, []);
 
   useEffect(() => {
     if (melayang === null) return;
@@ -60,9 +79,11 @@ export function PetaPerjalanan({
 
   function gantiMusik() {
     if (musik) {
+      dimatikanSiswa.current = true;
       matikanMusik();
       setMusik(false);
     } else {
+      dimatikanSiswa.current = false;
       setMusik(nyalakanMusik());
     }
   }
@@ -410,7 +431,7 @@ function LevelPopup({
               Misi level ini
             </p>
             <ul className="mt-2 space-y-2">
-              {topik.tujuan.slice(0, 3).map((tujuan) => (
+              {topik.tujuan.map((tujuan) => (
                 <li key={tujuan} className="flex items-start gap-2 text-sm font-semibold text-ink">
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-[#2f2a24] bg-[#f3d58a] text-[#7c4a03]">
                     <Icon name="target" size={11} />
