@@ -31,14 +31,14 @@
               "Contoh variabel lainnya adalah a, b, y, dan p."
             ],
             "tantangan": {
-              "pertanyaan": "Jika huruf x digunakan untuk menyatakan jumlah permen dalam satu kantong, manakah yang merupakan variabel?",
+              "pertanyaan": "Andi memiliki beberapa buah apel. Karena jumlah apel Andi belum diketahui, kita dapat menggunakan huruf $x$ untuk mewakili jumlah apel tersebut. Dalam cerita tersebut, apa yang diwakili oleh huruf $x$?",
               "opsi": [
-                "3",
-                "x",
-                "5"
+                "Jumlah apel Andi",
+                "Harga satu buah apel",
+                "Jumlah teman Andi"
               ],
-              "jawaban": 1,
-              "pembahasan": "x adalah huruf yang mewakili jumlah permen yang belum diketahui, jadi x adalah variabel. Angka 3 dan 5 nilainya tetap."
+              "jawaban": 0,
+              "pembahasan": "Huruf $x$ mewakili jumlah apel Andi yang belum diketahui. Jadi, $x$ adalah variabel dalam cerita ini."
             }
           },
           {

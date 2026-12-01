@@ -141,11 +141,11 @@ describe("Halaman Materi", () => {
     renderMateri();
 
     keLangkah(2);
-    fireEvent.click(screen.getByRole("button", { name: /^x\./ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Jumlah apel Andi\./ }));
     fireEvent.click(screen.getByRole("button", { name: /Kotak jawaban/ }));
     expect(screen.getByText("Tepat!")).toBeInTheDocument();
     expect(
-      screen.getByText(/x adalah huruf yang mewakili jumlah permen/),
+      screen.getByText(/mewakili jumlah apel Andi yang belum diketahui/),
     ).toBeInTheDocument();
   });
 
