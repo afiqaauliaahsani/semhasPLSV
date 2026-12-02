@@ -39,6 +39,9 @@ export interface TantanganBagian {
   pertanyaan: string;
   opsi: string[];
   jawaban: number;
+  /** Pengingat konsep saat jawaban belum tepat; tidak boleh memuat jawaban benar. */
+  petunjuk?: string;
+  /** Pembahasan, hanya ditampilkan setelah jawaban tepat. */
   pembahasan: string;
 }
 

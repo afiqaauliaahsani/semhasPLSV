@@ -19,16 +19,18 @@
             "judul": "Mengenal Variabel",
             "subjudul": "Memahami huruf sebagai pengganti bilangan",
             "paragraf": [
-              "Pernahkah kamu melihat sebuah kantong yang isinya belum diketahui?",
-              "Misalnya, ada tiga kantong permen. Setiap kantong berisi jumlah permen yang sama, tetapi kita belum mengetahui berapa banyak permen di dalam satu kantong.",
-              "Dalam matematika, kita dapat menggunakan sebuah huruf untuk mewakili jumlah yang belum diketahui tersebut.",
-              "Misalnya, kita menggunakan huruf x.",
-              "Jadi, x menunjukkan banyak permen di dalam satu kantong.",
-              "Perhatikan ilustrasi berikut!",
+              "Terdapat 3 kantong permen. Setiap kantong berisi permen dengan jumlah yang sama. Namun, banyak permen dalam setiap kantong belum diketahui.",
+              "Untuk menyatakan banyak permen dalam satu kantong, kita dapat menggunakan sebuah huruf, misalnya $x$.",
               "[gambar:variabel]",
-              "Huruf x mewakili jumlah permen dalam setiap kantong.",
-              "Jadi, variabel adalah huruf atau simbol yang digunakan untuk mewakili bilangan yang belum diketahui atau dapat berubah nilainya.",
-              "Contoh variabel lainnya adalah a, b, y, dan p."
+              "Dengan demikian:",
+              "• 1 kantong menyatakan $x$.",
+              "• 2 kantong menyatakan $2x$.",
+              "• 3 kantong menyatakan $3x$.",
+              "Artinya, $3x$ menyatakan jumlah permen dari 3 kantong yang masing-masing berisi $x$ permen.",
+              "Mengapa menggunakan huruf $x$?",
+              "Dalam matematika, huruf digunakan sebagai lambang untuk menyatakan suatu bilangan. Huruf yang digunakan sebagai lambang bilangan tersebut disebut variabel.",
+              "Jadi, variabel adalah lambang, biasanya berupa huruf, yang digunakan untuk menyatakan suatu bilangan yang nilainya belum diketahui atau dapat berubah.",
+              "Contoh variabel lainnya adalah $a$, $b$, $y$, dan $p$."
             ],
             "tantangan": {
               "pertanyaan": "Andi memiliki beberapa buah apel. Karena jumlah apel Andi belum diketahui, kita dapat menggunakan huruf $x$ untuk mewakili jumlah apel tersebut. Dalam cerita tersebut, apa yang diwakili oleh huruf $x$?",
@@ -37,6 +39,7 @@
                 "Harga satu buah apel",
                 "Jumlah teman Andi"
               ],
+              "petunjuk": "Ingat, huruf dalam soal cerita mewakili besaran yang belum diketahui dan ingin dicari. Perhatikan apa yang dibicarakan soal, lalu pikirkan apa yang belum diketahui.",
               "jawaban": 0,
               "pembahasan": "Huruf $x$ mewakili jumlah apel Andi yang belum diketahui. Jadi, $x$ adalah variabel dalam cerita ini."
             }
@@ -63,6 +66,7 @@
                 "x",
                 "8"
               ],
+              "petunjuk": "Konstanta adalah bilangan yang tidak memuat variabel dan nilainya tetap. Periksa setiap pilihan: apakah pilihan itu memuat huruf? Bilangan yang tidak memuat huruf adalah konstanta.",
               "jawaban": 2,
               "pembahasan": "4x memuat variabel x, sehingga bukan konstanta. Angka 8 tidak memuat huruf dan nilainya tetap, jadi 8 adalah konstanta."
             }
@@ -92,6 +96,7 @@
                 "4",
                 "y"
               ],
+              "petunjuk": "Koefisien adalah bilangan yang mengalikan variabel. Perhatikan angka yang berada tepat di depan huruf y.",
               "jawaban": 0,
               "pembahasan": "Koefisien adalah bilangan yang mengalikan variabel. Pada 6y, angka 6 mengalikan y, sehingga koefisien y adalah 6."
             }
@@ -100,17 +105,13 @@
             "judul": "Mengenal Suku",
             "subjudul": "Memahami bagian yang dipisahkan tanda + atau −",
             "paragraf": [
-              "Dalam matematika, bentuk aljabar dapat terdiri dari satu atau beberapa bagian yang disebut suku.",
-              "Suku adalah bagian dari bentuk aljabar yang dipisahkan oleh tanda penjumlahan (+) atau pengurangan (−).",
-              "Perhatikan contoh berikut:",
-              "[rumus:3x+5]",
-              "Bentuk tersebut memiliki dua suku, yaitu 3x dan 5.",
-              "[kartu:suku]",
-              "Contoh lainnya:",
-              "• 2x + 7 memiliki dua suku, yaitu 2x dan 7.",
-              "• 3a + 2b memiliki dua suku, yaitu 3a dan 2b.",
-              "• 4x + 3y − 5 memiliki tiga suku, yaitu 4x, 3y, dan −5.",
-              "Perhatikan bahwa tanda negatif tetap melekat pada suku yang mengikutinya."
+              "Perhatikan bentuk aljabar berikut!",
+              "[rumus:4x+3y-5]",
+              "Bentuk tersebut memiliki tiga suku, yaitu:",
+              "[rumus:\\underbrace{4x}_{\\text{Suku pertama}}+\\underbrace{3y}_{\\text{Suku kedua}}\\underbrace{-5}_{\\text{Suku ketiga}}]",
+              "Tanda $+$ dan $-$ memisahkan suku-suku. Namun, tanda negatif pada suku ketiga tetap dituliskan karena menunjukkan bahwa suku tersebut bernilai negatif.",
+              "Jika suku ketiga hanya ditulis $5$, artinya nilainya menjadi positif 5, sehingga bentuk aljabarnya berubah.",
+              "Jadi, suku ketiga adalah $-5$, bukan $5$, karena tanda negatif merupakan bagian dari nilai suku tersebut."
             ],
             "tantangan": {
               "pertanyaan": "Perhatikan bentuk aljabar 5x + 3 − 2y. Berapa banyak suku yang terdapat pada bentuk aljabar tersebut?",
@@ -119,6 +120,7 @@
                 "3 suku",
                 "4 suku"
               ],
+              "petunjuk": "Suku adalah bagian yang dipisahkan oleh tanda + atau −. Tanda negatif tetap menjadi bagian dari suku yang mengikutinya. Hitung bagian-bagian yang dipisahkan oleh tanda tersebut.",
               "jawaban": 1,
               "pembahasan": "Suku-sukunya adalah 5x, 3, dan −2y. Jadi ada 3 suku."
             }
@@ -227,6 +229,7 @@
                 "Sisi kiri memiliki nilai lebih besar.",
                 "Sisi kanan memiliki nilai lebih kecil."
               ],
+              "petunjuk": "Tanda sama dengan menghubungkan dua ruas. Pikirkan apa yang ditunjukkan ketika kedua ruas dihubungkan dengan tanda ini.",
               "jawaban": 0,
               "pembahasan": "Jawaban: A. Tanda sama dengan menunjukkan bahwa 4 + 3 hasilnya 7, jadi kedua sisi memiliki nilai yang sama."
             }
@@ -250,6 +253,7 @@
                 "$2y-4$",
                 "$4x+2=10$"
               ],
+              "petunjuk": "Persamaan harus memiliki tanda sama dengan yang menghubungkan dua ruas. Periksa pilihan mana yang memiliki tanda tersebut.",
               "jawaban": 2,
               "pembahasan": "Jawaban: C. $4x+2=10$ memiliki tanda sama dengan yang menghubungkan dua bagian. $5x+3$ dan $2y-4$ belum memiliki tanda sama dengan, sehingga bukan persamaan."
             }
@@ -274,6 +278,7 @@
                 "$19$",
                 "$4x$"
               ],
+              "petunjuk": "Ruas adalah bagian di kiri dan kanan tanda sama dengan. Ruas kanan adalah bagian yang berada setelah tanda sama dengan.",
               "jawaban": 1,
               "pembahasan": "Jawaban: B. Ruas kanan adalah bagian setelah tanda sama dengan, yaitu $19$. $4x+7$ adalah ruas kiri, sedangkan $4x$ bukan ruas kanan."
             }
@@ -302,6 +307,7 @@
                 "$5+2=9$",
                 "$6+1=8$"
               ],
+              "petunjuk": "Hitung hasil setiap ruas pada tiap pilihan. Kedua ruas dikatakan sama jika hasil perhitungannya sama.",
               "jawaban": 0,
               "pembahasan": "Jawaban: A. $4+3=7$ benar, karena 4 + 3 memang hasilnya 7, sehingga kedua ruas bernilai sama. $5+2=9$ salah karena hasilnya 7, dan $6+1=8$ salah karena hasilnya 7."
             },
@@ -384,6 +390,7 @@
                 "x",
                 "15"
               ],
+              "petunjuk": "Ingat kembali fungsi huruf dalam persamaan. Huruf dipakai untuk mewakili bilangan yang belum diketahui, sedangkan angka tetap tidak diganti dengan huruf.",
               "jawaban": 1,
               "pembahasan": "Huruf $x$ mewakili bilangan yang belum diketahui pada persamaan $x+7=15$. Angka 7 dan 15 adalah bilangan tetap."
             }
@@ -407,6 +414,7 @@
                 "$2x+5=9$",
                 "$x^3-2=6$"
               ],
+              "petunjuk": "Variabel berpangkat satu ditulis tanpa pangkat yang terlihat. Periksa pangkat huruf pada setiap pilihan.",
               "jawaban": 1,
               "pembahasan": "$2x+5=9$ memiliki variabel $x$ berpangkat satu. $x^2+3=7$ berpangkat dua, dan $x^3-2=6$ berpangkat tiga."
             }
@@ -425,6 +433,7 @@
                 "$x+y=8$",
                 "$5x-3=12$"
               ],
+              "petunjuk": "PLSV harus memenuhi tiga syarat: ada tanda sama dengan, hanya ada satu variabel, dan variabelnya berpangkat satu. Periksa setiap pilihan terhadap ketiga syarat ini.",
               "jawaban": 2,
               "pembahasan": "$5x-3=12$ memiliki tanda sama dengan, satu variabel, dan pangkat variabel satu. $2x+5$ belum memiliki tanda sama dengan, sedangkan $x+y=8$ memiliki dua variabel."
             }
@@ -520,6 +529,7 @@
                 "6",
                 "7"
               ],
+              "petunjuk": "Nilai variabel adalah bilangan yang membuat kedua ruas bernilai sama. Coba substitusikan setiap pilihan ke dalam variabel, lalu hitung ruas kirinya.",
               "jawaban": 2,
               "pembahasan": "Karena $6+4=10$, sehingga $x=6$ adalah penyelesaiannya."
             }
@@ -562,6 +572,7 @@
                 "Mengalikan kedua ruas dengan 7.",
                 "Membagi kedua ruas dengan 7."
               ],
+              "petunjuk": "Operasi kebalikan dipakai untuk memindahkan bilangan yang menempel pada variabel. Pikirkan lawan dari operasi yang sedang dilakukan, lalu lakukan pada kedua ruas.",
               "jawaban": 1,
               "pembahasan": "Karena $x$ dikurangi 7, operasi kebalikannya adalah menambahkan 7 pada kedua ruas: $x-7+7=11+7$, sehingga $x=18$."
             }
@@ -583,6 +594,7 @@
                 "15",
                 "16"
               ],
+              "petunjuk": "Substitusi berarti mengganti variabel dengan nilai yang diberikan, lalu menghitung ruas kiri. Ganti setiap x pada ruas kiri dengan nilai tersebut, kemudian hitung hasilnya.",
               "jawaban": 2,
               "pembahasan": "Substitusi $x=7$ ke ruas kiri: $7+8=15$. Jadi, hasil ruas kiri adalah 15."
             }
@@ -646,6 +658,7 @@
                 "Harga satu penghapus",
                 "Total harga seluruh penghapus"
               ],
+              "petunjuk": "Variabel dipakai untuk mewakili bilangan yang belum diketahui. Tanyakan pada diri sendiri: dalam soal ini, apa yang belum diketahui?",
               "jawaban": 1,
               "pembahasan": "Harga satu penghapus belum diketahui, sehingga variabel $x$ mewakili harga satu penghapus."
             }
@@ -675,6 +688,7 @@
                 "$4x=20.000$",
                 "$x-4=20.000$"
               ],
+              "petunjuk": "Jika beberapa benda memiliki harga yang sama, total harga bisa ditulis sebagai penjumlahan harga satu benda sebanyak jumlah bendanya. Ruas kanan berisi total harga seluruhnya.",
               "jawaban": 1,
               "pembahasan": "Empat roti dengan harga yang sama berarti $x+x+x+x=4x$. Jadi, model matematikanya adalah $4x=20.000$."
             }
@@ -702,6 +716,7 @@
                 "Rp5.000",
                 "Rp6.000"
               ],
+              "petunjuk": "Agar x sendirian di satu ruas, lawan dari operasi yang mengikat x harus dilakukan pada kedua ruas. Perhatikan bilangan apa yang mengalikan x.",
               "jawaban": 1,
               "pembahasan": "Bagi kedua ruas dengan 5: $\\frac{5x}{5}=\\frac{25.000}{5}$, sehingga $x=5.000$."
             }
@@ -729,6 +744,7 @@
                 "Harga empat kotak pensil adalah Rp8.000.",
                 "Jumlah kotak pensil yang dibeli adalah 8.000 buah."
               ],
+              "petunjuk": "Ingat, x mewakili besaran yang belum diketahui dalam soal cerita. Perhatikan apa yang ditanyakan soal dan apa yang dimaksud x dalam model yang dibuat.",
               "jawaban": 0,
               "pembahasan": "Karena $x$ menyatakan harga satu kotak pensil, nilai $x=8.000$ berarti harga satu kotak pensil adalah Rp8.000. Pilihan lain keliru karena $x$ bukan jumlah kotak."
             }

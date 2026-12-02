@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { GambarBagianJenis } from "../../content/types";
 import { MathText } from "../math/MathText";
+import { assetUrl } from "../../lib/format";
 
 const BIRU = "#5bb8f5";
 const BIRU_TUA = "#1e3a8a";
@@ -54,34 +55,6 @@ export function KartuKonstanta() {
   );
 }
 
-/** Kantong permen biru dengan pita emas dan label di tengah. Pusatnya di (x, y). */
-function Kantong({ x, y, label, skala = 1 }: { x: number; y: number; label: string; skala?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${skala})`}>
-      <ellipse cx={0} cy={108} rx={62} ry={9} fill="#0f172a" opacity={0.12} />
-      <path
-        d="M-28 -52 Q-44 -40 -58 14 Q-66 60 -50 88 Q-38 104 0 106 Q38 104 50 88 Q66 60 58 14 Q44 -40 28 -52 Z"
-        fill={BIRU}
-        stroke={BIRU_TUA}
-        strokeWidth={3.5}
-        strokeLinejoin="round"
-      />
-      <path d="M-30 -48 Q-20 -58 0 -58 Q20 -58 30 -48 Q18 -40 0 -40 Q-18 -40 -30 -48 Z" fill="#bfe6ff" stroke={BIRU_TUA} strokeWidth={2.5} />
-      <path d="M-40 -14 Q-48 30 -40 70" fill="none" stroke="#ffffff" strokeWidth={6} strokeLinecap="round" opacity={0.45} />
-      <ellipse cx={0} cy={38} rx={34} ry={32} fill="#ffffff" stroke={BIRU_TUA} strokeWidth={2.5} opacity={0.95} />
-      <text x={0} y={50} textAnchor="middle" fontSize={44} fontWeight={900} fill={BIRU_TUA} fontFamily="sans-serif">
-        {label}
-      </text>
-      <g>
-        <path d="M-22 -48 Q-6 -66 0 -58 Q6 -66 22 -48 Q6 -40 0 -44 Q-6 -40 -22 -48 Z" fill={EMAS} stroke={EMAS_TUA} strokeWidth={3} strokeLinejoin="round" />
-        <path d="M-20 -48 Q-34 -44 -30 -30 Q-18 -36 -4 -42 Z" fill={EMAS} stroke={EMAS_TUA} strokeWidth={2.5} />
-        <path d="M20 -48 Q34 -44 30 -30 Q18 -36 4 -42 Z" fill={EMAS} stroke={EMAS_TUA} strokeWidth={2.5} />
-        <circle cx={0} cy={-46} r={5} fill="#ffd66b" stroke={EMAS_TUA} strokeWidth={2} />
-      </g>
-    </g>
-  );
-}
-
 /** Permen bungkus berwarna dengan ujung terpilin. Pusatnya di (x, y), diputar sebesar rot derajat. */
 function Permen({ x, y, rot = 0, warna, id }: { x: number; y: number; rot?: number; warna: (typeof PERMEN_WARNA)[number]; id: string }) {
   return (
@@ -101,16 +74,34 @@ function Permen({ x, y, rot = 0, warna, id }: { x: number; y: number; rot?: numb
   );
 }
 
+const GAMBAR_KANTONG = assetUrl("media/topik-1/kantong-permen.png");
+
+/** Foto kantong permen dengan lingkaran berlabel di atasnya. cx = pusat horizontal, y = batas atas gambar. */
+function KantongGambar({ cx, y, lebar, label }: { cx: number; y: number; lebar: number; label: string }) {
+  const tinggi = (lebar * 430) / 420;
+  const labelY = y + tinggi * 0.62;
+  const jari = lebar * 0.145;
+  return (
+    <g>
+      <image href={GAMBAR_KANTONG} x={cx - lebar / 2} y={y} width={lebar} height={tinggi} preserveAspectRatio="xMidYMid meet" />
+      <circle cx={cx} cy={labelY} r={jari} fill="#ffffff" stroke={BIRU_TUA} strokeWidth={2.5} />
+      <text x={cx} y={labelY + jari * 0.5} textAnchor="middle" fontSize={lebar * 0.19} fontWeight={900} fill={BIRU_TUA} fontFamily="sans-serif">
+        {label}
+      </text>
+    </g>
+  );
+}
+
 function Variabel() {
   return (
     <g>
-      <Kantong x={90} y={100} label="x" skala={0.9} />
-      <Teks x={160} y={110} teks="+" />
-      <Kantong x={240} y={100} label="x" skala={0.9} />
-      <Teks x={310} y={110} teks="+" />
-      <Kantong x={390} y={100} label="x" skala={0.9} />
+      <KantongGambar cx={75} y={16} lebar={140} label="x" />
+      <Teks x={157} y={92} teks="+" />
+      <KantongGambar cx={240} y={16} lebar={140} label="x" />
+      <Teks x={322} y={92} teks="+" />
+      <KantongGambar cx={405} y={16} lebar={140} label="x" />
       {["Kantong 1", "Kantong 2", "Kantong 3"].map((teks, i) => (
-        <text key={teks} x={90 + i * 150} y={230} textAnchor="middle" fontSize={18} fontWeight={900} fill="currentColor">
+        <text key={teks} x={80 + i * 160} y={216} textAnchor="middle" fontSize={18} fontWeight={900} fill="currentColor">
           {teks}
         </text>
       ))}
@@ -122,10 +113,10 @@ function Konstanta() {
   const id = useId().replace(/:/g, "");
   return (
     <g>
-      <Kantong x={70} y={100} label="x" skala={0.75} />
-      <Kantong x={160} y={100} label="x" skala={0.75} />
-      <Kantong x={250} y={100} label="x" skala={0.75} />
-      <Teks x={305} y={110} teks="+" />
+      <KantongGambar cx={66} y={56} lebar={92} label="x" />
+      <KantongGambar cx={164} y={56} lebar={92} label="x" />
+      <KantongGambar cx={262} y={56} lebar={92} label="x" />
+      <Teks x={332} y={110} teks="+" />
       {[0, 1, 2, 3, 4].map((i) => {
         const posisi = [
           [350, 40],
@@ -258,9 +249,9 @@ export function KartuKoefisien() {
 function Koefisien() {
   return (
     <g>
-      <Kantong x={90} y={62} label="x" skala={0.5} />
-      <Kantong x={240} y={62} label="x" skala={0.5} />
-      <Kantong x={390} y={62} label="x" skala={0.5} />
+      <KantongGambar cx={90} y={16} lebar={112} label="x" />
+      <KantongGambar cx={240} y={16} lebar={112} label="x" />
+      <KantongGambar cx={390} y={16} lebar={112} label="x" />
       <Teks x={165} y={80} teks="+" />
       <Teks x={315} y={80} teks="+" />
     </g>
@@ -273,7 +264,7 @@ function Suku() {
     <g>
       <rect x={60} y={24} width={150} height={130} rx={20} fill="#e0f2fe" stroke={BIRU_TUA} strokeWidth={3} strokeDasharray="7 6" />
       <rect x={270} y={24} width={150} height={130} rx={20} fill="#fef3c7" stroke={EMAS_TUA} strokeWidth={3} strokeDasharray="7 6" />
-      <Kantong x={135} y={92} label="x" skala={0.4} />
+      <KantongGambar cx={135} y={40} lebar={110} label="x" />
       <Permen x={345} y={92} warna={PERMEN_WARNA[0]} id={`${id}-s`} />
       <Teks x={240} y={96} teks="+" />
       <text x={135} y={190} textAnchor="middle" fontSize={20} fontWeight={900} fill="currentColor">

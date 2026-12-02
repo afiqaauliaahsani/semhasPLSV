@@ -264,9 +264,15 @@ function Tantangan({
         <div className="mt-3">
           <Feedback
             tone={benar ? "correct" : "wrong"}
-            title={benar ? "Tepat!" : "Belum tepat, coba ingat lagi."}
+            title={benar ? "Tepat!" : "Belum tepat, ayo coba lagi."}
           >
-            <MathText text={tantangan.pembahasan} />
+            <MathText
+              text={
+                benar
+                  ? tantangan.pembahasan
+                  : (tantangan.petunjuk ?? "Coba ingat kembali konsep pada materi di atas, lalu pilih jawaban yang lain.")
+              }
+            />
           </Feedback>
           {!benar ? (
             <button
