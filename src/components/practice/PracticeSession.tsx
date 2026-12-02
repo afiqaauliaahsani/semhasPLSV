@@ -161,13 +161,22 @@ function penjelasanLangkah(id: LangkahLatihan, soal: SoalLatihan): string[] {
   ];
 }
 
+/** Kalimat pengingat di awal langkah model: apa yang sudah diketahui dan apa yang belum. */
+function kalimatRecall(soal: SoalLatihan): string {
+  const pembuka = soal.tanya?.pembuka ? isiAngka(soal.tanya.pembuka, soal) : "";
+  const isi = pembuka.replace(/^Kita sudah mengetahui bahwa\s*/i, "").trim();
+  const awal = isi
+    ? `Dari permasalahan sebelumnya, kita mengetahui bahwa ${kecil(isi)}`
+    : "Dari permasalahan sebelumnya, kita sudah mengetahui informasi dalam cerita";
+  const kalimat = awal.replace(/\.?$/, ".");
+  return `${kalimat} Namun, kita belum mengetahui ${soal.objek ?? "nilai yang ditanyakan"}.`;
+}
+
 /** Mengubah kalimat tanya ("Berapa total poin tim?") menjadi pernyataan ("Total poin tim"). */
 function nyatakan(pertanyaan: string): string {
   const tanpaTanya = pertanyaan.replace(/^Berapa\s+/i, "").replace(/\?\s*$/, "").trim();
   return tanpaTanya.charAt(0).toUpperCase() + tanpaTanya.slice(1);
 }
-
-const KATA_ANGKA = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
 
 function kapital(teks: string): string {
   return teks.charAt(0).toUpperCase() + teks.slice(1);
@@ -175,16 +184,6 @@ function kapital(teks: string): string {
 
 function kecil(teks: string): string {
   return teks.charAt(0).toLowerCase() + teks.slice(1);
-}
-
-/** "harga satu buku tulis" untuk a = 3 menjadi "harga tiga buku tulis". */
-function bentukBanyak(soal: SoalLatihan): string {
-  const objek = soal.objek ?? "nilai yang ditanyakan";
-  if (soal.a === 1) return objek;
-  if (/\bsatu\b/.test(objek)) {
-    return objek.replace(/\bsatu\b/, KATA_ANGKA[soal.a] ?? String(soal.a));
-  }
-  return `${soal.a} kali ${objek}`;
 }
 
 /** Isi feedback saat seluruh jawaban satu langkah sudah benar. */
@@ -270,6 +269,17 @@ interface Pertanyaan {
   cek: (jawaban: string) => HasilCek;
 }
 
+/** Memeriksa persamaan utuh; memberi petunjuk bila tanda sama dengan atau variabel x belum ada. */
+function cekModelLengkap(jawaban: string, kunci: string): HasilCek {
+  if (!jawaban.includes("=")) {
+    return { benar: false, pesan: "Jangan lupa tanda sama dengan (=) agar menjadi persamaan." };
+  }
+  if (!/x/i.test(jawaban)) {
+    return { benar: false, pesan: "Gunakan variabel x sesuai keterangan di atas." };
+  }
+  return cekModel(jawaban, kunci);
+}
+
 function cekPilihan(jawaban: string, kunci: string, pesanBenar: string): HasilCek {
   return jawaban === kunci
     ? { benar: true, pesan: pesanBenar }
@@ -320,26 +330,15 @@ function pertanyaanLangkah(id: LangkahLatihan, soal: SoalLatihan): Pertanyaan[] 
   }
 
   if (id === "model") {
+    // Satu instruksi dan satu kolom isian: siswa langsung menyusun persamaan utuh.
     return [
       {
-        id: "m-a",
-        teks: soal.tanya?.pertanyaanBentuk
-          ? isiAngka(soal.tanya.pertanyaanBentuk, soal)
-          : `Tuliskan bentuk matematika untuk ${bentukBanyak(soal)}!`,
-        tipe: "teks",
-        placeholder: "Contoh: 3x",
-        penjelasan: `${a} bagian = ${ax}.`,
-        cek: (jawaban) => cekEkspresi(jawaban, ax),
-      },
-      {
         id: "m-model",
-        teks: soal.tanya?.pertanyaanModel
-          ? isiAngka(soal.tanya.pertanyaanModel, soal)
-          : "Tuliskan model matematika lengkapnya dengan tanda sama dengan.",
+        teks: "Sekarang, susunlah persamaan matematika berdasarkan permasalahan yang ada di soal cerita di atas!",
         tipe: "teks",
         placeholder: "Contoh: ax + b = c",
         penjelasan: `Model lengkapnya: ${soal.model}.`,
-        cek: (jawaban) => cekModel(jawaban, soal.model),
+        cek: (jawaban) => cekModelLengkap(jawaban, soal.model),
       },
     ];
   }
@@ -1019,27 +1018,22 @@ export function PracticeSession({
         <form className="practice-answer" onSubmit={kirim}>
           {langkah.id === "model" ? (
             <div className="mt-3 space-y-2 text-sm">
-              {soal.tanya?.pembuka ? (
-                <p>{isiAngka(soal.tanya.pembuka, soal)}</p>
-              ) : soal.a === 1 ? null : (
-              <p>
-                Kita sudah mengetahui bahwa{" "}
-                {kecil(
-                  soal.tanya?.jumlah
-                    ? nyatakan(soal.tanya.jumlah)
-                    : "jumlah bagian yang sama nilainya",
-                )}{" "}
-                adalah <span className="font-black">{soal.a}</span>.
-              </p>
-              )}
-              <p className="font-black">
-                <MathText text={`Misalkan $x$ adalah ${soal.objek ?? "nilai yang ditanyakan"}.`} />
+              <p>{kalimatRecall(soal)}</p>
+              <p className="flex items-start gap-2.5 rounded-xl border-2 border-brand/30 bg-brand-soft px-3 py-2.5 font-bold text-brand-dark">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-xs text-white" aria-hidden="true">
+                  x
+                </span>
+                <span>
+                  <MathText
+                    text={`${kapital(soal.objek ?? "nilai yang ditanyakan")} yang belum diketahui tersebut kita misalkan sebagai $x$.`}
+                  />
+                </span>
               </p>
             </div>
           ) : null}
 
           {langkah.id === "selesaikan" ? (
-            <div className="mx-auto mt-3 w-full max-w-sm text-sm">
+            <div className="mx-auto mt-3 w-full max-w-2xl text-sm">
               <BalanceSimulator
                 key={soal.token}
                 persamaanAwal={soal.model}

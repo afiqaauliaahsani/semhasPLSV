@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ActivitySwitch } from "../components/activities/ActivitySwitch";
 import { BagianLayar } from "../components/material/BagianLayar";
 import { LangkahMateri } from "../components/material/LangkahMateri";
@@ -7,7 +7,7 @@ import { PetaSoal } from "../components/material/PetaSoal";
 import { MediaBlock } from "../components/media/MediaBlock";
 import { TopicDoodle } from "../components/topics/TopicDoodle";
 import { getTema } from "../components/topics/temaTopik";
-import { LinkButton } from "../components/ui/Button";
+import { Button, LinkButton } from "../components/ui/Button";
 import { Card, Stars } from "../components/ui/Card";
 import { Icon } from "../components/ui/Icon";
 import { getQuiz, getTopik, topics } from "../content";
@@ -17,7 +17,7 @@ import { levelTerbuka } from "../lib/levels";
 import { useProgress } from "../hooks/useProgress";
 
 const ZONA_HINT: Record<string, string> = {
-  "topik-1": "Seret label ke bagian persamaan yang tepat.",
+  "topik-1": "Seret label ke bagian bentuk aljabar yang tepat.",
   "topik-2": "",
   "topik-3": "",
   "topik-4": "",
@@ -31,6 +31,8 @@ export function MaterialPage() {
   const lokasi = useLocation();
   const kembaliKeEksplorasi = (lokasi.state as { langkah?: string } | null)?.langkah === "eksplorasi";
   const { markMaterial, isComplete, topicProgress } = useProgress();
+  const navigate = useNavigate();
+  const [konfirmasiKuis, setKonfirmasiKuis] = useState(false);
   const terbuka = topik
     ? levelTerbuka(
         topics.map((item) => item.id),
@@ -300,14 +302,14 @@ export function MaterialPage() {
               <div className="flex items-center gap-1.5 rounded-full border-2 border-[#2f2a24] bg-white px-3 py-1.5">
                 <Stars value={progress?.kuisSelesai ? progress.bintang : 0} size={18} />
               </div>
-              <LinkButton
-                to={`/topik/${topik.id}/kuis`}
+              <Button
                 size="sm"
+                onClick={() => setKonfirmasiKuis(true)}
                 className="min-w-28 rounded-xl border-2 border-[#2f2a24] shadow-[0_3px_0_#0d4f4b]"
               >
                 {progress?.kuisSelesai ? "Ulangi" : "Mulai kuis"}
                 <Icon name={progress?.kuisSelesai ? "refresh" : "arrow-right"} size={16} />
-              </LinkButton>
+              </Button>
             </div>
           </div>
 
@@ -317,6 +319,67 @@ export function MaterialPage() {
           },
         ]}
       />
+
+      {konfirmasiKuis ? (
+        <KonfirmasiKuis
+          onBatal={() => setKonfirmasiKuis(false)}
+          onMulai={() => navigate(`/topik/${topik.id}/kuis`)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/** Menanyakan kesiapan siswa, karena setelah kuis dimulai siswa tidak bisa kembali ke materi. */
+function KonfirmasiKuis({ onBatal, onMulai }: { onBatal: () => void; onMulai: () => void }) {
+  useEffect(() => {
+    function tekanEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") onBatal();
+    }
+    window.addEventListener("keydown", tekanEscape);
+    return () => window.removeEventListener("keydown", tekanEscape);
+  }, [onBatal]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2f2a24]/30 px-3" onClick={onBatal}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judul-konfirmasi-kuis"
+        onClick={(event) => event.stopPropagation()}
+        className="animate-pop w-full max-w-md rounded-[2rem] border-[3px] border-[#2f2a24] bg-[#fffdf6] p-5 text-center shadow-[6px_7px_0_rgb(47_42_36_/_0.25)] sm:p-6"
+      >
+        <span
+          className="mx-auto grid h-14 w-14 -rotate-6 place-items-center rounded-2xl border-2 border-[#2f2a24] bg-[#f3d58a] text-ink shadow-[2px_3px_0_rgb(47_42_36_/_0.16)]"
+          aria-hidden="true"
+        >
+          <Icon name="trophy" size={26} />
+        </span>
+        <h2 id="judul-konfirmasi-kuis" className="mt-3 text-lg leading-tight font-black text-ink">
+          Sudah siap mengerjakan kuis?
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed font-semibold text-slate-600">
+          Setelah memulai kuis, kamu tidak dapat kembali ke halaman materi hingga kuis selesai.
+          Pastikan kamu sudah mempelajari dan memahami materi sebelum melanjutkan, ya!
+        </p>
+        <div className="mt-5 grid gap-2 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={onBatal}
+            className="min-h-11 rounded-2xl border-2 border-[#2f2a24] bg-white px-4 text-sm font-black text-ink transition hover:bg-slate-50"
+          >
+            Belajar lagi
+          </button>
+          <button
+            type="button"
+            onClick={onMulai}
+            autoFocus
+            className="min-h-11 rounded-2xl border-2 border-[#2f2a24] bg-brand px-4 text-sm font-black text-white shadow-[0_4px_0_#0d4f4b] transition hover:brightness-105"
+          >
+            Ya, saya siap!
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

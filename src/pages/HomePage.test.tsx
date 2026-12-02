@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+﻿import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
@@ -16,7 +16,7 @@ describe("Beranda", () => {
   it("menampilkan judul dan CTA utama", () => {
     renderBeranda();
 
-    expect(screen.getByRole("heading", { name: /Belajar PLSV/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Belajar Persamaan Linear Satu Variabel/ })).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Mulai Belajar/ }),
     ).toHaveAttribute("href", "/topik");

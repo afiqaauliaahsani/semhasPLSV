@@ -51,19 +51,12 @@ export function HomePage() {
           <p className="text-[11px] font-black tracking-[0.2em] text-brand-dark uppercase">
             Matematika · Kelas VII
           </p>
-          <h1 className="mt-2 text-[2.3rem] leading-[1.02] font-black tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="mt-2 text-[2rem] leading-[1.08] font-black tracking-tight text-ink sm:text-[2.6rem] lg:text-5xl">
             Belajar{" "}
-            <span className="relative inline-block whitespace-nowrap text-brand">
-              PLSV
-              <svg
-                viewBox="0 0 120 12"
-                preserveAspectRatio="none"
-                className="absolute -bottom-2 left-0 h-2.5 w-full text-[#f6c453]"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M3 8c25-5 51-6 78-3 20 2 30 2 36 0" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-              </svg>
+            <span className="my-3 block text-[0.55em] leading-tight tracking-normal">
+              <span className="inline-block rounded-full bg-[linear-gradient(100deg,#d7f0ea_0%,#e9f6ef_45%,#fdeccb_100%)] px-4 py-1.5 font-extrabold text-brand-dark shadow-[0_6px_18px_rgba(15,118,110,0.16)] ring-1 ring-[#0f766e]/15">
+                Persamaan Linear Satu Variabel
+              </span>
             </span>{" "}
             setiap hari
           </h1>

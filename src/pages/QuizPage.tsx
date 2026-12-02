@@ -493,33 +493,27 @@ export function QuizPage() {
                 <MathText text={soal.pembahasan} />
               </p>
             </Feedback>
-            <Button
-              onClick={lanjut}
-              className="w-full rounded-2xl border-2 border-[#2f2a24] shadow-[0_4px_0_#0d4f4b] sm:w-auto"
-            >
-              {soalTerakhir ? "Selesai dan kembali ke topik" : "Soal Berikutnya"}
-              <Icon name="arrow-right" size={18} />
-            </Button>
+            <div className="flex justify-end">
+              <Button
+                onClick={lanjut}
+                className="w-full rounded-2xl border-2 border-[#2f2a24] shadow-[0_4px_0_#0d4f4b] sm:w-auto"
+              >
+                {soalTerakhir ? "Selesai dan kembali ke topik" : "Soal Berikutnya"}
+                <Icon name="arrow-right" size={18} />
+              </Button>
+            </div>
           </div>
         ) : null}
       </section>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-        {index === 0 ? (
-          <Button
-            variant="secondary"
-            onClick={() => navigate(`/topik/${topik.id}/materi`, { state: { langkah: "eksplorasi" } })}
-            className="rounded-xl"
-          >
-            <Icon name="arrow-left" size={16} />
-            Kembali ke materi
-          </Button>
-        ) : (
+        {/* Selama kuis berlangsung siswa tidak kembali ke materi; hanya bisa ke soal sebelumnya. */}
+        {index > 0 ? (
           <Button variant="secondary" onClick={sebelumnya} className="rounded-xl">
             <Icon name="arrow-left" size={16} />
             Sebelumnya
           </Button>
-        )}
+        ) : null}
       </div>
 
       <p className="mt-3 text-center text-xs text-muted">

@@ -64,8 +64,8 @@ export function AppShell() {
               <Icon name="scale" size={20} />
             </span>
             <span className="min-w-0">
-              <span className="block text-sm font-extrabold leading-tight tracking-tight text-ink">
-                PLSV
+              <span className="block truncate text-sm font-extrabold leading-tight tracking-tight text-ink">
+                Persamaan Linear Satu Variabel
               </span>
               <span className="block truncate text-[11px] font-semibold leading-tight text-muted">
                 Media Belajar Kelas VII

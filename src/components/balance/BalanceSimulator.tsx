@@ -33,6 +33,12 @@ import { Icon } from "../ui/Icon";
 
 type Operasi = "+" | "-" | "×" | "÷";
 type Target = "both" | "left" | "right";
+/** Bagian ruas yang dioperasikan: seluruh ruas, suku x saja, suku konstanta saja, atau tidak sama sekali. */
+type Pilihan = "semua" | "x" | "k" | null;
+interface PilihRuas {
+  kiri: Pilihan;
+  kanan: Pilihan;
+}
 
 export interface Langkah {
   equation: Equation;
@@ -41,6 +47,52 @@ export interface Langkah {
   operasi?: Operasi;
   bilangan?: Frac;
   target?: Target;
+  /** Pilihan per ruas; bila ada, menggantikan target saat menulis langkah. */
+  pilihan?: PilihRuas;
+}
+
+function adaPilihan(p: PilihRuas): boolean {
+  return p.kiri !== null || p.kanan !== null;
+}
+
+/** Target seluruh ruas; null bila ada suku yang dipilih sendiri atau belum ada pilihan. */
+function targetDari(p: PilihRuas): Target | null {
+  if (p.kiri === "semua" && p.kanan === "semua") return "both";
+  if (p.kiri === "semua" && p.kanan === null) return "left";
+  if (p.kanan === "semua" && p.kiri === null) return "right";
+  return null;
+}
+
+/** Menerapkan operasi pada seluruh ruas atau hanya pada satu suku di ruas itu. */
+function ubahSisi(sisi: Linear, pilihan: Pilihan, op: Operasi, v: Frac): Linear {
+  if (pilihan === null) return sisi;
+  const seluruh = (l: Linear): Linear => {
+    if (op === "+") return addL(l, lin(F0, v));
+    if (op === "-") return subL(l, lin(F0, v));
+    if (op === "×") return mulL(l, v);
+    return divL(l, v);
+  };
+  // Menambah atau mengurangi satu suku sama dengan menambah atau mengurangi ruasnya.
+  if (pilihan === "semua" || op === "+" || op === "-") return seluruh(sisi);
+  const sukuX = lin(sisi.a, F0);
+  const sukuK = lin(F0, sisi.b);
+  return pilihan === "x" ? addL(seluruh(sukuX), sukuK) : addL(sukuX, seluruh(sukuK));
+}
+
+function latexSisi(linear: Linear, pilihan: Pilihan, simbol: string, b: string): string {
+  if (pilihan === null) return formatLinear(linear);
+  if (pilihan === "semua" || (pilihan === "x" && linear.b.n === 0) || (pilihan === "k" && linear.a.n === 0)) {
+    return `\\left(${formatLinear(linear)}\\right) ${simbol} ${b}`;
+  }
+  const xL = formatLinear(lin(linear.a, F0));
+  if (pilihan === "x") {
+    const sisaK =
+      linear.b.n > 0
+        ? ` + ${latexFrac(linear.b)}`
+        : ` - ${latexFrac({ n: -linear.b.n, d: linear.b.d })}`;
+    return `\\left(${xL} ${simbol} ${b}\\right)${sisaK}`;
+  }
+  return `${xL} + \\left(${latexFrac(linear.b)} ${simbol} ${b}\\right)`;
 }
 
 function latexFrac(value: Frac): string {
@@ -60,6 +112,14 @@ function tulisLangkah(langkah: Langkah): string {
   if (!sebelum || !operasi || !bilangan || !target) return "";
   const b = bilangan.n < 0 ? `(${latexFrac(bilangan)})` : latexFrac(bilangan);
   const simbol = latexSimbol(operasi);
+  if (langkah.pilihan) {
+    return `${latexSisi(sebelum.kiri, langkah.pilihan.kiri, simbol, b)} = ${latexSisi(
+      sebelum.kanan,
+      langkah.pilihan.kanan,
+      simbol,
+      b,
+    )}`;
+  }
   const sisi = (linear: Linear, kena: boolean) =>
     kena ? `\\left(${formatLinear(linear)}\\right) ${simbol} ${b}` : formatLinear(linear);
   const kiri = sisi(sebelum.kiri, target !== "right");
@@ -103,17 +163,49 @@ const OPERASI: { id: Operasi; simbol: string; label: string }[] = [
 ];
 
 const TARGET: { id: Target; label: string }[] = [
-  { id: "left", label: "Kiri" },
-  { id: "right", label: "Kanan" },
-  { id: "both", label: "Keduanya" },
+  { id: "both", label: "Kedua ruas (seimbang)" },
+  { id: "left", label: "Ruas kiri" },
+  { id: "right", label: "Ruas kanan" },
 ];
 
-const NILAI_KOSONG: Record<Operasi, string> = {
-  "+": "",
-  "-": "",
-  "×": "",
-  "÷": "",
-};
+/** Angka untuk tampilan: bilangan bulat memakai titik ribuan (117.000), pecahan ditulis a/b. */
+function formatAngka(value: Frac): string {
+  const tanda = value.n < 0 ? "−" : "";
+  const abs = Math.abs(value.n);
+  if (value.d === 1) return `${tanda}${abs.toLocaleString("id-ID")}`;
+  return `${tanda}${abs}/${value.d}`;
+}
+
+interface Suku {
+  koef?: string;
+  teks: string;
+  variabel: boolean;
+}
+
+/** Memecah satu ruas menjadi suku-sukunya, mis. 7x + 5000 menjadi [7x] [+ 5.000]. */
+function sukuDari(linear: Linear): Suku[] {
+  const suku: Suku[] = [];
+  const { a, b } = linear;
+  if (a.n !== 0) {
+    let koef = "";
+    if (a.d === 1) koef = a.n === 1 ? "" : a.n === -1 ? "−" : formatAngka(a);
+    else koef = `(${formatAngka(a)})`;
+    suku.push({ koef, teks: "x", variabel: true });
+  }
+  if (b.n !== 0) {
+    const abs = formatAngka({ n: Math.abs(b.n), d: b.d });
+    const teks = suku.length > 0 ? `${b.n > 0 ? "+" : "−"} ${abs}` : formatAngka(b);
+    suku.push({ teks, variabel: false });
+  }
+  if (suku.length === 0) suku.push({ teks: "0", variabel: false });
+  return suku;
+}
+
+/** Menerima penulisan ribuan Indonesia: 5.000 dibaca 5000, bukan 5. */
+function normalisasiAngka(teks: string): string {
+  const bersih = teks.trim().replace(/\s+/g, "");
+  return /^-?\d{1,3}(\.\d{3})+$/.test(bersih) ? bersih.replace(/\./g, "") : bersih.replace(",", ".");
+}
 
 function formatCompact(value: Frac): string {
   if (value.d === 1) return String(value.n).replace("-", "−");
@@ -165,6 +257,28 @@ function describeOperasi(op: Operasi, bilangan: Frac): string {
   if (op === "-") return `Kurangi ${nilai}`;
   if (op === "×") return `Kalikan ${nilai}`;
   return `Bagi ${nilai}`;
+}
+
+/** Teks suku tanpa tanda depan, mis. "8x" atau "2", untuk kalimat penjelasan. */
+function teksSuku(linear: Linear, suku: "x" | "k"): string {
+  const daftar = sukuDari(linear);
+  const cari = daftar.find((item) => item.variabel === (suku === "x"));
+  if (!cari) return "";
+  return cari.variabel ? `${cari.koef ?? ""}x` : cari.teks.replace(/^[+−]\s/, "");
+}
+
+/** Menjelaskan bagian yang dipilih, mis. "kedua ruas" atau "suku 8x di ruas kiri". */
+function describePilihan(p: PilihRuas, eq: Equation): string {
+  const target = targetDari(p);
+  if (target) return describeTarget(target);
+  const bagian: string[] = [];
+  (["kiri", "kanan"] as const).forEach((sisi) => {
+    const pil = p[sisi];
+    if (pil === null) return;
+    const linear = sisi === "kiri" ? eq.kiri : eq.kanan;
+    bagian.push(pil === "semua" ? `ruas ${sisi}` : `suku ${teksSuku(linear, pil)} di ruas ${sisi}`);
+  });
+  return bagian.join(" dan ");
 }
 
 function describeTarget(target: Target): string {
@@ -393,6 +507,305 @@ function Pan({
   );
 }
 
+/** Kalimat pratinjau: angka ditulis sesuai urutan kalimat bahasa Indonesia, mis. "menambahkan 11 ke ruas kanan". */
+function kalimatPratinjau(op: Operasi, bilangan: string, bagian: string): string {
+  if (op === "+") return `menambahkan ${bilangan} ke ${bagian}`;
+  if (op === "-") return `mengurangkan ${bilangan} dari ${bagian}`;
+  if (op === "×") return `mengalikan ${bagian} dengan ${bilangan}`;
+  return `membagi ${bagian} dengan ${bilangan}`;
+}
+
+interface Pratinjau {
+  operasi: Operasi;
+  bilangan: Frac;
+}
+
+const KELAS_SUKU =
+  "rounded-xl border border-[#cfe9e1] bg-white px-2.5 py-1 font-mono text-lg font-bold text-ink shadow-sm sm:text-xl";
+const KELAS_BAYANGAN =
+  "rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 px-2.5 py-1 font-mono text-lg font-bold text-amber-700 sm:text-xl";
+
+/** Satu suku yang bisa diketuk agar hanya suku itu yang dioperasikan. */
+function TombolSuku({
+  suku,
+  terpilih,
+  sorot,
+  onKetuk,
+}: {
+  suku: Suku;
+  terpilih: boolean;
+  sorot: boolean;
+  onKetuk: () => void;
+}) {
+  const label = suku.variabel ? `${suku.koef ?? ""}x` : suku.teks;
+  return (
+    <button
+      type="button"
+      aria-pressed={terpilih}
+      aria-label={`Suku ${label}`}
+      title="Ketuk untuk memilih suku ini saja"
+      onClick={(event) => {
+        event.stopPropagation();
+        onKetuk();
+      }}
+      className={`${KELAS_SUKU} transition hover:-translate-y-0.5 ${
+        terpilih ? "border-brand bg-brand-soft ring-2 ring-brand" : sorot ? "ring-2 ring-amber-300" : ""
+      }`}
+    >
+      {suku.variabel ? (
+        <>
+          {suku.koef}
+          <span className="text-brand">{suku.teks}</span>
+        </>
+      ) : (
+        suku.teks
+      )}
+    </button>
+  );
+}
+
+/**
+ * Isi satu kartu ruas: setiap suku dibungkus dan bisa diketuk sendiri.
+ * Bila ada pratinjau, bagian yang akan terkena operasi ditandai.
+ */
+function IsiRuas({
+  linear,
+  pilihan,
+  pratinjau,
+  onKetukSuku,
+}: {
+  linear: Linear;
+  pilihan: Pilihan;
+  pratinjau: Pratinjau | null;
+  onKetukSuku: (suku: "x" | "k") => void;
+}) {
+  const suku = sukuDari(linear);
+  const jenis = (item: Suku): "x" | "k" => (item.variabel ? "x" : "k");
+  const kena = (item: Suku) =>
+    pilihan === "semua" || pilihan === jenis(item) || (suku.length === 1 && pilihan !== null);
+  const aktif = pratinjau && pilihan !== null ? pratinjau : null;
+  const bayangan = aktif ? (
+    <span className={KELAS_BAYANGAN}>
+      {aktif.operasi === "+" ? "+" : aktif.operasi === "-" ? "−" : aktif.operasi} {formatAngka(aktif.bilangan)}
+    </span>
+  ) : null;
+
+  const tombol = (item: Suku, i: number, sorot: boolean) => (
+    <TombolSuku
+      key={i}
+      suku={item}
+      terpilih={pilihan === jenis(item) && suku.length > 1}
+      sorot={sorot}
+      onKetuk={() => onKetukSuku(jenis(item))}
+    />
+  );
+
+  if (!aktif) return <>{suku.map((item, i) => tombol(item, i, false))}</>;
+
+  // Tambah atau kurang: angka baru ditulis di akhir ruas, suku konstanta yang akan berubah disorot.
+  if (aktif.operasi === "+" || aktif.operasi === "-") {
+    return (
+      <>
+        {suku.map((item, i) => tombol(item, i, kena(item) && !item.variabel))}
+        {bayangan}
+      </>
+    );
+  }
+
+  // Kali atau bagi seluruh ruas: semua suku dibungkus bersama.
+  if (pilihan === "semua" || suku.length === 1) {
+    return (
+      <>
+        <span className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-amber-400 p-1">
+          {suku.map((item, i) => tombol(item, i, true))}
+        </span>
+        {bayangan}
+      </>
+    );
+  }
+
+  // Kali atau bagi satu suku saja: hanya suku itu yang dibungkus.
+  return (
+    <>
+      {suku.map((item, i) =>
+        kena(item) ? (
+          <span
+            key={i}
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border-2 border-dashed border-amber-400 p-1"
+          >
+            {tombol(item, i, true)}
+            {bayangan}
+          </span>
+        ) : (
+          tombol(item, i, false)
+        ),
+      )}
+    </>
+  );
+}
+
+/**
+ * Dua kartu ruas yang bisa diketuk. Ketuk kartu untuk memilih seluruh ruas, atau ketuk
+ * satu suku untuk memilih suku itu saja. Bila perlakuan kedua ruas tidak sama, kartu ikut
+ * miring dan tanda = menjadi ≠.
+ */
+function PanelRuas({
+  current,
+  pilih,
+  target,
+  seimbang,
+  kiriLebihBerat,
+  pratinjau,
+  onKetuk,
+  onKetukSuku,
+  onPilih,
+  children,
+  selesai = false,
+  pesan,
+  ikon,
+  peringatan = false,
+}: {
+  current: Equation;
+  pilih: PilihRuas;
+  target: Target | null;
+  seimbang: boolean;
+  kiriLebihBerat: boolean;
+  pratinjau: Pratinjau | null;
+  onKetuk: (sisi: "kiri" | "kanan") => void;
+  onKetukSuku: (sisi: "kiri" | "kanan", suku: "x" | "k") => void;
+  onPilih: (pilihan: PilihRuas) => void;
+  /** Riwayat langkah, tampil tepat di bawah petunjuk ketuk. */
+  children?: ReactNode;
+  /** Persamaan sudah selesai: seluruh kartu dan tanda sama menjadi hijau dengan centang. */
+  selesai?: boolean;
+  /** Pesan petunjuk adaptif, tampil tepat di bawah persamaan. */
+  pesan: string;
+  ikon: "check" | "target";
+  /** Persamaan sudah tidak setara: pesan tampil sebagai peringatan merah. */
+  peringatan?: boolean;
+}) {
+  const miring = seimbang ? 0 : kiriLebihBerat ? -3 : 3;
+  const gaya = (sisi: "kiri" | "kanan") => ({
+    transform: `rotate(${miring}deg) translateY(${
+      seimbang ? 0 : (sisi === "kiri") === kiriLebihBerat ? 8 : -8
+    }px)`,
+    transition: "transform 520ms cubic-bezier(.2,.8,.2,1)",
+  });
+
+
+  const kartu = (sisi: "kiri" | "kanan") => {
+    const linear = sisi === "kiri" ? current.kiri : current.kanan;
+    const pil = pilih[sisi];
+    const seluruh = pil === "semua";
+    const label = sisi === "kiri" ? "Ruas kiri" : "Ruas kanan";
+    return (
+      <div className="min-w-0">
+        <p
+          className={`mb-5 text-xs font-semibold text-muted ${
+            sisi === "kanan" ? "text-right" : ""
+          }`}
+        >
+          {label}
+        </p>
+        <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={seluruh}
+          aria-label={`${label}: ${formatSidePlain(linear)}`}
+          onClick={() => onKetuk(sisi)}
+          onKeyDown={(event) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onKetuk(sisi);
+            }
+          }}
+          style={gaya(sisi)}
+          className={`relative flex min-h-[84px] w-full cursor-pointer items-center justify-center rounded-2xl border-2 px-2 py-4 transition-colors outline-none focus-visible:ring-4 focus-visible:ring-brand/30 ${
+            selesai
+              ? "border-good bg-good-soft ring-4 ring-good/15"
+              : seluruh
+              ? "border-brand bg-[#effcf8] ring-4 ring-brand/15"
+              : pil
+                ? "border-dashed border-brand bg-white"
+                : "border-line bg-white hover:border-brand/40"
+          }`}
+        >
+          {pil && !selesai ? (
+            <span className="absolute -top-2.5 left-3 rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              {seluruh ? "Terpilih" : "Suku terpilih"}
+            </span>
+          ) : null}
+          <span className="flex flex-wrap items-center justify-center gap-1.5">
+            <IsiRuas
+              linear={linear}
+              pilihan={pil}
+              pratinjau={pratinjau}
+              onKetukSuku={(suku) => onKetukSuku(sisi, suku)}
+            />
+          </span>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div>
+      <div
+        key={pesan}
+        className={`animate-pop flex items-start gap-3 rounded-2xl border-2 p-3 transition-colors duration-300 ${
+          peringatan ? "border-bad/40 bg-bad-soft" : "border-[#9fe3d2] bg-[#effcf8]"
+        }`}
+        role={peringatan ? "alert" : undefined}
+      >
+        <span
+          className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white ${
+            peringatan ? "bg-bad" : "bg-brand"
+          }`}
+          aria-hidden="true"
+        >
+          <Icon name={peringatan ? "target" : ikon} size={18} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm leading-snug font-semibold text-ink">{pesan}</p>
+        </div>
+      </div>
+
+      {children ? <div className="mt-3">{children}</div> : null}
+
+      <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 sm:gap-3">
+        {kartu("kiri")}
+        <div className="flex flex-col items-center pt-7">
+          <span
+            role="img"
+            className={`grid h-11 w-11 place-items-center rounded-full text-2xl font-black text-white shadow-sm transition-colors ${
+              selesai ? "bg-good" : seimbang ? "bg-brand" : "bg-amber-500"
+            }`}
+            aria-label={seimbang ? "Kedua ruas setara" : "Kedua ruas tidak setara"}
+          >
+            {seimbang ? "=" : "≠"}
+          </span>
+          <span
+            className="mt-1 h-0 w-0 border-x-[12px] border-b-[14px] border-x-transparent border-b-slate-300"
+            aria-hidden="true"
+          />
+          <span className="h-1.5 w-16 rounded-full bg-slate-300" aria-hidden="true" />
+          {selesai ? (
+            <span
+              className="mt-3 grid h-7 w-7 place-items-center rounded-full bg-good text-white shadow-sm"
+              role="img"
+              aria-label="Persamaan selesai"
+            >
+              <Icon name="check" size={15} />
+            </span>
+          ) : null}
+        </div>
+        {kartu("kanan")}
+      </div>
+    </div>
+  );
+}
+
 export interface BalanceSimulatorProps {
   persamaanAwal: string;
   compact?: boolean;
@@ -437,8 +850,11 @@ export function BalanceSimulator({
   const [langkah, setLangkah] = useState<Langkah[]>(
     () => riwayatAwal ?? [{ equation: initial, aksi: "Persamaan awal" }],
   );
-  const [target, setTarget] = useState<Target>("both");
-  const [nilai, setNilai] = useState<Record<Operasi, string>>(NILAI_KOSONG);
+  const [pilih, setPilih] = useState<PilihRuas>({ kiri: "semua", kanan: "semua" });
+  const target = targetDari(pilih);
+  const [operasi, setOperasi] = useState<Operasi | null>(null);
+  const [angka, setAngka] = useState("");
+  const [galat, setGalat] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [kursor, setKursor] = useState<{ x: number; y: number } | null>(null);
@@ -467,7 +883,7 @@ export function BalanceSimulator({
       setSorot(id);
     };
     // Diulang terus sampai pembaca menerapkan operasi pertama. null = jeda sebelum putaran berikutnya.
-    const urutan: (string | null)[] = ["ruas-both", "input-minus", "tombol-minus", null];
+    const urutan: (string | null)[] = ["ruas-both", "tombol-minus", "input", "terapkan", null];
     const JEDA = 1800;
     let idx = 0;
     const timer = window.setInterval(() => {
@@ -494,7 +910,8 @@ export function BalanceSimulator({
     onEquationChangeRef.current = onEquationChange;
   }, [onSolved, onEquationChange]);
 
-  const solved = getSolved(current);
+  // Penyelesaian hanya diakui bila persamaan masih setara dengan persamaan awal.
+  const solved = equationsEkuivalen(initial, current) ? getSolved(current) : null;
 
   useEffect(() => {
     onEquationChangeRef.current?.(current);
@@ -544,22 +961,34 @@ export function BalanceSimulator({
   const kiriShift = shiftUntuk(80);
   const kananShift = shiftUntuk(320);
 
-  function terapkan(operasi: Operasi, teks: string) {
-    const hasil = parseBilangan(teks);
-    if ("error" in hasil) return;
+  function terapkan() {
+    if (!adaPilihan(pilih)) {
+      setGalat("Ketuk ruas atau suku yang ingin kamu operasikan dulu.");
+      return;
+    }
+    if (!operasi) {
+      setGalat("Pilih operasinya dulu: tambah, kurang, kali, atau bagi.");
+      return;
+    }
+    if (!angka.trim()) {
+      setGalat("Masukkan angkanya dulu.");
+      return;
+    }
+    const hasil = parseBilangan(normalisasiAngka(angka));
+    if ("error" in hasil) {
+      setGalat(hasil.error);
+      return;
+    }
     const bilangan = hasil.value;
-    if ((operasi === "×" || operasi === "÷") && bilangan.n === 0) return;
-
-    const ubah = (sisi: Linear): Linear => {
-      if (operasi === "+") return addL(sisi, lin(F0, bilangan));
-      if (operasi === "-") return subL(sisi, lin(F0, bilangan));
-      if (operasi === "×") return mulL(sisi, bilangan);
-      return divL(sisi, bilangan);
-    };
+    if ((operasi === "×" || operasi === "÷") && bilangan.n === 0) {
+      setGalat("Tidak bisa mengali atau membagi dengan 0. Coba angka lain.");
+      return;
+    }
+    setGalat(null);
 
     const berikut: Equation = {
-      kiri: target === "right" ? current.kiri : ubah(current.kiri),
-      kanan: target === "left" ? current.kanan : ubah(current.kanan),
+      kiri: ubahSisi(current.kiri, pilih.kiri, operasi, bilangan),
+      kanan: ubahSisi(current.kanan, pilih.kanan, operasi, bilangan),
     };
 
     // Peringatan lembut: x dianggap mendekati sendirian bila koefisien kiri makin dekat 1,
@@ -574,9 +1003,7 @@ export function BalanceSimulator({
         : "Langkah ini belum mendekatkan x agar sendirian. Coba operasi kebalikan dari angka yang masih menempel pada x.",
     );
 
-    const aksi = `${describeOperasi(operasi, bilangan)} pada ${describeTarget(
-      target,
-    )}`;
+    const aksi = `${describeOperasi(operasi, bilangan)} pada ${describePilihan(pilih, current)}`;
     setLangkah((daftar) => [
       ...daftar,
       {
@@ -585,19 +1012,106 @@ export function BalanceSimulator({
         sebelum: current,
         operasi,
         bilangan,
-        target,
+        target: target ?? "both",
+        pilihan: pilih,
       },
     ]);
-    setNilai((daftar) => ({ ...daftar, [operasi]: "" }));
-    rootRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    setAngka("");
+    setOperasi(null);
+  }
+
+  // Pratinjau operasi yang akan diterapkan, untuk ditampilkan di kartu ruas.
+  const pratinjau = (() => {
+    if (!operasi || !angka.trim() || !adaPilihan(pilih)) return null;
+    const hasil = parseBilangan(normalisasiAngka(angka));
+    if ("error" in hasil) return null;
+    return { operasi, bilangan: hasil.value };
+  })();
+
+  function gantiTarget(id: Target) {
+    setGalat(null);
+    setPilih({ kiri: id !== "right" ? "semua" : null, kanan: id !== "left" ? "semua" : null });
+  }
+
+  /** Mengetuk kartu ruas: memilih seluruh ruas, atau melepasnya bila sudah terpilih. */
+  function ketukRuas(sisi: "kiri" | "kanan") {
+    setGalat(null);
+    setPilih((lama) => {
+      // Bila sudah ada suku yang dipilih sendiri, mengetuk ruas menambah ruas itu tanpa membatalkan suku yang lain.
+      const adaSuku = lama.kiri === "x" || lama.kiri === "k" || lama.kanan === "x" || lama.kanan === "k";
+      if (adaSuku) return { ...lama, [sisi]: "semua" };
+      return { ...lama, [sisi]: lama[sisi] === "semua" ? null : "semua" };
+    });
+  }
+
+  /** Mengetuk satu suku: hanya suku itu yang dioperasikan. Ketuk lagi untuk melepasnya. */
+  function ketukSuku(sisi: "kiri" | "kanan", suku: "x" | "k") {
+    setGalat(null);
+    const linear = sisi === "kiri" ? current.kiri : current.kanan;
+    setPilih((lama) => {
+      const kini = lama[sisi];
+      // Ruas yang hanya punya satu suku: diketuk sebagai satu bagian, dan ruas lain dibatalkan.
+      if (sukuDari(linear).length === 1) {
+        return { kiri: null, kanan: null, [sisi]: kini === "semua" ? null : "semua" };
+      }
+      // Suku khusus dipilih: pilihan di ruas lain dibatalkan.
+      if (kini === suku) return { kiri: null, kanan: null, [sisi]: null };
+      // Dua suku di ruas yang sama diketuk: keduanya terpilih.
+      const nilai: Pilihan = kini === "x" || kini === "k" ? "semua" : suku;
+      return { kiri: null, kanan: null, [sisi]: nilai };
+    });
   }
 
   function urungkan() {
     if (langkah.length <= 1) return;
     setPeringatan(null);
+    setGalat(null);
     setLangkah((daftar) => daftar.slice(0, -1));
   }
 
+
+  // Pesan petunjuk yang mengikuti tindakan dan kondisi siswa, satu kalimat untuk setiap keadaan.
+  const langkahAkhir = langkah[langkah.length - 1];
+  const pilihAkhir = langkah.length > 1 ? langkahAkhir.pilihan : undefined;
+  // Berlaku bila belum ada pilihan atau operasi baru sejak operasi terakhir diterapkan.
+  const sejakOperasiTerakhir =
+    operasi === null &&
+    !angka.trim() &&
+    pilihAkhir !== undefined &&
+    pilihAkhir.kiri === pilih.kiri &&
+    pilihAkhir.kanan === pilih.kanan;
+  const duaRuasDiterapkan =
+    sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kiri !== null && pilihAkhir.kanan !== null;
+  const satuRuasKiri = sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kiri !== null && !duaRuasDiterapkan;
+  const satuRuasKanan =
+    sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kanan !== null && !duaRuasDiterapkan;
+
+  const pesanPetunjuk = solved
+    ? "Hebat! Kamu berhasil menemukan nilai x dengan menjaga keseimbangan kedua ruas."
+    : duaRuasDiterapkan
+      ? "Bagus! Kedua ruas sudah mendapatkan operasi yang sama. Sekarang sederhanakan hasilnya!"
+      : satuRuasKiri
+        ? `Persamaan tidak lagi setara: ${kiriLebihBerat ? "ruas kiri" : "ruas kanan"} lebih berat. Lakukan operasi yang sama pada ruas kanan!`
+        : satuRuasKanan
+          ? `Persamaan tidak lagi setara: ${kiriLebihBerat ? "ruas kiri" : "ruas kanan"} lebih berat. Lakukan operasi yang sama pada ruas kiri!`
+          : !adaPilihan(pilih)
+            ? "Yuk, pilih ruas yang ingin kamu beri operasi!"
+            : pilih.kanan === null
+              ? "Kamu baru memilih ruas kiri. Pilih juga ruas kanan agar persamaan tetap seimbang!"
+              : pilih.kiri === null
+                ? "Kamu baru memilih ruas kanan. Pilih juga ruas kiri agar persamaan tetap seimbang!"
+                : !operasi
+                  ? "Bagus! Sekarang pilih operasi yang sama untuk kedua ruas."
+                  : !angka.trim()
+                    ? "Masukkan angka yang akan digunakan untuk mengoperasikan kedua ruas!"
+                    : pratinjau
+                      ? `Kamu akan ${kalimatPratinjau(
+                          pratinjau.operasi,
+                          formatAngka(pratinjau.bilangan),
+                          describePilihan(pilih, current),
+                        )}.`
+                      : "Pilih operasi dan masukkan angkanya untuk melanjutkan.";
+  const pesanIkon: "check" | "target" = solved || duaRuasDiterapkan ? "check" : "target";
 
   if (!parsedInitial) {
     return (
@@ -625,6 +1139,7 @@ export function BalanceSimulator({
 
   return (
     <div ref={rootRef} className="space-y-4">
+      {tanpaTimbangan ? null : (
       <div className="rounded-2xl border border-line bg-white p-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           {tanpaTimbangan ? null : (
@@ -706,8 +1221,54 @@ export function BalanceSimulator({
         </p>
         )}
 
+      </div>
+      )}
+
+      <div
+        ref={panelRef}
+        className={`relative rounded-2xl border border-line bg-white p-4 transition-transform duration-700 ${
+          memberiPetunjuk ? "scale-[1.02] shadow-lg" : ""
+        }`}
+      >
+        {kursor && memberiPetunjuk ? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="pointer-events-none absolute z-10 h-7 w-7 drop-shadow-md"
+            style={{
+              left: kursor.x,
+              top: kursor.y,
+              transform: "translate(-4px, -2px)",
+              transition: "left 600ms ease, top 600ms ease",
+            }}
+          >
+            <path
+              d="M4 2 L4 19 L9 14.5 L12 21 L14.8 19.8 L11.8 13.5 L18 13.5 Z"
+              fill="#f59e0b"
+              stroke="#1f2937"
+              strokeWidth="1.5"
+            />
+          </svg>
+        ) : null}
+
+
+        <PanelRuas
+          selesai={Boolean(solved)}
+          pesan={pesanPetunjuk}
+          ikon={pesanIkon}
+          peringatan={satuRuasKiri || satuRuasKanan}
+          current={current}
+          pilih={pilih}
+          target={target}
+          seimbang={seimbang}
+          kiriLebihBerat={kiriLebihBerat}
+          pratinjau={pratinjau}
+          onKetuk={ketukRuas}
+          onKetukSuku={ketukSuku}
+          onPilih={setPilih}
+        >
         {showHistory && (langkah.length > 1 || tanpaTimbangan) ? (
-          <div className="mt-4 rounded-xl border border-line bg-[#fffdf6] px-3 py-3">
+          <div className="mb-4 rounded-xl border border-line bg-[#fffdf6] px-3 py-3">
             {tanpaTimbangan ? null : (
             <p className="mb-2 text-xs font-extrabold tracking-wide text-muted uppercase">
               Penulisan langkah
@@ -767,55 +1328,24 @@ export function BalanceSimulator({
             )}
           </div>
         ) : null}
-      </div>
 
-      {solved ? (
-        <div className="animate-pop rounded-2xl border border-good/30 bg-good-soft p-4">
-          <div className="flex items-center gap-2 text-good">
-            <Icon name="trophy" size={22} />
-            <p className="font-extrabold">
-              Penyelesaian ditemukan: x = {formatCompact(solved.frac)}
-            </p>
-          </div>
-        </div>
-      ) : null}
+          {solved ? (
+            <div className="animate-pop mb-4 rounded-2xl border border-good/30 bg-good-soft p-4">
+              <div className="flex items-center gap-2 text-good">
+                <Icon name="trophy" size={22} />
+                <p className="font-extrabold">
+                  Penyelesaian ditemukan: x = {formatCompact(solved.frac)}
+                </p>
+              </div>
+            </div>
+          ) : null}
 
-      {solved && setelahSelesai ? setelahSelesai : null}
+          {solved && setelahSelesai ? setelahSelesai : null}
+        </PanelRuas>
 
-      <div
-        ref={panelRef}
-        className={`relative rounded-2xl border border-line bg-white p-4 transition-transform duration-700 ${
-          memberiPetunjuk ? "scale-[1.02] shadow-lg" : ""
-        }`}
-      >
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="text-base font-extrabold text-ink">Panel operasi</h3>
-        </div>
-
-        {kursor && memberiPetunjuk ? (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="pointer-events-none absolute z-10 h-7 w-7 drop-shadow-md"
-            style={{
-              left: kursor.x,
-              top: kursor.y,
-              transform: "translate(-4px, -2px)",
-              transition: "left 600ms ease, top 600ms ease",
-            }}
-          >
-            <path
-              d="M4 2 L4 19 L9 14.5 L12 21 L14.8 19.8 L11.8 13.5 L18 13.5 Z"
-              fill="#f59e0b"
-              stroke="#1f2937"
-              strokeWidth="1.5"
-            />
-          </svg>
-        ) : null}
-
-        <fieldset>
-          <legend className="mb-2 text-sm font-bold text-ink">Pilih ruas</legend>
-          <div className="grid grid-cols-3 gap-2">
+        <div className="mt-4 rounded-2xl border-2 border-brand/25 bg-[#fbfffd] p-3 sm:p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-muted">Target:</span>
             {TARGET.map((item) => {
               const aktif = target === item.id;
               return (
@@ -824,11 +1354,13 @@ export function BalanceSimulator({
                   type="button"
                   aria-pressed={aktif}
                   data-petunjuk={`ruas-${item.id}`}
-                  onClick={() => setTarget(item.id)}
-                  className={`min-h-11 rounded-xl border-2 px-2 text-sm font-extrabold transition-colors ${
+                  onClick={() => gantiTarget(item.id)}
+                  className={`min-h-9 rounded-full border-2 px-3 text-xs font-semibold transition-colors ${
                     aktif
-                      ? "border-brand bg-brand-soft text-brand-dark"
-                      : "border-line bg-white text-muted hover:border-brand/40"
+                      ? item.id === "both"
+                        ? "border-brand bg-brand text-white"
+                        : "border-amber-500 bg-amber-400 text-[#4a2a00]"
+                      : "border-line bg-white text-slate-600 hover:border-brand/40"
                   } ${sorotCls(`ruas-${item.id}`)}`}
                 >
                   {item.label}
@@ -836,38 +1368,84 @@ export function BalanceSimulator({
               );
             })}
           </div>
-        </fieldset>
 
-        <div className="mt-4 space-y-2">
-          {OPERASI.map((item) => (
-            <div key={item.id} className="flex items-center gap-2">
-              <button
-                type="button"
-                aria-label={item.label}
-                data-petunjuk={item.id === "-" ? "tombol-minus" : undefined}
-                onClick={() => terapkan(item.id, nilai[item.id])}
-                className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-brand bg-brand text-xl font-black text-white shadow-[0_3px_0_#0d4f4b] active:translate-y-0.5 active:shadow-none ${
-                  item.id === "-" ? sorotCls("tombol-minus") : ""
-                }`}
-              >
-                {item.simbol}
-              </button>
+          <div className="mt-3 border-t border-line pt-3">
+            <div className="grid gap-3 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start">
+            <div>
+            <p className="mb-2 text-xs font-semibold text-muted">
+              1. Pilih operasi
+            </p>
+            <div className="grid grid-cols-4 gap-2">
+              {OPERASI.map((item) => {
+                const aktif = operasi === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-label={item.label}
+                    aria-pressed={aktif}
+                    data-petunjuk={item.id === "-" ? "tombol-minus" : undefined}
+                    onClick={() => {
+                      setGalat(null);
+                      setOperasi(item.id);
+                    }}
+                    className={`flex min-h-14 flex-col items-center justify-center rounded-xl border-2 transition-colors ${
+                      aktif
+                        ? "border-brand bg-brand text-white shadow-[0_3px_0_#0d4f4b]"
+                        : "border-line bg-white text-ink hover:border-brand/40"
+                    } ${item.id === "-" ? sorotCls("tombol-minus") : ""}`}
+                  >
+                    <span className="text-xl leading-none font-black">{item.simbol}</span>
+                    <span className="mt-1 text-[11px] font-semibold">
+                      {item.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            </div>
+
+            <div>
+            <label htmlFor={inputId} className="mb-2 block text-xs font-semibold text-muted">
+              2. Masukkan angka
+            </label>
+            <div className="flex gap-2">
               <input
-                id={`${inputId}-${item.id}`}
-                data-petunjuk={item.id === "-" ? "input-minus" : undefined}
-                className={`input ${item.id === "-" ? sorotCls("input-minus") : ""}`}
+                id={inputId}
+                data-petunjuk="input"
+                className={`input min-w-0 flex-1 ${sorotCls("input")}`}
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
-                placeholder="masukkan nilai"
-                value={nilai[item.id]}
-                onChange={(event) =>
-                  setNilai((daftar) => ({ ...daftar, [item.id]: event.target.value }))
-                }
-                aria-label={`Bilangan untuk ${item.label.toLowerCase()}`}
+                placeholder="Contoh: 50"
+                value={angka}
+                onChange={(event) => {
+                  setGalat(null);
+                  setAngka(event.target.value);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") terapkan();
+                }}
+                aria-label="Bilangan"
               />
+              <Button
+                onClick={terapkan}
+                data-petunjuk="terapkan"
+                className={`shrink-0 rounded-xl ${sorotCls("terapkan")}`}
+              >
+                Terapkan
+                <Icon name="arrow-right" size={16} />
+              </Button>
             </div>
-          ))}
+            </div>
+            </div>
+
+            {galat ? (
+              <p role="alert" className="mt-2 text-sm font-semibold text-bad">
+                {galat}
+              </p>
+            ) : null}
+          </div>
         </div>
 
         {peringatan && !solved ? (

@@ -89,7 +89,7 @@ export function LabelBagian({ data }: { data: EksplorasiLabelBagian }) {
   return (
     <div>
       <DragInstructions>
-        ketuk label, lalu ketuk kotak di persamaan yang cocok.
+        ketuk label, lalu ketuk kotak di bentuk aljabar yang cocok.
       </DragInstructions>
 
       <div className="mb-4 rounded-2xl border border-line bg-white p-4">
@@ -126,14 +126,14 @@ export function LabelBagian({ data }: { data: EksplorasiLabelBagian }) {
         </div>
         <p className="mt-2 min-h-5 text-xs font-semibold text-muted" aria-live="polite">
           {drag.selected
-            ? `Label "${drag.selected.label}" sudah dipilih. Sekarang ketuk kotak di Persamaan yang cocok.`
+            ? `Label "${drag.selected.label}" sudah dipilih. Sekarang ketuk kotak di bentuk aljabar yang cocok.`
             : ""}
         </p>
       </div>
 
       <div className="mb-4 rounded-2xl border border-line bg-slate-50 p-4">
         <p className="mb-3 text-xs font-extrabold tracking-wide text-brand uppercase">
-          Persamaan
+          Bentuk aljabar
         </p>
         <p className="mb-3 text-center text-2xl font-black text-ink">{data.persamaan}</p>
         <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-3 sm:gap-x-2">

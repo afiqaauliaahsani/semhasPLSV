@@ -59,7 +59,7 @@ export function BagianLayar({
         </div>
       ) : null}
 
-      <div className="reader-page relative mt-3 grid gap-3 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:gap-7">
+      <div className="reader-page relative mt-3 grid gap-3">
         <div className="min-w-0">
           <h2
             id={`judul-bagian-${nomor}`}

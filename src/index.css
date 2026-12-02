@@ -3287,8 +3287,11 @@ button {
 
   .practice-check,
   .practice-next {
+    display: flex;
     width: auto;
     min-width: 12rem;
+    /* Tombol periksa dan lanjut berada di kanan bawah. */
+    margin-left: auto;
   }
 
   .practice-finish-body {
@@ -3905,5 +3908,62 @@ button {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Peta perjalanan: awan bergerak dan hewan kecil yang berayun. */
+.peta-awan {
+  left: -25%;
+  animation: peta-awan linear infinite;
+}
+
+@keyframes peta-awan {
+  from {
+    left: -25%;
+  }
+  to {
+    left: 110%;
+  }
+}
+
+.peta-ayun {
+  animation: peta-ayun 3.2s ease-in-out infinite;
+}
+
+@keyframes peta-ayun {
+  0%,
+  100% {
+    transform: translate(-50%, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(-50%, -5px) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peta-awan,
+  .peta-ayun {
+    animation: none;
+  }
+}
+/* Peta perjalanan: tempat singgah yang menjadi tujuan sekarang bergoyang pelan. */
+.peta-goyang {
+  display: inline-block;
+  animation: peta-goyang 2.6s ease-in-out infinite;
+}
+
+@keyframes peta-goyang {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peta-goyang {
+    animation: none;
   }
 }

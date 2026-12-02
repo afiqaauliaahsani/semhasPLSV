@@ -256,8 +256,6 @@ export interface TanyaCerita {
   isianTotal?: string;
   /** Kalimat pembuka langkah model, dengan {a}, {b}, dan {c} sebagai angka. */
   pembuka?: string;
-  /** Pertanyaan bentuk matematika untuk jumlah, mis. "3x". */
-  pertanyaanBentuk?: string;
   /** Pertanyaan model lengkap dengan tanda sama dengan. */
   pertanyaanModel?: string;
   /** Kata benda satuan jumlah, mis. "buku tulis", dipakai di feedback langkah model. */

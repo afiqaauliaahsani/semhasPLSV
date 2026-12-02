@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { getRingkas } from "../../content/topikRingkas";
 import type { Topik } from "../../content/types";
+import { bacaAvatar, simpanAvatar, type PilihanAvatar } from "../../lib/avatar";
 import { matikanMusik, nyalakanMusik, pastikanMusikBerjalan } from "../../lib/musikLatar";
+import { AvatarGambar } from "./AvatarGambar";
+import { PilihAvatar } from "./PilihAvatar";
 import { LinkButton } from "../ui/Button";
 import { Stars } from "../ui/Card";
 import { Icon } from "../ui/Icon";
@@ -15,14 +18,99 @@ const LINGKARAN = 56;
 const POSISI_X = [28, 72];
 /** Ruang kosong di atas level pertama, agar avatar yang berdiri tidak terpotong. */
 const ATAS = 56;
-const HIASAN = ["🌳", "🌸", "🌲", "🍄", "🌿", "🌼", "🪨", "🌻"];
+const HIASAN = ["🌳", "🌸", "🌲", "🍄", "🌷", "🌼", "🪨", "🌻", "🍀", "🌿"];
+const HEWAN = ["🦋", "🐝", "🐞"];
 
-/** Hiasan di kiri dan kanan jalan. Posisinya tetap agar tampilan stabil. */
-function hiasanPeta(jumlahLevel: number) {
-  return Array.from({ length: jumlahLevel }, (_, i) => [
-    { emoji: HIASAN[(i * 2) % HIASAN.length], x: i % 2 ? 92 : 7, y: ATAS + i * BARIS + 58 },
-    { emoji: HIASAN[(i * 2 + 1) % HIASAN.length], x: i % 2 ? 6 : 93, y: ATAS + i * BARIS + 118 },
-  ]).flat();
+interface Hiasan {
+  emoji: string;
+  x: number;
+  y: number;
+  ukuran: number;
+  hidup?: boolean;
+}
+
+/**
+ * Hiasan di tepi kiri dan kanan peta. Diletakkan di sisi yang berseberangan dengan level
+ * agar tidak menutupi kartu judul. Posisinya tetap supaya tampilan stabil.
+ */
+function hiasanPeta(jumlahLevel: number): Hiasan[] {
+  return Array.from({ length: jumlahLevel }, (_, i) => {
+    const atas = ATAS + i * BARIS;
+    const tepi = i % 2 ? 7 : 93;
+    const tepiDalam = i % 2 ? 15 : 85;
+    return [
+      { emoji: HIASAN[(i * 3) % HIASAN.length], x: tepi, y: atas + 34, ukuran: 28 },
+      { emoji: HIASAN[(i * 3 + 1) % HIASAN.length], x: tepiDalam, y: atas + 78, ukuran: 18 },
+      { emoji: HIASAN[(i * 3 + 2) % HIASAN.length], x: tepi, y: atas + 118, ukuran: 22 },
+      { emoji: HEWAN[i % HEWAN.length], x: i % 2 ? 22 : 78, y: atas + 112, ukuran: 18, hidup: true },
+    ];
+  }).flat();
+}
+
+/** Tempat singgah bertema di setiap level, sesuai isi topiknya. */
+const SINGGAH: Record<number, { emoji: string; nama: string }> = {
+  1: { emoji: "🍬", nama: "Desa Kantong Permen" },
+  2: { emoji: "⚖️", nama: "Jembatan Seimbang" },
+  3: { emoji: "🔍", nama: "Markas Detektif" },
+  4: { emoji: "🛠️", nama: "Bengkel Timbangan" },
+  5: { emoji: "🏪", nama: "Pasar Cerita" },
+};
+
+/**
+ * Ikon tempat singgah yang menempel di sisi luar lingkaran level, sehingga jelas
+ * menjadi bagian dari level itu.
+ */
+function LencanaSinggah({
+  nomor,
+  kiri,
+  status,
+}: {
+  nomor: number;
+  kiri: boolean;
+  status: "selesai" | "sekarang" | "terkunci";
+}) {
+  const singgah = SINGGAH[nomor];
+  if (!singgah) return null;
+  return (
+    <span
+      className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${kiri ? "right-full -mr-2" : "left-full -ml-2"} ${
+        status === "terkunci" ? "opacity-70 grayscale-[60%]" : ""
+      }`}
+      aria-hidden="true"
+    >
+      <span
+        className={`relative grid h-11 w-11 place-items-center rounded-full border-2 border-[#2f2a24] shadow-[2px_3px_0_rgb(47_42_36_/_0.14)] ${
+          status === "sekarang" ? "bg-[#fff4d6]" : status === "selesai" ? "bg-[#e6f6ec]" : "bg-[#f4efe2]"
+        }`}
+      >
+        <span className={`text-[22px] leading-none ${status === "sekarang" ? "peta-goyang" : ""}`}>
+          {singgah.emoji}
+        </span>
+        {status === "sekarang" ? (
+          <span className="absolute -top-1.5 -right-1 text-[13px]">✨</span>
+        ) : null}
+      </span>
+    </span>
+  );
+}
+
+/** Awan putih yang bergerak pelan melintasi peta. */
+function Awan({ top, durasi, tunda, skala }: { top: number; durasi: number; tunda: number; skala: number }) {
+  return (
+    <span
+      className="peta-awan pointer-events-none absolute"
+      style={{ top, animationDuration: `${durasi}s`, animationDelay: `${tunda}s` }}
+      aria-hidden="true"
+    >
+      <svg width={90 * skala} height={40 * skala} viewBox="0 0 90 40">
+        <path
+          d="M20 36h52a14 14 0 0 0 1-28 19 19 0 0 0-35-5A14 14 0 0 0 20 36z"
+          fill="#ffffff"
+          opacity="0.9"
+        />
+      </svg>
+    </span>
+  );
 }
 
 export function PetaPerjalanan({
@@ -38,7 +126,10 @@ export function PetaPerjalanan({
 }) {
   const [melayang, setMelayang] = useState<number | null>(null);
   const [musik, setMusik] = useState(false);
-  const tinggi = ATAS + topics.length * BARIS;
+  const [avatar, setAvatar] = useState<PilihanAvatar>(() => bacaAvatar());
+  const [ubahAvatar, setUbahAvatar] = useState(false);
+  // Ruang tambahan di bawah agar kartu judul level terakhir tidak terpotong.
+  const tinggi = ATAS + topics.length * BARIS + 48;
 
   const peta = useRef<HTMLElement | null>(null);
   /** Bila siswa sudah mematikan musik sendiri, musik tidak dinyalakan lagi otomatis. */
@@ -99,7 +190,14 @@ export function PetaPerjalanan({
       return `C ${awal.x} ${tengah}, ${p.x} ${tengah}, ${p.x} ${p.y}`;
     })
     .join(" ");
-  const d = titik.length > 0 ? `M ${titik[0].x} ${titik[0].y} ${jalur}` : "";
+  // Jalan diteruskan sedikit setelah level terakhir sampai ke bendera finis.
+  const akhir = titik[titik.length - 1];
+  const finis = akhir ? { x: akhir.x < 50 ? 64 : 36, y: akhir.y + 64 } : null;
+  const keFinis =
+    akhir && finis
+      ? ` C ${akhir.x} ${akhir.y + 50}, ${finis.x} ${finis.y - 12}, ${finis.x} ${finis.y}`
+      : "";
+  const d = titik.length > 0 ? `M ${titik[0].x} ${titik[0].y} ${jalur}${keFinis}` : "";
 
   const dipilih = melayang === null ? null : topics[melayang];
 
@@ -122,7 +220,17 @@ export function PetaPerjalanan({
         Peta perjalanan
       </h2>
 
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => setUbahAvatar(true)}
+          className="flex min-h-10 items-center gap-2 rounded-full border-2 border-[#2f2a24] bg-white py-1 pr-3.5 pl-1.5 text-sm font-black text-ink shadow-[2px_3px_0_rgb(47_42_36_/_0.16)] transition hover:scale-105"
+        >
+          <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-[#eef8f1]" aria-hidden="true">
+            <AvatarGambar avatar={avatar} lebar={20} />
+          </span>
+          Ubah avatar
+        </button>
         <button
           type="button"
           aria-pressed={musik}
@@ -152,8 +260,19 @@ export function PetaPerjalanan({
         className="relative mx-auto mt-2 w-full overflow-hidden rounded-[1.5rem]"
         style={{
           height: tinggi,
-          backgroundImage:
-            "radial-gradient(ellipse at 18% 22%, #d3efd9 0 26%, transparent 27%), radial-gradient(ellipse at 84% 58%, #cde9f3 0 22%, transparent 23%), radial-gradient(ellipse at 40% 92%, #d9f0c9 0 30%, transparent 31%)",
+          backgroundColor: "#eef8f1",
+          backgroundImage: [
+            // Titik rumput halus
+            "radial-gradient(circle at 1px 1px, rgb(15 118 110 / 0.09) 1.2px, transparent 0)",
+            // Bukit, kolam, dan padang
+            "radial-gradient(ellipse at 18% 22%, #d3efd9 0 26%, transparent 27%)",
+            "radial-gradient(ellipse at 84% 58%, #cde9f3 0 22%, transparent 23%)",
+            "radial-gradient(ellipse at 84% 58%, #b9e0ee 0 14%, transparent 15%)",
+            "radial-gradient(ellipse at 40% 92%, #d9f0c9 0 30%, transparent 31%)",
+            "radial-gradient(ellipse at 90% 8%, #fdf3d4 0 14%, transparent 15%)",
+            "radial-gradient(ellipse at 8% 70%, #e3f4d6 0 18%, transparent 19%)",
+          ].join(", "),
+          backgroundSize: "22px 22px, auto, auto, auto, auto, auto, auto",
         }}
       >
         <svg
@@ -182,24 +301,55 @@ export function PetaPerjalanan({
           />
         </svg>
 
+        <Awan top={18} durasi={46} tunda={-8} skala={1} />
+        <Awan top={tinggi * 0.38} durasi={60} tunda={-30} skala={0.75} />
+        <Awan top={tinggi * 0.7} durasi={52} tunda={-18} skala={0.9} />
+
+        <span
+          className="pointer-events-none absolute -translate-x-1/2 text-[30px] drop-shadow-sm"
+          style={{ left: "74%", top: 6 }}
+          aria-hidden="true"
+        >
+          🏡
+        </span>
+        <span
+          className="peta-ayun pointer-events-none absolute -translate-x-1/2 text-[20px]"
+          style={{ left: "91%", top: tinggi * 0.6 }}
+          aria-hidden="true"
+        >
+          🦆
+        </span>
+
         {hiasanPeta(topics.length).map((hiasan) => (
           <span
             key={`${hiasan.emoji}-${hiasan.x}-${hiasan.y}`}
-            className="pointer-events-none absolute -translate-x-1/2 text-[26px] drop-shadow-sm"
-            style={{ left: `${hiasan.x}%`, top: hiasan.y }}
+            className={`pointer-events-none absolute -translate-x-1/2 drop-shadow-sm ${hiasan.hidup ? "peta-ayun" : ""}`}
+            style={{ left: `${hiasan.x}%`, top: hiasan.y, fontSize: hiasan.ukuran }}
             aria-hidden="true"
           >
             {hiasan.emoji}
           </span>
         ))}
 
-        {topics.length > 0 ? (
+        {finis ? (
           <span
-            className="pointer-events-none absolute -translate-x-1/2 text-[30px]"
-            style={{ left: "50%", top: tinggi - 40 }}
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-full text-[34px] leading-none drop-shadow-sm"
+            style={{ left: `${finis.x}%`, top: finis.y + 8 }}
             aria-hidden="true"
           >
             🏁
+          </span>
+        ) : null}
+        {finis ? (
+          <span
+            className="pointer-events-none absolute flex -translate-x-1/2 flex-col items-center"
+            style={{ left: `${finis.x + (finis.x < 50 ? -6 : 6)}%`, top: finis.y - 30 }}
+            aria-hidden="true"
+          >
+            <span className="peta-goyang text-[30px] leading-none drop-shadow">🏆</span>
+            <span className="mt-0.5 rounded-full bg-[#7c4a03] px-2 py-0.5 text-[9.5px] font-extrabold text-white shadow-sm">
+              Garis finis, juara!
+            </span>
           </span>
         ) : null}
 
@@ -209,6 +359,7 @@ export function PetaPerjalanan({
           // Saat semua level tuntas, avatar tetap berdiri di level terakhir.
           const berdiri = index === (aktifIndex === -1 ? topics.length - 1 : aktifIndex);
           return (
+            <Fragment key={topik.id}>
             <Node
               key={topik.id}
               topik={topik}
@@ -219,10 +370,12 @@ export function PetaPerjalanan({
               bintang={bintangOf(topik.id)}
               sedangDimainkan={sedangDimainkan}
               berdiri={berdiri}
+              avatar={avatar}
               terkunci={!selesai && !sedangDimainkan}
               petunjuk={sedangDimainkan}
               onKlik={() => pilihLevel(index)}
             />
+            </Fragment>
           );
         })}
 
@@ -237,6 +390,18 @@ export function PetaPerjalanan({
           />
         ) : null}
       </div>
+
+      {ubahAvatar ? (
+        <PilihAvatar
+          awal={avatar}
+          onTutup={() => setUbahAvatar(false)}
+          onSimpan={(baru) => {
+            simpanAvatar(baru);
+            setAvatar(baru);
+            setUbahAvatar(false);
+          }}
+        />
+      ) : null}
     </section>
   );
 }
@@ -262,6 +427,7 @@ function Node({
   bintang,
   sedangDimainkan,
   berdiri,
+  avatar,
   terkunci,
   petunjuk,
   onKlik,
@@ -274,6 +440,7 @@ function Node({
   bintang: number;
   sedangDimainkan: boolean;
   berdiri: boolean;
+  avatar: PilihanAvatar;
   terkunci: boolean;
   petunjuk: boolean;
   onKlik: () => void;
@@ -303,7 +470,12 @@ function Node({
       style={{ left: `${x}%`, top }}
     >
       <span className="relative block">
-        {berdiri ? <Avatar /> : null}
+        {berdiri ? <Avatar avatar={avatar} /> : null}
+        <LencanaSinggah
+          nomor={nomor}
+          kiri={x < 50}
+          status={selesai ? "selesai" : sedangDimainkan ? "sekarang" : "terkunci"}
+        />
         <span
           className={`grid place-items-center rounded-full border-2 text-base font-black shadow-[2px_3px_0_rgb(47_42_36_/_0.16)] ${lingkaran}`}
           style={{ width: LINGKARAN, height: LINGKARAN }}
@@ -331,15 +503,23 @@ function Node({
           </span>
         ) : null}
       </span>
-      <span className="mt-1.5 block w-[124px] text-center">
-        <span className="block text-[10px] font-black tracking-wide text-slate-500 uppercase">
+      <span className="mt-2 block w-[164px] rounded-2xl bg-white/90 px-2.5 pt-1.5 pb-2 text-center shadow-[0_6px_16px_rgba(47,42,36,0.09)] ring-1 ring-[#2f2a24]/8">
+        <span
+          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[9.5px] font-extrabold tracking-wide uppercase ${
+            selesai
+              ? "bg-[#dcf3e4] text-[#166534]"
+              : sedangDimainkan
+                ? "bg-[#fdf0c8] text-[#8a5a00]"
+                : "bg-[#efeadf] text-slate-500"
+          }`}
+        >
           Level {nomor} · {status}
         </span>
-        <span className="mt-0.5 line-clamp-2 block text-xs leading-snug font-extrabold text-ink">
+        <span className="mt-1 block text-[12.5px] leading-[1.35] font-bold text-[#1f2937]">
           {ringkas.judul}
         </span>
         {selesai ? (
-          <span className="mt-0.5 flex justify-center">
+          <span className="mt-1 flex justify-center">
             <Stars value={bintang} size={11} />
           </span>
         ) : null}
@@ -465,21 +645,13 @@ function LevelPopup({
 }
 
 /** Avatar kecil yang berdiri di atas level yang sedang dimainkan. */
-function Avatar() {
+function Avatar({ avatar }: { avatar: PilihanAvatar }) {
   return (
     <span
       className="absolute left-1/2 -top-11 -translate-x-1/2 animate-bounce"
       aria-hidden="true"
     >
-      <svg width="34" height="44" viewBox="0 0 34 44">
-        <circle cx="17" cy="9" r="8" fill="#fde7c7" stroke="#2f2a24" strokeWidth="2" />
-        <path d="M9 7c0-5 4-7 8-7s8 2 8 7c-3-2-12-2-16 0z" fill="#2f2a24" />
-        <rect x="8" y="19" width="18" height="16" rx="6" fill="#0f766e" stroke="#2f2a24" strokeWidth="2" />
-        <rect x="6" y="21" width="4" height="10" rx="2" fill="#fde7c7" stroke="#2f2a24" strokeWidth="1.5" />
-        <rect x="24" y="21" width="4" height="10" rx="2" fill="#fde7c7" stroke="#2f2a24" strokeWidth="1.5" />
-        <rect x="11" y="33" width="5" height="9" rx="2" fill="#1e3a5f" stroke="#2f2a24" strokeWidth="1.5" />
-        <rect x="18" y="33" width="5" height="9" rx="2" fill="#1e3a5f" stroke="#2f2a24" strokeWidth="1.5" />
-      </svg>
+      <AvatarGambar avatar={avatar} />
     </span>
   );
 }

@@ -35,6 +35,7 @@ function renderMateri(id = "topik-1") {
       <ProgressProvider>
         <Routes>
           <Route path="/topik/:topikId/materi" element={<MaterialPage />} />
+          <Route path="/topik/:topikId/kuis" element={<p>Halaman kuis</p>} />
         </Routes>
       </ProgressProvider>
     </MemoryRouter>,
@@ -169,13 +170,28 @@ describe("Halaman Materi", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Cek pemahaman" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Mulai kuis/ })).toHaveAttribute(
-      "href",
-      "/topik/topik-1/kuis",
-    );
+    expect(screen.getByRole("button", { name: /Mulai kuis/ })).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Level berikutnya/ }),
     ).toBeInTheDocument();
+  });
+
+  it("menanyakan kesiapan siswa sebelum kuis dimulai", () => {
+    renderMateri();
+
+    keLangkah(JUMLAH_LANGKAH);
+    fireEvent.click(screen.getByRole("button", { name: /Mulai kuis/ }));
+    expect(
+      screen.getByRole("dialog", { name: "Sudah siap mengerjakan kuis?" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/tidak dapat kembali ke halaman materi/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Belajar lagi" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Mulai kuis/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Ya, saya siap!" }));
+    expect(screen.getByText("Halaman kuis")).toBeInTheDocument();
   });
 
   it("tidak menampilkan teks soal di halaman materi, hanya penanda progres", () => {
@@ -224,10 +240,7 @@ describe("Halaman Materi", () => {
     expect(screen.getByText("Topik selesai")).toBeInTheDocument();
     expect(screen.getByText("3/3")).toBeInTheDocument();
     keLangkah(JUMLAH_LANGKAH);
-    expect(screen.getByRole("link", { name: /Ulangi/ })).toHaveAttribute(
-      "href",
-      "/topik/topik-1/kuis",
-    );
+    expect(screen.getByRole("button", { name: /Ulangi/ })).toBeInTheDocument();
     expect(
       screen.getByText(/Skor 3\/3\. Setiap jawaban benar/),
     ).toBeInTheDocument();
