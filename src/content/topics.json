@@ -130,13 +130,13 @@
         "audio": {
           "src": "media/topik-1/audio.mp3",
           "ukuranByte": 655488,
-          "durasiDetik": 110.17
+          "durasiDetik": 126.67
         },
         "video": {
           "src": "media/topik-1/video.mp4",
           "poster": "media/topik-1/poster.png",
           "ukuranByte": 9236959,
-          "durasiDetik": 110.17
+          "durasiDetik": 126.67
         }
       },
       "eksplorasi": {
