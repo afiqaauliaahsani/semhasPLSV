@@ -26,7 +26,7 @@ export function Timbangan({ data }: { data: EksplorasiTimbangan }) {
           </div>
         ) : null}
       </div>
-      <BalanceSimulator persamaanAwal={data.persamaanAwal} petunjuk />
+      <BalanceSimulator persamaanAwal={data.persamaanAwal} petunjuk tanpaTimbangan />
     </div>
   );
 }

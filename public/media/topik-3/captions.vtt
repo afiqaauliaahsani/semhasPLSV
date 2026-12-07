@@ -1,22 +1,269 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.580
-Selamat datang di materi persamaan linear satu variabel. Kita akan belajar lewat timbangan.
+00:00:00.320 --> 00:00:01.650
+Hai, teman-teman,
 
 2
-00:00:09.580 --> 00:00:21.440
-Persamaan adalah kalimat matematika yang memakai tanda sama dengan. Pada 2x sama dengan 8, kedua sisi seimbang.
+00:00:02.690 --> 00:00:05.020
+pada pembelajaran sebelumnya,
 
 3
-00:00:21.440 --> 00:00:33.280
-Lima kali a sama dengan 35, ditulis 5a sama dengan 35. Itu juga sebuah persamaan.
+00:00:05.040 --> 00:00:08.130
+kita sudah belajar bahwa persamaan merupakan bentuk
 
 4
-00:00:33.280 --> 00:00:43.970
-Timbangan harus tetap seimbang. Kalau kita menambah sesuatu di kiri, kita harus menambah hal yang sama di kanan.
+00:00:08.150 --> 00:00:11.000
+matematika yang memiliki tanda sama dengan.
 
 5
-00:00:43.970 --> 00:00:53.840
-Ingat: persamaan linear satu variabel punya satu huruf dengan pangkat satu, dan memakai tanda sama dengan.
+00:00:11.400 --> 00:00:14.120
+Kita juga sudah mengenal ruas kiri dan
 
+6
+00:00:14.140 --> 00:00:17.020
+ruas kanan, serta memahami bahwa keduanya harus
+
+7
+00:00:17.040 --> 00:00:19.150
+memiliki nilai yang sama.
+
+8
+00:00:19.760 --> 00:00:23.760
+Nah, sekarang, coba perhatikan cerita Alia berikut.
+
+9
+00:00:24.030 --> 00:00:27.100
+Alia membeli tiga buah pensil dengan harga
+
+10
+00:00:27.120 --> 00:00:30.820
+yang sama. Ia juga membeli sebuah penghapus
+
+11
+00:00:30.840 --> 00:00:33.000
+seharga dua ribu rupiah.
+
+12
+00:00:33.230 --> 00:00:36.170
+Jika total belanja Alia adalah 11 ribu
+
+13
+00:00:36.190 --> 00:00:37.240
+rupiah,
+
+14
+00:00:37.420 --> 00:00:40.520
+bagaimana cara mengetahui harga satu pensil?
+
+15
+00:00:41.090 --> 00:00:41.910
+Hmm,
+
+16
+00:00:42.080 --> 00:00:44.760
+apakah kalian bisa membantu Alia?
+
+17
+00:00:45.140 --> 00:00:49.110
+Ingat, kita belum mengetahui harga satu pensil.
+
+18
+00:00:49.190 --> 00:00:50.720
+Oleh karena itu,
+
+19
+00:00:50.740 --> 00:00:54.160
+kita dapat menggunakan huruf X untuk mengawakili
+
+20
+00:00:54.180 --> 00:00:56.140
+harga satu pensil.
+
+21
+00:00:56.430 --> 00:00:59.500
+Karena Alia membeli tiga pensil,
+
+22
+00:00:59.520 --> 00:01:03.390
+jumlah harganya dapat dituliskan menjadi 3X.
+
+23
+00:01:03.420 --> 00:01:07.820
+Kemudian ditambah harga penghapus sebesar dua ribu
+
+24
+00:01:07.840 --> 00:01:08.850
+rupiah.
+
+25
+00:01:09.020 --> 00:01:13.500
+Jadi, kita memperoleh bentuk matematika 3X ditambah
+
+26
+00:01:13.520 --> 00:01:16.410
+dua ribu sama dengan 11 ribu.
+
+27
+00:01:16.720 --> 00:01:19.880
+Nah, bentuk tersebut merupakan salah satu contoh
+
+28
+00:01:19.900 --> 00:01:23.500
+persamaan linear satu variabel atau biasa disingkat
+
+29
+00:01:23.520 --> 00:01:25.060
+PLSV.
+
+30
+00:01:25.270 --> 00:01:29.820
+Lalu, mengapa disebut persamaan linear satu variabel?
+
+31
+00:01:30.700 --> 00:01:33.870
+Disebut persamaan karena memiliki tanda sama dengan
+
+32
+00:01:33.890 --> 00:01:35.990
+yang menghubungkan dua ruas.
+
+33
+00:01:36.010 --> 00:01:39.940
+Disebut satu variabel karena hanya memiliki satu
+
+34
+00:01:39.960 --> 00:01:42.750
+jenis variabel yaitu X.
+
+35
+00:01:43.030 --> 00:01:47.700
+Sementara itu, disebut linear karena variabel-nya memiliki
+
+36
+00:01:47.720 --> 00:01:49.550
+pangkat keringi yaitu satu.
+
+37
+00:01:49.570 --> 00:01:53.810
+Coba perhatikan persamaan 3X ditambah dua sama
+
+38
+00:01:53.830 --> 00:01:55.070
+dengan 11.
+
+39
+00:01:55.230 --> 00:01:58.660
+Variabilnya adalah X dan pangkat X adalah
+
+40
+00:01:58.680 --> 00:02:02.510
+satu. Oleh karena itu,
+
+41
+00:02:02.590 --> 00:02:07.170
+persamaan tersebut termasuk persamaan linear satu variabel.
+
+42
+00:02:07.540 --> 00:02:11.840
+Sekarang, perhatikan beberapa contoh lainnya.
+
+43
+00:02:12.190 --> 00:02:15.500
+X ditambah lima sama dengan sepuluh.
+
+44
+00:02:15.750 --> 00:02:19.380
+2X dikurangi tiga sama dengan tujuh.
+
+45
+00:02:19.480 --> 00:02:21.970
+Dan 4X sama dengan 12.
+
+46
+00:02:21.990 --> 00:02:27.690
+Ketiga bentuk tersebut termasuk PLSV karena memiliki
+
+47
+00:02:27.710 --> 00:02:30.860
+tanda sama dengan hanya menggunakan satu variabel
+
+48
+00:02:30.880 --> 00:02:34.030
+dan variabilnya berpangkat satu.
+
+49
+00:02:34.050 --> 00:02:39.460
+Namun, tidak semua persamaan termasuk PLSV ya.
+
+50
+00:02:39.740 --> 00:02:41.040
+Contohnya,
+
+51
+00:02:41.220 --> 00:02:44.420
+X² ditambah tiga sama dengan tujuh.
+
+52
+00:02:44.580 --> 00:02:48.440
+Bentuk ini bukan PLSV karena variabel X
+
+53
+00:02:48.460 --> 00:02:49.880
+memiliki pangkat dua.
+
+54
+00:02:49.900 --> 00:02:54.660
+Kemudian, X ditambah Y sama dengan sepuluh.
+
+55
+00:02:54.680 --> 00:02:57.790
+Ini juga bukan PLSV karena memiliki dua
+
+56
+00:02:57.810 --> 00:03:00.470
+variabel yaitu X dan Y.
+
+57
+00:03:00.610 --> 00:03:04.320
+Jadi, untuk mengenali PLSV,
+
+58
+00:03:04.340 --> 00:03:06.880
+kita perlu memperhatikan beberapa hal berikut.
+
+59
+00:03:06.900 --> 00:03:08.980
+Yang pertama, memiliki tanda sama dengan.
+
+60
+00:03:09.000 --> 00:03:11.350
+Yang kedua, hanya mempunyai satu variabel.
+
+61
+00:03:11.380 --> 00:03:14.050
+Yang ketiga, pangkat tertinggi variabel-nya adalah satu.
+
+62
+00:03:14.070 --> 00:03:18.610
+Nah, sekarang kalian sudah mengenal persamaan linear
+
+63
+00:03:18.630 --> 00:03:21.070
+satu variabel beserta ciri-cirinya.
+
+64
+00:03:21.600 --> 00:03:25.840
+Selanjutnya, kita akan mempelajari lebih dalam bagaimana
+
+65
+00:03:25.860 --> 00:03:29.240
+mengenali bentuk umum PLSV dan membedakannya dari
+
+66
+00:03:29.260 --> 00:03:31.220
+bentuk persamaan lainnya.
+
+67
+00:03:31.240 --> 00:03:33.530
+Yuk, lanjutkan belajarmu.
