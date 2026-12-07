@@ -129,13 +129,13 @@
         "transkripAudio": "Halo teman-teman! Coba kita perhatikan gambar ini. Ada 3 kantong permen dan 5 permen di luar kantong. Jika kita belum tahu berapa jumlah permen di setiap kantong, bagaimana cara menghitung seluruh permennya? Ha, kita bisa menggunakan huruf x untuk menyatakan jumlah permen di dalam satu kantong. Huruf yang digunakan untuk mewakili suatu bilangan seperti ini, kita sebut variabel. Karena ada 3 kantong dan setiap kantong berisi x permen, kita dapat menuliskannya sebagai 3x. Angka 3 yang mengalikan variabel x disebut koefisien. Selain itu, ada 5 permen di luar kantong. Angka 5 ini merupakan bilangan tetap yang kita sebut konstanta. Sekarang, kita gabungkan semuanya menjadi 3x tambah 5. Dalam 3x tambah 5, angka 3 adalah koefisien. Huruf x adalah variabel. Dan angka 5 adalah konstanta. Dalam bentuk aljabar ini, terdapat 2 suku, yaitu 3x dan 5. Bagian-bagian yang dipisahkan oleh tanda penjumlahan atau pengurangan disebut dengan suku. Nah, sekarang kamu sudah mengenal 4 bagian penting dalam aljabar, yaitu variabel, koefisien, konstanta, dan suku. Tapi apakah kamu sudah benar-benar memahaminya? Yuk, kita pelajari satu per satu.",
         "audio": {
           "src": "media/topik-1/audio.mp3",
-          "ukuranByte": 655488,
+          "ukuranByte": 727724,
           "durasiDetik": 126.67
         },
         "video": {
           "src": "media/topik-1/video.mp4",
           "poster": "media/topik-1/poster.png",
-          "ukuranByte": 9236959,
+          "ukuranByte": 13974835,
           "durasiDetik": 126.67
         }
       },
@@ -317,13 +317,13 @@
         "transkripAudio": "Hai teman-teman, coba perhatikan Alya dan Budi Alya memiliki lima permen dan Budi juga memiliki lima permen Menurut kalian apakah jumlah permen mereka sama? Nah benar, jumlah permen Alya dan Budi sama banyak, yaitu lima permen Dalam matematika keadaan seperti ini dapat kita tuliskan dengan angka lima sama dengan lima Tanda sama dengan menunjukkan bahwa nilai di sebelah kiri dan sebelah kanan memiliki jumlah atau nilai yang sama Kita juga bisa melihat contoh lainnya seperti tiga di tambah dua sama dengan lima Mengapa? Karena tiga di tambah dua hasilnya lima sehingga kedua sisinya bernilai sama Tetapi bagaimana jika kita belum mengetahui jumlah permen yang dimiliki Budi Apakah kita masih bisa menuliskannya dalam matematika? Tentu bisa Masih ingat dengan variabel yang sudah kita pelajari sebelumnya? Kita dapat menggunakan huruf x untuk mewakili jumlah permen Budi yang belum diketahui Jika ternyata jumlah permen Budi sama dengan jumlah permen Alya Kita dapat menuliskannya sebagai x sama dengan lima Bentuk matematika yang memiliki tanda sama dengan dan menyatakan bahwa dua bagian memiliki nilai yang sama disebut persamaan Nah dalam persamaan x sama dengan lima Bagian yang berada sebelum tanda sama dengan disebut ruas kiri yaitu x Sedangkan bagian setelah tanda sama dengan disebut ruas kanan yaitu lima Jadi setiap persamaan memiliki dua bagian yang dihibungkan oleh tanda sama dengan Supaya lebih mudah memahami persamaan, coba perhatikan timbangan ini Ketika jumlah berat di kedua sisinya sama, timbangannya akan berada dalam keadaan seimbang Namun jika berat kedua sisinya berbeda, timbangan akan menjadi miring Dalam matematika, hubungan ketika kedua ruas memiliki nilai yang sama disebut kesetaraan Jadi sebuah persamaan dikatakan benar apabila nilai ruas kiri dan ruas kanannya sama Nah sekarang kamu sudah mengenal arti tanda sama dengan persamaan ruas kiri, ruas kanan dan kesetaraan Ingat, tanda sama dengan bukan sekedar tanda untuk menuliskan jawaban Tetapi menunjukkan bahwa kedua sisi memiliki nilai yang sama Yuk, lanjutkan pembelajaranmu, pelajari setiap bagian materi berikutnya Agar kamu semakin memahami konsep persamaan dan kesetaraan",
         "audio": {
           "src": "media/topik-2/audio.mp3",
-          "ukuranByte": 1097136,
+          "ukuranByte": 1096796,
           "durasiDetik": 182.76
         },
         "video": {
           "src": "media/topik-2/video.mp4",
           "poster": "media/topik-2/poster.png",
-          "ukuranByte": 13576971,
+          "ukuranByte": 21677000,
           "durasiDetik": 183.8
         }
       },
@@ -442,13 +442,13 @@
         "transkripAudio": "Hai, teman-teman, pada pembelajaran sebelumnya, kita sudah belajar bahwa persamaan merupakan bentuk matematika yang memiliki tanda sama dengan. Kita juga sudah mengenal ruas kiri dan ruas kanan, serta memahami bahwa keduanya harus memiliki nilai yang sama. Nah, sekarang, coba perhatikan cerita Alia berikut. Alia membeli tiga buah pensil dengan harga yang sama. Ia juga membeli sebuah penghapus seharga dua ribu rupiah. Jika total belanja Alia adalah 11 ribu rupiah, bagaimana cara mengetahui harga satu pensil? Hmm, apakah kalian bisa membantu Alia? Ingat, kita belum mengetahui harga satu pensil. Oleh karena itu, kita dapat menggunakan huruf X untuk mengawakili harga satu pensil. Karena Alia membeli tiga pensil, jumlah harganya dapat dituliskan menjadi 3X. Kemudian ditambah harga penghapus sebesar dua ribu rupiah. Jadi, kita memperoleh bentuk matematika 3X ditambah dua ribu sama dengan 11 ribu. Nah, bentuk tersebut merupakan salah satu contoh persamaan linear satu variabel atau biasa disingkat PLSV. Lalu, mengapa disebut persamaan linear satu variabel? Disebut persamaan karena memiliki tanda sama dengan yang menghubungkan dua ruas. Disebut satu variabel karena hanya memiliki satu jenis variabel yaitu X. Sementara itu, disebut linear karena variabel-nya memiliki pangkat keringi yaitu satu. Coba perhatikan persamaan 3X ditambah dua sama dengan 11. Variabilnya adalah X dan pangkat X adalah satu. Oleh karena itu, persamaan tersebut termasuk persamaan linear satu variabel. Sekarang, perhatikan beberapa contoh lainnya. X ditambah lima sama dengan sepuluh. 2X dikurangi tiga sama dengan tujuh. Dan 4X sama dengan 12. Ketiga bentuk tersebut termasuk PLSV karena memiliki tanda sama dengan hanya menggunakan satu variabel dan variabilnya berpangkat satu. Namun, tidak semua persamaan termasuk PLSV ya. Contohnya, X² ditambah tiga sama dengan tujuh. Bentuk ini bukan PLSV karena variabel X memiliki pangkat dua. Kemudian, X ditambah Y sama dengan sepuluh. Ini juga bukan PLSV karena memiliki dua variabel yaitu X dan Y. Jadi, untuk mengenali PLSV, kita perlu memperhatikan beberapa hal berikut. Yang pertama, memiliki tanda sama dengan. Yang kedua, hanya mempunyai satu variabel. Yang ketiga, pangkat tertinggi variabel-nya adalah satu. Nah, sekarang kalian sudah mengenal persamaan linear satu variabel beserta ciri-cirinya. Selanjutnya, kita akan mempelajari lebih dalam bagaimana mengenali bentuk umum PLSV dan membedakannya dari bentuk persamaan lainnya. Yuk, lanjutkan belajarmu.",
         "audio": {
           "src": "media/topik-3/audio.mp3",
-          "ukuranByte": 1293840,
+          "ukuranByte": 1282268,
           "durasiDetik": 213.67
         },
         "video": {
           "src": "media/topik-3/video.mp4",
           "poster": "media/topik-3/poster.png",
-          "ukuranByte": 14846104,
+          "ukuranByte": 23920905,
           "durasiDetik": 216.6
         }
       },
@@ -753,14 +753,14 @@
         "transkripAudio": "Pernahkah kamu membeli beberapa barang dengan harga yang sama, tetapi belum mengetahui harga satu barang tersebut? Ternyata, permasalahan seperti ini dapat diselesaikan menggunakan Persamaan Linear Satu Variabel atau PLSV. Perhatikan cerita berikut. Dina membeli tiga buku tulis dengan harga yang sama. Setelah membayar, total harga ketiga buku tersebut adalah delapan belas ribu rupiah. Dina ingin mengetahui harga satu buku tulis. Untuk mengetahuinya, langkah pertama yang bisa kita lakukan adalah pahami informasi yang terdapat dalam soal. Diketahui Dina membeli tiga buku tulis dengan total harga delapan belas ribu rupiah. Sementara itu, yang ditanyakan adalah harga satu buku tulis. Untuk memudahkan penyelesaian, kita misalkan harga satu buku tulis sebagai variabel x. Karena setiap buku memiliki harga yang sama, maka harga ketiga buku dapat dituliskan sebagai x ditambah x ditambah x. Jika dijumlahkan, kita memperoleh tiga x sama dengan delapan belas ribu. Inilah yang disebut model matematika, yaitu bentuk persamaan yang mewakili permasalahan dalam kehidupan sehari-hari. Setelah mendapatkan model matematika, langkah berikutnya adalah menyelesaikan persamaan untuk menemukan nilai x. Karena x dikalikan tiga, kita gunakan operasi kebalikan, yaitu membagi kedua ruas dengan tiga. Jadi, diperoleh nilai x sama dengan enam ribu. Namun, apakah hasil tersebut sudah sesuai dengan permasalahan awal? Ingat, x menyatakan harga satu buku tulis. Jadi, harga satu buku tulis adalah enam ribu rupiah. Untuk memastikan jawaban benar, kita substitusikan nilai x ke persamaan awal. Kedua ruas memiliki nilai yang sama. Artinya, penyelesaian yang kita peroleh sudah benar. Nah, sekarang kamu sudah mengetahui bahwa masalah sehari-hari dapat diselesaikan menggunakan PLSV. Secara umum, ada empat langkah yang dapat kamu lakukan, yaitu memahami permasalahan dan menentukan variabel, menyusun model matematika, menyelesaikan persamaan, serta menginterpretasikan dan memeriksa hasil. Yuk, gunakan langkah-langkah tersebut untuk menyelesaikan berbagai permasalahan menarik di sekitar kita!",
         "audio": {
           "src": "media/topik-5/audio.mp3",
-          "ukuranByte": 1022112,
-          "durasiDetik": 170.35
+          "ukuranByte": 1025804,
+          "durasiDetik": 170.93
         },
         "video": {
           "src": "media/topik-5/video.mp4",
           "poster": "media/topik-5/poster.png",
-          "ukuranByte": 13186424,
-          "durasiDetik": 171.3
+          "ukuranByte": 25143812,
+          "durasiDetik": 171.27
         }
       },
       "eksplorasi": {

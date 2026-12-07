@@ -1,22 +1,221 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.000
-Sekarang kita pakai persamaan untuk menyelesaikan soal cerita.
+00:00:00.290 --> 00:00:02.960
+Pernahkah kamu membeli beberapa barang dengan harga
 
 2
-00:00:07.000 --> 00:00:31.060
-Ibu membeli 3 kilogram apel dan 1 kilogram jeruk seharga 20.000 rupiah. Total belanjanya 50.000 rupiah. Berapa harga satu kilogram apel? Jadi 3a ditambah 20.000 sama dengan 50.000, dan a sama dengan 10.000 rupiah.
+00:00:02.980 --> 00:00:06.390
+yang sama tetapi belum mengetahui harga satu
 
 3
-00:00:31.060 --> 00:00:39.850
-Empat langkah soal cerita: cari hubungan, beri huruf, hitung, lalu periksa.
+00:00:06.410 --> 00:00:11.050
+barang tersebut? Ternyata permasalahan seperti ini dapat
 
 4
-00:00:39.850 --> 00:00:58.990
-Tali 24 meter dipotong dua. Bagian pertama x meter, bagian kedua x ditambah 4. Maka x ditambah x ditambah 4 sama dengan 24, dan x sama dengan 10 meter.
+00:00:11.070 --> 00:00:14.960
+diselesaikan menggunakan persamaan linear satu variabel atau
 
 5
-00:00:58.990 --> 00:01:10.540
-Hasil 2,5 orang tidak masuk akal, karena banyak orang harus bilangan bulat. Periksa lagi hitungan dan ceritanya.
+00:00:14.980 --> 00:00:16.320
+PLSV.
 
+6
+00:00:16.760 --> 00:00:19.010
+Perhatikan cerita berikut.
+
+7
+00:00:19.520 --> 00:00:22.300
+Dina membeli tiga buku tulis dengan harga
+
+8
+00:00:22.320 --> 00:00:26.640
+yang sama. Setelah membayar total harga ketiga
+
+9
+00:00:26.660 --> 00:00:30.310
+buku tersebut adalah 18 ribu rupiah.
+
+10
+00:00:30.600 --> 00:00:34.560
+Dina ingin mengetahui harga satu buku tulis.
+
+11
+00:00:34.750 --> 00:00:36.750
+Untuk mengetahuinya,
+
+12
+00:00:36.960 --> 00:00:39.540
+langkah pertama yang bisa kita lakukan adalah
+
+13
+00:00:39.560 --> 00:00:42.740
+pahami informasi yang terdapat dalam soal.
+
+14
+00:00:43.320 --> 00:00:46.460
+Diketahui Dina membeli tiga buku tulis dengan
+
+15
+00:00:46.480 --> 00:00:49.030
+total harga 18 ribu rupiah.
+
+16
+00:00:49.050 --> 00:00:53.920
+Sementara itu, yang ditengahkan adalah harga satu
+
+17
+00:00:53.940 --> 00:00:58.040
+buku tulis. Untuk memudahkan penyelesaian,
+
+18
+00:00:58.060 --> 00:01:00.860
+kita misalkan harga satu buku tulis sebagai
+
+19
+00:01:00.880 --> 00:01:02.570
+variabel X.
+
+20
+00:01:02.760 --> 00:01:06.200
+Karena setiap buku memiliki harga yang sama,
+
+21
+00:01:06.380 --> 00:01:09.100
+maka harga ketiga buku dapat dituliskan sebagai
+
+22
+00:01:09.120 --> 00:01:12.540
+X di tambah X di tambah X.
+
+23
+00:01:12.560 --> 00:01:16.260
+Jika dijumblahkan, kita memperoleh tiga X sama
+
+24
+00:01:16.280 --> 00:01:18.070
+dengan 18 ribu.
+
+25
+00:01:18.090 --> 00:01:21.600
+Inilah yang disebut model matematika,
+
+26
+00:01:21.620 --> 00:01:24.890
+yaitu bentuk persamaan yang mewakili permasalahan dalam
+
+27
+00:01:24.910 --> 00:01:26.430
+kehidupan sehari-hari.
+
+28
+00:01:26.770 --> 00:01:30.100
+Setelah mendapatkan model matematika,
+
+29
+00:01:30.220 --> 00:01:33.920
+langkah berikutnya adalah menyelesaikan persamaan untuk menemukan
+
+30
+00:01:33.940 --> 00:01:35.350
+nilai X.
+
+31
+00:01:35.600 --> 00:01:38.140
+Karena X dikalkan tiga,
+
+32
+00:01:38.260 --> 00:01:40.640
+kita gunakan operasi kebalikan,
+
+33
+00:01:40.660 --> 00:01:43.220
+yaitu membagi kedua ruas dengan tiga.
+
+34
+00:01:43.240 --> 00:01:47.680
+Jadi, diperoleh nilai X sama dengan enam
+
+35
+00:01:47.700 --> 00:01:52.220
+ribu. Namun, apakah hasil tersebut sudah sesuai
+
+36
+00:01:52.240 --> 00:01:54.150
+dengan permasalahan awal?
+
+37
+00:01:54.500 --> 00:01:58.660
+Ingat, X menyatakan harga satu buku tulis.
+
+38
+00:01:58.760 --> 00:01:59.800
+Jadi,
+
+39
+00:02:00.070 --> 00:02:03.120
+harga satu buku tulis adalah enam ribu
+
+40
+00:02:03.140 --> 00:02:04.160
+rupiah.
+
+41
+00:02:04.500 --> 00:02:07.080
+Untuk memastikan jawaban benar,
+
+42
+00:02:07.100 --> 00:02:10.620
+kita substitusikan nilai X kepersamaan awal.
+
+43
+00:02:10.940 --> 00:02:13.620
+Kedua ruas memiliki nilai yang sama.
+
+44
+00:02:13.640 --> 00:02:15.690
+Artinya,
+
+45
+00:02:15.880 --> 00:02:18.990
+penyelesaian yang kita peroleh sudah benar.
+
+46
+00:02:19.420 --> 00:02:22.790
+Nah, sekarang kamu sudah mengetahui bahwa masalah
+
+47
+00:02:22.810 --> 00:02:26.800
+sehari-hari dapat diselesaikan menggunakan PLSV.
+
+48
+00:02:26.930 --> 00:02:30.100
+Secara umum, ada empat langkah yang dapat
+
+49
+00:02:30.120 --> 00:02:31.540
+kamu lakukan antinya,
+
+50
+00:02:31.560 --> 00:02:34.400
+yaitu memahami permasalahan dan menentukan variabel,
+
+51
+00:02:34.420 --> 00:02:37.040
+menyusun model matematika,
+
+52
+00:02:37.240 --> 00:02:38.840
+menyelesaikan persamaan,
+
+53
+00:02:39.000 --> 00:02:42.580
+serta menginterpretasikan dan meneriksa hasil.
+
+54
+00:02:42.800 --> 00:02:46.920
+Yuk, gunakan langkah-langkah tersebut untuk menyelesaikan berbagai
+
+55
+00:02:46.940 --> 00:02:49.990
+permasalahan menarik di sekitar kita.

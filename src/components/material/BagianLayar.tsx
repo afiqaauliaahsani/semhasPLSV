@@ -2,7 +2,6 @@ import { useState, type CSSProperties } from "react";
 import type { GambarBagianJenis, MateriBagian, TantanganBagian, Topik } from "../../content/types";
 import { MathBlock, MathText } from "../math/MathText";
 import { getTema } from "../topics/temaTopik";
-import { DragGhost, DropSlot, useDragDrop, type DragController, type DragItem } from "../activities/dragDrop";
 import { Feedback } from "../ui/Feedback";
 import { KeranjangVisual } from "./KeranjangVisual";
 import { GambarBagian, KartuContohPLSV, KartuKoefisien, KartuKonstanta, KartuRuas, KartuSuku } from "./GambarBagian";
@@ -198,8 +197,7 @@ export function BagianLayar({
 }
 
 /**
- * Tantangan cepat di akhir bagian. Jawaban diseret ke kotak lalu langsung dinilai.
- * Bisa juga dipilih lalu ditempatkan lewat ketukan atau keyboard.
+ * Tantangan cepat di akhir bagian. Jawaban dipilih dengan cara diklik lalu langsung dinilai.
  */
 function Tantangan({
   tantangan,
@@ -211,16 +209,7 @@ function Tantangan({
   jawabanAwal?: number;
 }) {
   const [pilihan, setPilihan] = useState<number | null>(jawabanAwal ?? null);
-  const drag = useDragDrop((item) => {
-    const nilai = Number(item.id);
-    setPilihan(nilai);
-    onJawab?.(nilai);
-  });
   const benar = pilihan === tantangan.jawaban;
-  const kartu: DragItem[] = tantangan.opsi.map((opsi, nomor) => ({
-    id: String(nomor),
-    label: opsi,
-  }));
 
   return (
     <div className="mt-5 rounded-2xl border-2 border-dashed border-accent/50 bg-accent-soft/50 p-4">
@@ -232,33 +221,27 @@ function Tantangan({
         <MathText text={tantangan.pertanyaan} />
       </p>
 
-      <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <DropSlot
-          id="jawaban"
-          drag={drag}
-          ariaLabel="Kotak jawaban"
-          status={pilihan === null ? null : benar ? "correct" : "wrong"}
-          disabled={pilihan !== null}
-          emptyHint="Seret jawaban ke sini"
-          className="min-h-14 rounded-2xl bg-white"
-        >
-          {pilihan !== null ? (
-            <span className="block px-2 py-2 text-center text-sm font-extrabold text-ink">
-              <MathText text={tantangan.opsi[pilihan]} />
-            </span>
-          ) : undefined}
-        </DropSlot>
-
-        {pilihan === null ? (
-          <div className="flex flex-wrap content-start gap-2">
-            {kartu.map((item) => (
-              <KartuJawaban key={item.id} item={item} drag={drag} />
-            ))}
-          </div>
-        ) : null}
-      </div>
-
-      <DragGhost item={drag.dragging} position={drag.ghost} />
+      {pilihan === null ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {tantangan.opsi.map((opsi, nomor) => (
+            <button
+              key={nomor}
+              type="button"
+              className="chip"
+              onClick={() => {
+                setPilihan(nomor);
+                onJawab?.(nomor);
+              }}
+            >
+              <MathText text={opsi} />
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-3 rounded-2xl bg-white px-3 py-2 text-center text-sm font-extrabold text-ink">
+          <MathText text={tantangan.opsi[pilihan]} />
+        </div>
+      )}
 
       {pilihan !== null ? (
         <div className="mt-3">
@@ -287,21 +270,5 @@ function Tantangan({
         </div>
       ) : null}
     </div>
-  );
-}
-
-function KartuJawaban({ item, drag }: { item: DragItem; drag: DragController }) {
-  const dipilih = drag.selected?.id === item.id;
-  return (
-    <button
-      type="button"
-      className={`chip touch-none select-none ${dipilih ? "chip-selected" : ""}`}
-      onPointerDown={drag.beginDrag(item)}
-      onClick={() => drag.selectItem(item)}
-      aria-pressed={dipilih}
-      aria-label={`${item.label}. Tekan untuk memilih, atau seret ke kotak jawaban.`}
-    >
-      <MathText text={item.label} />
-    </button>
   );
 }
