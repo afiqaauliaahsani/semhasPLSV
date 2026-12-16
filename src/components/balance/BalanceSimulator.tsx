@@ -1082,9 +1082,11 @@ export function BalanceSimulator({
     pilihAkhir.kanan === pilih.kanan;
   const duaRuasDiterapkan =
     sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kiri !== null && pilihAkhir.kanan !== null;
-  const satuRuasKiri = sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kiri !== null && !duaRuasDiterapkan;
+  // Hanya tampilkan peringatan "tidak lagi setara" bila persamaannya memang tidak setara.
+  const satuRuasKiri =
+    sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kiri !== null && !duaRuasDiterapkan && !seimbang;
   const satuRuasKanan =
-    sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kanan !== null && !duaRuasDiterapkan;
+    sejakOperasiTerakhir && pilihAkhir !== undefined && pilihAkhir.kanan !== null && !duaRuasDiterapkan && !seimbang;
 
   const pesanPetunjuk = solved
     ? "Hebat! Kamu berhasil menemukan nilai x dengan menjaga keseimbangan kedua ruas."
