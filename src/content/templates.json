@@ -1833,6 +1833,186 @@
           ]
         ]
       }
+    },
+    {
+      "id": "kombinasi-belanja-01",
+      "konteks": "belanja",
+      "cerita": "Raka membawa uang Rp{c} ke toko alat tulis. Ia membeli {p} pulpen dengan harga yang sama dan 1 buku gambar yang harganya {q} kali harga sebuah pulpen. Setelah membayar di kasir, Raka menerima uang kembalian sebesar Rp{b}. Berapa harga sebuah pulpen? Setelah itu, tentukan apakah uang kembalian cukup untuk membeli 2 buku gambar lagi.",
+      "objek": "harga satu pulpen",
+      "satuan": "rupiah",
+      "formatAngka": "rupiah",
+      "pola": "kombinasi",
+      "model": "{p}x + {q}x + {b} = {c}",
+      "variabel": {
+        "utama": "harga satu pulpen (x)",
+        "kataKunci": [
+          [
+            "harga",
+            "pulpen"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "harga",
+            "pulpen"
+          ]
+        ]
+      },
+      "lanjutan": {
+        "teks": "Jika tidak cukup, berapa rupiah kekurangannya?",
+        "jumlah": 2
+      }
+    },
+    {
+      "id": "kombinasi-sekolah-01",
+      "konteks": "sekolah",
+      "cerita": "Siswa kelas VII membawa uang Rp{c} ke koperasi sekolah. Ia membeli {p} buku tulis dengan harga yang sama dan 1 map plastik yang harganya {q} kali harga sebuah buku tulis. Setelah membayar, siswa itu menerima kembalian Rp{b}. Berapa harga sebuah buku tulis? Setelah itu, tentukan apakah uang kembalian cukup untuk membeli 2 map plastik lagi.",
+      "objek": "harga satu buku tulis",
+      "satuan": "rupiah",
+      "formatAngka": "rupiah",
+      "pola": "kombinasi",
+      "model": "{p}x + {q}x + {b} = {c}",
+      "variabel": {
+        "utama": "harga satu buku tulis (x)",
+        "kataKunci": [
+          [
+            "harga",
+            "buku"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "harga",
+            "buku"
+          ]
+        ]
+      },
+      "lanjutan": {
+        "teks": "Jika tidak cukup, berapa rupiah kekurangannya?",
+        "jumlah": 2
+      }
+    },
+    {
+      "id": "kombinasi-makanan-01",
+      "konteks": "makanan",
+      "cerita": "Ibu membawa uang Rp{c} ke warung makan. Ia memesan {p} porsi nasi goreng dengan harga yang sama dan 1 porsi ayam goreng yang harganya {q} kali harga sebuah nasi goreng. Setelah membayar, Ibu menerima kembalian Rp{b}. Berapa harga sebuah porsi nasi goreng? Setelah itu, tentukan apakah uang kembalian cukup untuk membeli 2 porsi ayam goreng lagi.",
+      "objek": "harga satu porsi nasi goreng",
+      "satuan": "rupiah",
+      "formatAngka": "rupiah",
+      "pola": "kombinasi",
+      "model": "{p}x + {q}x + {b} = {c}",
+      "variabel": {
+        "utama": "harga satu porsi nasi goreng (x)",
+        "kataKunci": [
+          [
+            "harga",
+            "nasi"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "harga",
+            "nasi"
+          ]
+        ]
+      },
+      "lanjutan": {
+        "teks": "Jika tidak cukup, berapa rupiah kekurangannya?",
+        "jumlah": 2
+      }
+    },
+    {
+      "id": "kombinasi-permainan-01",
+      "konteks": "permainan",
+      "cerita": "Dimas membeli {p} bungkus kartu permainan dengan harga yang sama dan 1 kotak token yang harganya {q} kali harga sebungkus kartu. Ia membayar dengan uang Rp{c} dan menerima kembalian Rp{b}. Berapa harga sebungkus kartu permainan? Setelah itu, tentukan apakah uang kembalian cukup untuk membeli 2 kotak token lagi.",
+      "objek": "harga sebungkus kartu permainan",
+      "satuan": "rupiah",
+      "formatAngka": "rupiah",
+      "pola": "kombinasi",
+      "model": "{p}x + {q}x + {b} = {c}",
+      "variabel": {
+        "utama": "harga sebungkus kartu (x)",
+        "kataKunci": [
+          [
+            "harga",
+            "kartu"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "harga",
+            "kartu"
+          ]
+        ]
+      },
+      "lanjutan": {
+        "teks": "Jika tidak cukup, berapa rupiah kekurangannya?",
+        "jumlah": 2
+      }
+    },
+    {
+      "id": "kombinasi-transportasi-01",
+      "konteks": "transportasi",
+      "cerita": "Pak Budi membawa uang Rp{c} untuk membeli {p} tiket bus dengan harga yang sama. Ia juga membeli 1 tiket kereta yang harganya {q} kali harga tiket bus. Setelah membayar, Pak Budi menerima kembalian Rp{b}. Berapa harga satu tiket bus? Setelah itu, tentukan apakah uang kembalian cukup untuk membeli 2 tiket kereta lagi.",
+      "objek": "harga satu tiket bus",
+      "satuan": "rupiah",
+      "formatAngka": "rupiah",
+      "pola": "kombinasi",
+      "model": "{p}x + {q}x + {b} = {c}",
+      "variabel": {
+        "utama": "harga satu tiket bus (x)",
+        "kataKunci": [
+          [
+            "harga",
+            "tiket"
+          ]
+        ],
+        "alternatif": [
+          "x",
+          "misalkan x"
+        ]
+      },
+      "kesimpulan": {
+        "format": "Jadi, {objek} adalah {x}.",
+        "kataKunci": [
+          [
+            "harga",
+            "tiket"
+          ]
+        ]
+      },
+      "lanjutan": {
+        "teks": "Jika tidak cukup, berapa rupiah kekurangannya?",
+        "jumlah": 2
+      }
     }
   ]
 }

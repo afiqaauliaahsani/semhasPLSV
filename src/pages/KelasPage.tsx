@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { PageHeader } from "../components/layout/PageHeader";
 import { Button } from "../components/ui/Button";
-import { Card } from "../components/ui/Card";
+import { Card, Stars } from "../components/ui/Card";
 import { Feedback } from "../components/ui/Feedback";
 import { Icon } from "../components/ui/Icon";
 import { konteksList, topics, topikIds } from "../content";
@@ -12,6 +12,7 @@ import {
   buatKelas,
   daftarKelasSaya,
   gabungKelas,
+  imporDaftarSiswa,
   keluarGuru,
   layananTersedia,
   masukGuru,
@@ -413,6 +414,11 @@ function BarisSiswa({ nomor, siswa }: { nomor: number; siswa: SiswaKelas }) {
         <span className="text-lg font-black text-muted">{nomor}</span>
         <span className="min-w-0 truncate text-lg font-black text-ink">
           {siswa.nama || "Tanpa nama"}
+          {siswa.belumGabung ? (
+            <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-xs font-bold text-slate-500">
+              Belum gabung
+            </span>
+          ) : null}
         </span>
         <span className="text-right text-lg font-black text-[#0f766e]">
           {jumlahTuntas}/{topics.length} selesai
@@ -448,12 +454,17 @@ function BarisSiswa({ nomor, siswa }: { nomor: number; siswa: SiswaKelas }) {
                     </span>
                   )}
                 </div>
-                {data && data.skorTotal !== null ? (
-                  <p className="mt-1.5 text-sm font-semibold text-muted">
-                    Skor kuis: {data.skorBenar ?? 0} dari {data.skorTotal} benar
-                    {data.bintang > 0 ? `, ${data.bintang} bintang` : ""}
+                {data && data.skorTotal !== null && data.skorTotal > 0 ? (
+                  <HasilKuisTopik
+                    benar={data.skorBenar ?? 0}
+                    total={data.skorTotal}
+                    bintang={data.bintang}
+                  />
+                ) : (
+                  <p className="mt-2 text-sm font-semibold text-slate-500">
+                    Kuis belum dikerjakan.
                   </p>
-                ) : null}
+                )}
               </li>
             );
           })}
@@ -490,6 +501,102 @@ function BarisSiswa({ nomor, siswa }: { nomor: number; siswa: SiswaKelas }) {
         )}
       </div>
     </li>
+  );
+}
+
+/** Hasil kuis satu topik: jumlah benar, persentase, batang progres, dan bintang. */
+function HasilKuisTopik({ benar, total, bintang }: { benar: number; total: number; bintang: number }) {
+  const persen = Math.round((benar / total) * 100);
+  return (
+    <div className="mt-2 rounded-xl border-2 border-[#d7f0ea] bg-[#f4fbf8] px-3 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-black text-ink">
+          Hasil kuis: {benar} dari {total} benar ({persen}%)
+        </span>
+        <Stars value={bintang} size={18} />
+      </div>
+      <div
+        className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200"
+        role="progressbar"
+        aria-valuenow={persen}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`Ketepatan kuis ${persen} persen`}
+      >
+        <div className="h-full rounded-full bg-[#0f766e]" style={{ width: `${persen}%` }} />
+      </div>
+    </div>
+  );
+}
+
+/** Guru menempelkan daftar nama siswa (satu per baris) ke kelas yang dipilih. */
+function FormImporSiswa({
+  daftar,
+  onSelesai,
+}: {
+  daftar: KelasGuru[];
+  onSelesai: (pesan: string) => void;
+}) {
+  const [kelasId, setKelasId] = useState(daftar[0]?.id ?? "");
+  const [teks, setTeks] = useState("");
+  const [sibuk, setSibuk] = useState(false);
+
+  useEffect(() => {
+    if (!daftar.some((kelas) => kelas.id === kelasId)) setKelasId(daftar[0]?.id ?? "");
+  }, [daftar, kelasId]);
+
+  async function kirim(event: FormEvent) {
+    event.preventDefault();
+    const nama = teks
+      .split("\n")
+      .map((baris) => baris.replace(/^\s*\d+[.)]\s*/, "").trim())
+      .filter((baris) => baris.length > 0);
+    if (!kelasId || nama.length === 0) return;
+    setSibuk(true);
+    try {
+      const jumlah = await imporDaftarSiswa(kelasId, nama);
+      const kelas = daftar.find((item) => item.id === kelasId);
+      setTeks("");
+      onSelesai(
+        `${jumlah} nama baru ditambahkan ke kelas "${kelas?.nama ?? ""}". Siswa masuk dengan kode ${kelas?.kode ?? ""} dan nama yang sama persis.`,
+      );
+    } catch (error) {
+      onSelesai(pesanError(error));
+    } finally {
+      setSibuk(false);
+    }
+  }
+
+  return (
+    <form onSubmit={kirim} className="mt-6 space-y-3 border-t-2 border-dashed border-[#d9cfb8] pt-5">
+      <h3 className="text-base font-black text-ink">Tambah daftar siswa</h3>
+      <label className="block text-xs font-black text-ink">
+        Kelas
+        <select
+          className={fieldClass}
+          value={kelasId}
+          onChange={(event) => setKelasId(event.target.value)}
+        >
+          {daftar.map((kelas) => (
+            <option key={kelas.id} value={kelas.id}>
+              {kelas.nama}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block text-xs font-black text-ink">
+        Nama siswa (satu nama per baris)
+        <textarea
+          className={`${fieldClass} min-h-40`}
+          value={teks}
+          onChange={(event) => setTeks(event.target.value)}
+          placeholder={"Contoh:\nRina Amelia\nAhmad Fauzi"}
+        />
+      </label>
+      <Button type="submit" size="sm" disabled={sibuk || daftar.length === 0}>
+        Tambahkan
+      </Button>
+    </form>
   );
 }
 
@@ -601,6 +708,7 @@ function PanelGuru({
               <Feedback tone="info" title={pesan} />
             </div>
           ) : null}
+          <FormImporSiswa daftar={daftar} onSelesai={(pesanBaru) => setPesan(pesanBaru)} />
         </Card>
       ) : (
         <>

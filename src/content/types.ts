@@ -222,7 +222,11 @@ export interface RentangTemplate {
 }
 
 /** Pola persamaan; angka soal dibuat acak sesuai pola. */
-export type Pola = "ax+b=c" | "ax=c" | "ax-b=c" | "x-b=c";
+/**
+ * Pola persamaan; angka soal dibuat acak sesuai pola.
+ * "kombinasi": p·x + q·x + b = c, dengan a = p + q (suku sejenis digabung dulu).
+ */
+export type Pola = "ax+b=c" | "ax=c" | "ax-b=c" | "x-b=c" | "kombinasi";
 
 export interface Template {
   id: string;
@@ -242,6 +246,8 @@ export interface Template {
   nilai?: NilaiSoal;
   /** Pertanyaan khusus cerita untuk nilai a dan total c. */
   tanya?: TanyaCerita;
+  /** Pertanyaan lanjutan pada tahap Simpulan (pola kombinasi): jumlah barang tambahan. */
+  lanjutan?: { teks: string; jumlah: number };
 }
 
 export interface NilaiSoal {
@@ -249,6 +255,9 @@ export interface NilaiSoal {
   b: number;
   c: number;
   x: number;
+  /** Dua koefisien suku sejenis pada pola kombinasi (a = p + q). */
+  p?: number;
+  q?: number;
 }
 
 export interface TanyaCerita {
@@ -302,6 +311,8 @@ export interface SoalLatihan {
   tanya?: TanyaCerita;
   /** Yang ditanyakan soal, dipakai di penjelasan langkah 1. */
   objek?: string;
+  /** Pertanyaan lanjutan dan kuncinya: kekurangan uang kembalian. */
+  lanjutan?: { teks: string; kunci: number; harga: number };
 }
 
 export interface HasilCek {

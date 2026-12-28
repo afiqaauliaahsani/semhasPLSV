@@ -34,6 +34,24 @@ function angkaAcak(rng: Rng, lo: number, hi: number): number {
  * dan uang awal Rp10.000–50.000 untuk soal sisa uang.
  */
 function buatNilaiRupiah(pola: Pola, rng: Rng): NilaiSoal {
+  if (pola === "kombinasi") {
+    // Uang yang dibawa berupa lembaran realistis; kembalian = uang - total belanja.
+    // Kembalian harus lebih kecil dari harga dua barang tambahan (2qx), agar selalu ada kekurangan.
+    const lembaran = [10000, 20000, 50000, 100000];
+    for (let coba = 0; coba < 200; coba++) {
+      const p = angkaAcak(rng, 2, 5);
+      const q = angkaAcak(rng, 2, 4);
+      const x = 500 * angkaAcak(rng, 3, 10);
+      const harga = q * x;
+      const total = (p + q) * x;
+      const pilihan = lembaran.filter((uang) => uang > total);
+      if (pilihan.length === 0) continue;
+      const c = pilihan[Math.floor(rng() * pilihan.length)] as number;
+      const b = c - total;
+      if (b >= 1000 && b < 2 * harga) return { a: p + q, b, c, x, p, q };
+    }
+    throw new Error("Gagal membuat nilai kombinasi yang realistis.");
+  }
   const a = pola === "x-b=c" ? 1 : angkaAcak(rng, 2, 9);
   if (pola === "x-b=c") {
     const x = 1000 * angkaAcak(rng, 10, 50);
@@ -55,6 +73,14 @@ export function buatNilai(pola: Pola, format: Template["formatAngka"], rng: Rng)
   if (format === "rupiah") return buatNilaiRupiah(pola, rng);
   const satuan = 1;
   const batas = 20;
+  if (pola === "kombinasi") {
+    const p = angkaAcak(rng, 2, 5);
+    const q = angkaAcak(rng, 2, 4);
+    const x = satuan * angkaAcak(rng, 2, 6);
+    const harga = q * x;
+    const b = angkaAcak(rng, 1, 2 * harga - 1);
+    return { a: p + q, b, c: (p + q) * x + b, x, p, q };
+  }
   const xHi = pola === "x-b=c" ? 30 : 12;
   const a = pola === "x-b=c" ? 1 : angkaAcak(rng, 2, 9);
   const x = satuan * angkaAcak(rng, 2, xHi);
@@ -86,6 +112,8 @@ function isiCerita(teks: string, nilai: NilaiSoal, format: Template["formatAngka
   const tampil = (value: number) =>
     format === "rupiah" ? formatNilai(value, "rupiah") : String(value);
   return teks
+    .replace(/\{p\}/g, String(nilai.p ?? ""))
+    .replace(/\{q\}/g, String(nilai.q ?? ""))
     .replace(/\{a\}/g, String(nilai.a))
     .replace(/\{b\}/g, tampil(Math.abs(nilai.b)))
     .replace(/\{c\}/g, tampil(nilai.c));
@@ -94,6 +122,8 @@ function isiCerita(teks: string, nilai: NilaiSoal, format: Template["formatAngka
 /** Mengisi model dengan angka mentah agar bisa diperiksa sebagai persamaan. */
 function isiModel(teks: string, nilai: NilaiSoal): string {
   return teks
+    .replace(/\{p\}/g, String(nilai.p ?? ""))
+    .replace(/\{q\}/g, String(nilai.q ?? ""))
     .replace(/\{a\}/g, String(nilai.a))
     .replace(/\{b\}/g, String(Math.abs(nilai.b)))
     .replace(/\{c\}/g, String(nilai.c));
@@ -120,6 +150,14 @@ export function generateSoal(options: GenerateOptions): SoalLatihan {
   }
   const tokenFinal = tokenSoal(template, hasil);
 
+  const lanjutan = template.lanjutan && hasil.q !== undefined
+    ? {
+        teks: template.lanjutan.teks,
+        harga: hasil.q * hasil.x,
+        kunci: template.lanjutan.jumlah * hasil.q * hasil.x - hasil.b,
+      }
+    : undefined;
+
   return {
     templateId: template.id,
     konteks,
@@ -140,6 +178,7 @@ export function generateSoal(options: GenerateOptions): SoalLatihan {
     token: tokenFinal,
     tanya: template.tanya,
     objek: template.objek,
+    lanjutan,
   };
 }
 
