@@ -390,7 +390,7 @@ function pertanyaanLangkah(id: LangkahLatihan, soal: SoalLatihan): Pertanyaan[] 
   }
 
   if (id === "kesimpulan") {
-    return [
+    const daftar: Pertanyaan[] = [
       {
         id: "k-x",
         pengantar: `Ingat, x menyatakan ${besaran}.`,
@@ -410,6 +410,17 @@ function pertanyaanLangkah(id: LangkahLatihan, soal: SoalLatihan): Pertanyaan[] 
         cek: angka(x),
       },
     ];
+    if (soal.lanjutan) {
+      daftar.push({
+        id: "k-lanjut",
+        teks: soal.lanjutan.teks,
+        tipe: "angka",
+        placeholder: "Tulis angka saja",
+        penjelasan: `Uang kembalian kurang ${f(soal.lanjutan.kunci)} untuk membeli barang tersebut.`,
+        cek: angka(soal.lanjutan.kunci),
+      });
+    }
+    return daftar;
   }
 
   return [];

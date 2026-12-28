@@ -15,7 +15,16 @@ describe("bank soal Latihan Mandiri", () => {
   it("menyediakan 8 konteks dengan 5 soal per konteks", () => {
     expect(konteksList).toHaveLength(8);
     for (const konteks of konteksList) {
-      expect(templateUntukKonteks(templates, konteks.id)).toHaveLength(5);
+      const pola = templateUntukKonteks(templates, konteks.id).filter((t) => t.pola !== "kombinasi");
+      expect(pola).toHaveLength(5);
+    }
+  });
+
+  it("menyediakan soal kombinasi (HOTS) untuk konteks yang memilikinya", () => {
+    const kombinasi = templates.filter((t) => t.pola === "kombinasi");
+    expect(kombinasi.length).toBeGreaterThan(0);
+    for (const t of kombinasi) {
+      expect(t.model).toContain("{p}x + {q}x");
     }
   });
 

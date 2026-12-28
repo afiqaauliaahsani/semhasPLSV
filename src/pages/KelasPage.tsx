@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { PageHeader } from "../components/layout/PageHeader";
 import { Button } from "../components/ui/Button";
-import { Card } from "../components/ui/Card";
+import { Card, Stars } from "../components/ui/Card";
 import { Feedback } from "../components/ui/Feedback";
 import { Icon } from "../components/ui/Icon";
 import { konteksList, topics, topikIds } from "../content";
@@ -448,12 +448,17 @@ function BarisSiswa({ nomor, siswa }: { nomor: number; siswa: SiswaKelas }) {
                     </span>
                   )}
                 </div>
-                {data && data.skorTotal !== null ? (
-                  <p className="mt-1.5 text-sm font-semibold text-muted">
-                    Skor kuis: {data.skorBenar ?? 0} dari {data.skorTotal} benar
-                    {data.bintang > 0 ? `, ${data.bintang} bintang` : ""}
+                {data && data.skorTotal !== null && data.skorTotal > 0 ? (
+                  <HasilKuisTopik
+                    benar={data.skorBenar ?? 0}
+                    total={data.skorTotal}
+                    bintang={data.bintang}
+                  />
+                ) : (
+                  <p className="mt-2 text-sm font-semibold text-slate-500">
+                    Kuis belum dikerjakan.
                   </p>
-                ) : null}
+                )}
               </li>
             );
           })}
@@ -490,6 +495,31 @@ function BarisSiswa({ nomor, siswa }: { nomor: number; siswa: SiswaKelas }) {
         )}
       </div>
     </li>
+  );
+}
+
+/** Hasil kuis satu topik: jumlah benar, persentase, batang progres, dan bintang. */
+function HasilKuisTopik({ benar, total, bintang }: { benar: number; total: number; bintang: number }) {
+  const persen = Math.round((benar / total) * 100);
+  return (
+    <div className="mt-2 rounded-xl border-2 border-[#d7f0ea] bg-[#f4fbf8] px-3 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-black text-ink">
+          Hasil kuis: {benar} dari {total} benar ({persen}%)
+        </span>
+        <Stars value={bintang} size={18} />
+      </div>
+      <div
+        className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200"
+        role="progressbar"
+        aria-valuenow={persen}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`Ketepatan kuis ${persen} persen`}
+      >
+        <div className="h-full rounded-full bg-[#0f766e]" style={{ width: `${persen}%` }} />
+      </div>
+    </div>
   );
 }
 
