@@ -137,6 +137,8 @@ export interface SiswaKelas {
   nama: string;
   topik: Record<string, ProgresTopikSiswa>;
   latihan: RiwayatLatihanSiswa[];
+  /** Nama dari daftar guru yang belum bergabung dengan kode kelas. */
+  belumGabung?: boolean;
 }
 
 /** Progres seluruh siswa di satu kelas. Akses dibatasi server ke guru pemilik kelas. */
@@ -148,9 +150,25 @@ export async function ambilProgresKelas(kelasId: string): Promise<SiswaKelas[]> 
     .eq("kelas_id", kelasId)
     .order("bergabung_pada");
   if (errAnggota) throw new Error("Daftar siswa belum bisa dimuat.");
-  if (!anggota || anggota.length === 0) return [];
+  const daftarAnggota = anggota ?? [];
 
-  const idSiswa = anggota.map((a) => a.user_id);
+  const { data: rosterBelum, error: errRoster } = await client
+    .from("daftar_siswa")
+    .select("id, nama")
+    .eq("kelas_id", kelasId)
+    .is("user_id", null)
+    .order("dibuat_pada");
+  if (errRoster) throw new Error("Daftar nama siswa belum bisa dimuat.");
+  const siswaBelumGabung: SiswaKelas[] = (rosterBelum ?? []).map((d) => ({
+    userId: `daftar-${d.id}`,
+    nama: d.nama,
+    topik: {},
+    latihan: [],
+    belumGabung: true,
+  }));
+  if (daftarAnggota.length === 0) return siswaBelumGabung;
+
+  const idSiswa = daftarAnggota.map((a) => a.user_id);
   const { data: progres, error: errProgres } = await client
     .from("progres")
     .select("user_id, topik_id, materi_dibuka, kuis_selesai, bintang, skor_benar, skor_total")
@@ -165,7 +183,7 @@ export async function ambilProgresKelas(kelasId: string): Promise<SiswaKelas[]> 
     .order("disimpan_pada", { ascending: false })
     .limit(1000);
 
-  const siswa: SiswaKelas[] = anggota.map((a) => ({
+  const siswa: SiswaKelas[] = daftarAnggota.map((a) => ({
     userId: a.user_id,
     nama: a.nama_panggilan,
     topik: {},
@@ -194,7 +212,17 @@ export async function ambilProgresKelas(kelasId: string): Promise<SiswaKelas[]> 
       kesimpulan: baris.kesimpulan,
     });
   }
-  return siswa;
+  return [...siswa, ...siswaBelumGabung];
+}
+
+/** Guru menambahkan nama siswa ke kelasnya. Mengembalikan jumlah nama yang baru. */
+export async function imporDaftarSiswa(kelasId: string, daftar: string[]): Promise<number> {
+  const { data, error } = await klien().rpc("impor_daftar_siswa", {
+    kelas_tujuan: kelasId,
+    daftar,
+  });
+  if (error) throw new Error(error.message);
+  return typeof data === "number" ? data : 0;
 }
 
 export async function buatKelas(nama: string): Promise<KelasGuru> {

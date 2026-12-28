@@ -12,6 +12,7 @@ import {
   buatKelas,
   daftarKelasSaya,
   gabungKelas,
+  imporDaftarSiswa,
   keluarGuru,
   layananTersedia,
   masukGuru,
@@ -413,6 +414,11 @@ function BarisSiswa({ nomor, siswa }: { nomor: number; siswa: SiswaKelas }) {
         <span className="text-lg font-black text-muted">{nomor}</span>
         <span className="min-w-0 truncate text-lg font-black text-ink">
           {siswa.nama || "Tanpa nama"}
+          {siswa.belumGabung ? (
+            <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-xs font-bold text-slate-500">
+              Belum gabung
+            </span>
+          ) : null}
         </span>
         <span className="text-right text-lg font-black text-[#0f766e]">
           {jumlahTuntas}/{topics.length} selesai
@@ -520,6 +526,77 @@ function HasilKuisTopik({ benar, total, bintang }: { benar: number; total: numbe
         <div className="h-full rounded-full bg-[#0f766e]" style={{ width: `${persen}%` }} />
       </div>
     </div>
+  );
+}
+
+/** Guru menempelkan daftar nama siswa (satu per baris) ke kelas yang dipilih. */
+function FormImporSiswa({
+  daftar,
+  onSelesai,
+}: {
+  daftar: KelasGuru[];
+  onSelesai: (pesan: string) => void;
+}) {
+  const [kelasId, setKelasId] = useState(daftar[0]?.id ?? "");
+  const [teks, setTeks] = useState("");
+  const [sibuk, setSibuk] = useState(false);
+
+  useEffect(() => {
+    if (!daftar.some((kelas) => kelas.id === kelasId)) setKelasId(daftar[0]?.id ?? "");
+  }, [daftar, kelasId]);
+
+  async function kirim(event: FormEvent) {
+    event.preventDefault();
+    const nama = teks
+      .split("\n")
+      .map((baris) => baris.replace(/^\s*\d+[.)]\s*/, "").trim())
+      .filter((baris) => baris.length > 0);
+    if (!kelasId || nama.length === 0) return;
+    setSibuk(true);
+    try {
+      const jumlah = await imporDaftarSiswa(kelasId, nama);
+      const kelas = daftar.find((item) => item.id === kelasId);
+      setTeks("");
+      onSelesai(
+        `${jumlah} nama baru ditambahkan ke kelas "${kelas?.nama ?? ""}". Siswa masuk dengan kode ${kelas?.kode ?? ""} dan nama yang sama persis.`,
+      );
+    } catch (error) {
+      onSelesai(pesanError(error));
+    } finally {
+      setSibuk(false);
+    }
+  }
+
+  return (
+    <form onSubmit={kirim} className="mt-6 space-y-3 border-t-2 border-dashed border-[#d9cfb8] pt-5">
+      <h3 className="text-base font-black text-ink">Tambah daftar siswa</h3>
+      <label className="block text-xs font-black text-ink">
+        Kelas
+        <select
+          className={fieldClass}
+          value={kelasId}
+          onChange={(event) => setKelasId(event.target.value)}
+        >
+          {daftar.map((kelas) => (
+            <option key={kelas.id} value={kelas.id}>
+              {kelas.nama}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block text-xs font-black text-ink">
+        Nama siswa (satu nama per baris)
+        <textarea
+          className={`${fieldClass} min-h-40`}
+          value={teks}
+          onChange={(event) => setTeks(event.target.value)}
+          placeholder={"Contoh:\nRina Amelia\nAhmad Fauzi"}
+        />
+      </label>
+      <Button type="submit" size="sm" disabled={sibuk || daftar.length === 0}>
+        Tambahkan
+      </Button>
+    </form>
   );
 }
 
@@ -631,6 +708,7 @@ function PanelGuru({
               <Feedback tone="info" title={pesan} />
             </div>
           ) : null}
+          <FormImporSiswa daftar={daftar} onSelesai={(pesanBaru) => setPesan(pesanBaru)} />
         </Card>
       ) : (
         <>
