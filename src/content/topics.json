@@ -19,18 +19,13 @@
             "judul": "Mengenal Variabel",
             "subjudul": "Memahami huruf sebagai pengganti bilangan",
             "paragraf": [
-              "Terdapat 3 kantong permen. Setiap kantong berisi permen dengan jumlah yang sama. Namun, banyak permen dalam setiap kantong belum diketahui.",
-              "Untuk menyatakan banyak permen dalam satu kantong, kita dapat menggunakan sebuah huruf, misalnya $x$.",
+              "Perhatikan 3 kantong permen. Setiap kantong berisi jumlah permen yang sama, tetapi kita belum tahu berapa jumlahnya.",
+              "Untuk menyebut banyak permen dalam satu kantong, kita bisa memberinya nama dengan sebuah huruf, misalnya $x$.",
               "[gambar:variabel]",
-              "Dengan demikian:",
-              "• 1 kantong menyatakan $x$.",
-              "• 2 kantong menyatakan $2x$.",
-              "• 3 kantong menyatakan $3x$.",
-              "Artinya, $3x$ menyatakan jumlah permen dari 3 kantong yang masing-masing berisi $x$ permen.",
-              "Mengapa menggunakan huruf $x$?",
-              "Dalam matematika, huruf digunakan sebagai lambang untuk menyatakan suatu bilangan. Huruf yang digunakan sebagai lambang bilangan tersebut disebut variabel.",
-              "Jadi, variabel adalah lambang, biasanya berupa huruf, yang digunakan untuk menyatakan suatu bilangan yang nilainya belum diketahui atau dapat berubah.",
-              "Contoh variabel lainnya adalah $a$, $b$, $y$, dan $p$."
+              "• 1 kantong = $x$ permen.",
+              "• 3 kantong = $x + x + x = 3x$ permen.",
+              "Contoh variabel lain: $a$, $b$, $y$, dan $p$.",
+              "Jadi, dapat disimpulkan bahwa variabel adalah huruf yang mewakili bilangan yang belum diketahui. Contohnya $x$ pada $3x$."
             ],
             "tantangan": {
               "pertanyaan": "Andi memiliki beberapa buah apel. Karena jumlah apel Andi belum diketahui, kita dapat menggunakan huruf $x$ untuk mewakili jumlah apel tersebut. Dalam cerita tersebut, apa yang diwakili oleh huruf $x$?",
@@ -49,69 +44,73 @@
             "subjudul": "Memahami bilangan tetap",
             "gambar": "konstanta",
             "paragraf": [
-              "Sekarang, perhatikan kembali ilustrasi tiga kantong permen tadi.",
-              "Selain permen yang ada di dalam kantong, terdapat lima permen tambahan di luar kantong.",
-              "Jumlah lima permen tersebut sudah diketahui dan tidak bergantung pada jumlah permen di dalam kantong.",
-              "Dalam matematika, bilangan yang nilainya tetap dan tidak memuat variabel disebut konstanta.",
-              "Perhatikan bentuk berikut:",
+              "Sekarang, tambahkan 5 permen yang ada di luar kantong.",
+              "Karena jumlah permen di dalam kantong dinyatakan dengan $3x$, sedangkan permen tambahan berjumlah 5, maka jumlah seluruh permen dapat dituliskan:",
               "[kartu:konstanta]",
-              "Angka 5 merupakan konstanta karena nilainya tetap dalam contoh ini.",
-              "Jadi, konstanta adalah bilangan yang tidak mengandung variabel dan memiliki nilai tetap.",
-              "Contoh konstanta lainnya adalah 7 pada bentuk x + 7 dan 10 pada bentuk 2a + 10."
+              "Perhatikan angka 5 pada bentuk tersebut. Angka 5 menunjukkan jumlah permen tambahan yang sudah diketahui. Berbeda dengan $x$, nilainya tidak berubah meskipun banyak permen dalam setiap kantong berubah.",
+              "Lalu, apa yang dimaksud dengan konstanta?",
+              "Dalam bentuk aljabar, bilangan yang nilainya tetap dan tidak memuat variabel disebut konstanta.",
+              "Jadi, pada bentuk $3x+5$, angka 5 merupakan konstanta karena nilainya tetap dan tidak mengandung variabel.",
+              "Contoh lainnya:",
+              "• $x+7$ → konstantanya adalah 7.",
+              "• $2a+10$ → konstantanya adalah 10.",
+              "• $4y-3$ → konstantanya adalah −3."
             ],
             "tantangan": {
-              "pertanyaan": "Perhatikan bentuk aljabar 4x + 8. Manakah yang merupakan konstanta?",
+              "pertanyaan": "Perhatikan bentuk aljabar $6x + 8$. Menurutmu, bilangan manakah yang merupakan konstanta?",
               "opsi": [
-                "4",
+                "6",
                 "x",
                 "8"
               ],
               "petunjuk": "Konstanta adalah bilangan yang tidak memuat variabel dan nilainya tetap. Periksa setiap pilihan: apakah pilihan itu memuat huruf? Bilangan yang tidak memuat huruf adalah konstanta.",
               "jawaban": 2,
-              "pembahasan": "4x memuat variabel x, sehingga bukan konstanta. Angka 8 tidak memuat huruf dan nilainya tetap, jadi 8 adalah konstanta."
+              "pembahasan": "$6x$ memuat variabel $x$, sehingga bukan konstanta. Angka 8 tidak memuat huruf dan nilainya tetap, jadi 8 adalah konstanta."
             }
           },
           {
             "judul": "Mengenal Koefisien",
-            "subjudul": "Memahami bilangan pengali variabel",
+            "subjudul": "Memahami bilangan yang mengalikan variabel.",
             "gambar": "koefisien",
             "paragraf": [
-              "Masih ingat dengan tiga kantong permen sebelumnya?",
-              "Setiap kantong memiliki jumlah permen yang sama, yaitu x. Karena terdapat tiga kantong, kita dapat menuliskannya menjadi:",
+              "Masih ingat dengan bentuk aljabar $3x+5$ dari contoh kantong permen sebelumnya?",
+              "Pada bentuk tersebut, $x$ menyatakan banyak permen dalam satu kantong. Karena terdapat tiga kantong dengan isi yang sama, jumlah permen di dalam ketiganya dituliskan sebagai:",
               "[rumus:x+x+x=3x]",
-              "Perhatikan angka 3 pada bentuk 3x.",
-              "Angka 3 menunjukkan berapa kali variabel x digunakan atau dikalikan. Bilangan yang mengalikan variabel disebut koefisien.",
-              "Jadi, pada bentuk 3x, angka 3 merupakan koefisien, sedangkan x merupakan variabel.",
+              "Coba perhatikan angka 3 pada bentuk $3x$. Angka tersebut menunjukkan banyaknya kantong permen yang masing-masing berisi $x$ permen.",
+              "Lalu, apa yang dimaksud dengan koefisien?",
+              "Dalam bentuk aljabar, koefisien adalah bilangan yang mengalikan variabel.",
+              "Jadi, pada bentuk $3x+5$, angka 3 merupakan koefisien dari $x$ karena angka 3 mengalikan variabel $x$.",
               "[kartu:koefisien]",
-              "Contoh lainnya:",
-              "• 5x → koefisiennya 5.",
-              "• 7a → koefisiennya 7.",
-              "• -2y → koefisiennya -2.",
-              "Perlu diingat, jika variabel tidak memiliki angka yang tertulis di depannya, koefisiennya adalah 1. Contohnya, x berarti 1x."
+              "Perhatikan contoh lainnya:",
+              "• $5a+2$ → koefisien dari $a$ adalah 5.",
+              "• $7x-4$ → koefisien dari $x$ adalah 7.",
+              "• $-3y+6$ → koefisien dari $y$ adalah −3."
             ],
             "tantangan": {
-              "pertanyaan": "Perhatikan bentuk aljabar 6y + 4. Berapakah koefisien dari y?",
+              "pertanyaan": "Pada bentuk aljabar $8x+4$, bilangan yang merupakan koefisien dari $x$ adalah ....",
               "opsi": [
-                "6",
+                "8",
                 "4",
-                "y"
+                "x"
               ],
-              "petunjuk": "Koefisien adalah bilangan yang mengalikan variabel. Perhatikan angka yang berada tepat di depan huruf y.",
+              "petunjuk": "Koefisien adalah bilangan yang mengalikan variabel. Perhatikan angka yang berada tepat di depan huruf $x$.",
               "jawaban": 0,
-              "pembahasan": "Koefisien adalah bilangan yang mengalikan variabel. Pada 6y, angka 6 mengalikan y, sehingga koefisien y adalah 6."
+              "pembahasan": "Koefisien adalah bilangan yang mengalikan variabel. Pada $8x$, angka 8 mengalikan $x$, sehingga koefisien dari $x$ adalah 8."
             }
           },
           {
             "judul": "Mengenal Suku",
-            "subjudul": "Memahami bagian yang dipisahkan tanda + atau −",
+            "subjudul": "Memahami bagian-bagian dalam bentuk aljabar",
             "paragraf": [
-              "Perhatikan bentuk aljabar berikut!",
+              "Dalam bentuk aljabar, suku adalah bagian dari bentuk aljabar yang terdiri atas bilangan, variabel, atau perkalian bilangan dan variabel. Setiap suku dipisahkan oleh tanda operasi penjumlahan (+) atau pengurangan (−).",
+              "Agar lebih mudah memahaminya, perhatikan bentuk aljabar berikut!",
               "[rumus:4x+3y-5]",
-              "Bentuk tersebut memiliki tiga suku, yaitu:",
-              "[rumus:\\underbrace{4x}_{\\text{Suku pertama}}+\\underbrace{3y}_{\\text{Suku kedua}}\\underbrace{-5}_{\\text{Suku ketiga}}]",
-              "Tanda $+$ dan $-$ memisahkan suku-suku. Namun, tanda negatif pada suku ketiga tetap dituliskan karena menunjukkan bahwa suku tersebut bernilai negatif.",
-              "Jika suku ketiga hanya ditulis $5$, artinya nilainya menjadi positif 5, sehingga bentuk aljabarnya berubah.",
-              "Jadi, suku ketiga adalah $-5$, bukan $5$, karena tanda negatif merupakan bagian dari nilai suku tersebut."
+              "Bentuk aljabar tersebut memiliki tiga suku, yaitu:",
+              "[kartu:tiga-suku]",
+              "Mengapa suku ketiga ditulis −5, bukan 5?",
+              "Tanda negatif (−) menunjukkan bahwa suku ketiga bernilai negatif. Jika hanya ditulis 5, nilainya menjadi positif dan bentuk aljabarnya berubah.",
+              "Jadi, tanda positif atau negatif yang melekat pada suatu suku harus diperhatikan saat menentukan suku-suku dalam bentuk aljabar.",
+              "Ingat! Banyaknya suku dapat diketahui dengan menghitung bagian-bagian bentuk aljabar yang dipisahkan oleh tanda + atau −."
             ],
             "tantangan": {
               "pertanyaan": "Perhatikan bentuk aljabar 5x + 3 − 2y. Berapa banyak suku yang terdapat pada bentuk aljabar tersebut?",

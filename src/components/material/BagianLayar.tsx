@@ -4,7 +4,7 @@ import { MathBlock, MathText } from "../math/MathText";
 import { getTema } from "../topics/temaTopik";
 import { Feedback } from "../ui/Feedback";
 import { KeranjangVisual } from "./KeranjangVisual";
-import { GambarBagian, KartuContohPLSV, KartuKoefisien, KartuKonstanta, KartuRuas, KartuSuku } from "./GambarBagian";
+import { GambarBagian, KartuContohPLSV, KartuKoefisien, KartuKonstanta, KartuRuas, KartuSuku, KartuTigaSuku } from "./GambarBagian";
 import { Icon } from "../ui/Icon";
 import { CobaNilai, LangkahInteraktif } from "./LangkahInteraktif";
 import { KartuKebalikan } from "./KartuKebalikan";
@@ -120,6 +120,13 @@ export function BagianLayar({
               return (
                 <div key={i} className="my-3">
                   <KartuKebalikan />
+                </div>
+              );
+            }
+            if (paragraf === "[kartu:tiga-suku]") {
+              return (
+                <div key={i} className="my-3">
+                  <KartuTigaSuku />
                 </div>
               );
             }

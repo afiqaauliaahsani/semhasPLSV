@@ -155,6 +155,36 @@ export function KartuSuku() {
   );
 }
 
+/** Kartu tiga suku 4x + 3y − 5 dalam satu baris horizontal, dengan keterangan di bawah tiap suku. */
+export function KartuTigaSuku() {
+  const suku = [
+    { teks: "4x", label: "Suku pertama", warna: "text-blue-600", latar: "bg-blue-100" },
+    { teks: "+", label: "", warna: "text-ink", latar: "" },
+    { teks: "3y", label: "Suku kedua", warna: "text-amber-700", latar: "bg-amber-100" },
+    { teks: "+", label: "", warna: "text-ink", latar: "" },
+    { teks: "−5", label: "Suku ketiga", warna: "text-rose-600", latar: "bg-rose-100" },
+  ];
+  return (
+    <div className="rounded-2xl border border-line bg-white px-4 py-4 text-ink">
+      <div className="flex flex-wrap items-stretch justify-center gap-2">
+        {suku.map((item, i) =>
+          item.label ? (
+            <div key={i} className={`flex min-w-[6rem] flex-col items-center justify-center rounded-xl px-3 py-3 text-center ${item.latar}`}>
+              <p className={`text-2xl font-black ${item.warna}`}>{item.teks}</p>
+              <p className="mt-1 text-xs font-extrabold text-ink/80">{item.label}</p>
+            </div>
+          ) : (
+            <div key={i} className="flex items-center px-1 text-2xl font-black text-ink">
+              {item.teks}
+            </div>
+          ),
+        )}
+      </div>
+      <p className="mt-3 text-center text-xs text-ink/70">Tanda + dan − memisahkan ketiga suku.</p>
+    </div>
+  );
+}
+
 /** Kartu ruas kiri dan ruas kanan pada persamaan, dengan baris persamaan di bawahnya. */
 export function KartuRuas({ kiri, kanan }: { kiri: string; kanan: string }) {
   return (
