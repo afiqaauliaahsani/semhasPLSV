@@ -37,11 +37,12 @@ function buatNilaiRupiah(pola: Pola, rng: Rng): NilaiSoal {
   if (pola === "kombinasi") {
     // Uang yang dibawa berupa lembaran realistis; kembalian = uang - total belanja.
     // Kembalian harus lebih kecil dari harga dua barang tambahan (2qx), agar selalu ada kekurangan.
-    const lembaran = [10000, 20000, 50000, 100000];
+    // Harga satuan Rp4.000–15.000 dan uang yang dibawa Rp20.000–200.000, agar belanjanya masuk akal.
+    const lembaran = [20000, 50000, 100000, 200000];
     for (let coba = 0; coba < 200; coba++) {
-      const p = angkaAcak(rng, 2, 5);
-      const q = angkaAcak(rng, 2, 4);
-      const x = 500 * angkaAcak(rng, 3, 10);
+      const p = angkaAcak(rng, 2, 4);
+      const q = angkaAcak(rng, 2, 3);
+      const x = 1000 * angkaAcak(rng, 4, 15);
       const harga = q * x;
       const total = (p + q) * x;
       const pilihan = lembaran.filter((uang) => uang > total);
